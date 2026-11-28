@@ -1417,7 +1417,7 @@ $$('.ws[data-ws]').forEach(ws => worksheet(ws, ws.dataset.ws === 's-terms' ? lin
     d.className = 'instr' + (lab ? ' has-lab' : '');
     d.innerHTML = '<summary>For instructors</summary><div class="instr-body">' +
       '<div class="instr-item"><button type="button" class="pv-open">Present</button><p>Show this page as slides for the classroom. Esc closes it.</p></div>' +
-      (lab ? '<div class="instr-item"><a class="instr-pdf" href="' + lab + '">Get a PDF to print</a><p>A companion lab with blanks for the answers. Harder parts point back to this page.</p></div>' : '') +
+      (lab ? '<div class="instr-item"><a class="instr-pdf" href="' + lab + '">Get a PDF to print</a><p>A companion lab that follows this page part by part, with blanks for what you see on the page and for the paper work.</p></div>' : '') +
       '</div>';
     foot.parentNode.insertBefore(d, foot);
     btn = d.querySelector('.pv-open');
