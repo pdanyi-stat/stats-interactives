@@ -1110,7 +1110,7 @@ details.tryit .linkish{background:none;border:0;padding:0;color:var(--s1-ink,var
       <li><b>Compare the real line.</b> The red dashed lines mark the steepest slopes that still fall within the middle 95% of chance slopes. If the orange line, our real slope, falls outside that wedge, a slope this steep would turn up less than 5% of the time in a world with no relationship. That is surprising enough to reject H₀, and we call the slope statistically significant.</li>
     </ol>
     <div class="row" style="margin:10px 0 4px">
-      <div class="btns"><button class="primary" id="s1">Shuffle once</button><button id="s100">+100 shuffles</button><button id="s1000">+1,000</button><button id="sClr">Clear</button></div>
+      <div class="btns"><button class="primary" id="s1">Shuffle once</button><button id="sRun" aria-pressed="false">Run</button><button id="s100">+100 shuffles</button><button id="s1000">+1,000</button><button id="sClr">Clear</button></div>
     </div>
     <div class="key"><span><i class="sw ols"></i>real least-squares line</span><span><i class="sw null"></i>lines from shuffled data</span><span><i class="sw crit"></i>critical slopes (±t*·SE)</span><span><i class="sw" style="background:var(--muted)"></i>chance slopes, stacked sideways</span></div>
     <div class="chips" id="dChips"></div>
@@ -1303,6 +1303,7 @@ function fit(x,y){
   return {n,mx,my,sxx,sxy,syy,b1,b0,sse,r:sxy/Math.sqrt(sxx*syy),r2:1-sse/syy,df,s,se1,se0,t1,t0,p1,p0,tc,sdx,mnx,mxx};
 }
 function load(i){
+  stopSRun();
   st.i=i;{const pl=document.getElementById('publink');if(pl)pl.textContent=D().id==='metro'?'See this model as a published table →':'The metro share model (Trump\u2019s 2016 vote by the share living in metro areas) also appears as a published table →';} const d=D(); st.x=d.x.slice(); st.y=d.y.slice(); st.lab=d.lab.slice();
   let xl=Math.min(...d.x),xh=Math.max(...d.x),yl=Math.min(...d.y),yh=Math.max(...d.y);
   const px=(xh-xl)*0.06,py=(yh-yl)*0.08; st.dom={xlo:xl-px,xhi:xh+px,ylo:yl-py,yhi:yh+py};
@@ -1543,6 +1544,7 @@ function renderD(shufY,shufP){
   $('#dChips').innerHTML=`<span class="chip">real slope <b class="k-slope">${sgn(f.b1)}</b></span><span class="chip">SE = <b>${cf(f.se1)}</b></span><span class="chip">critical slopes ±${cf(crit)} (t* = ${f.tc.toFixed(2)}, df = ${f.df})</span><span class="chip">t = <b>${f.t1.toFixed(2)}</b></span><span class="chip ${sig?'strong':''}">p ${f.p1<0.0001?'&lt; .0001':'= '+f.p1.toFixed(4).replace(/^0/,'')}</span>`;
   $('#dSay').innerHTML=(sig?`The real slope falls outside the wedge, so it is significant at the .05 level and <b>we reject H₀</b>.`:`The real slope falls inside the wedge, so it is not significant at the .05 level and <b>we fail to reject H₀</b>.`)+
     (M?(ge===0?` None of your ${M.toLocaleString('en-US')} shuffled slopes was as steep as the real one.`:` In your ${M.toLocaleString('en-US')} shuffles, a slope as steep as the real one turned up ${ge.toLocaleString('en-US')} ${ge===1?'time':'times'}.`):'');
+  $('#dSay').hidden=!M;
   // tracker: how many chance slopes would pass p < .05 on their own t test
   const rPer=(f.b1!==0)?Math.sign(f.b1)*Math.sqrt(f.r2)/f.b1:0, nn=f.df+2;
   const passes=st.shuf.filter(b=>{const r=Math.max(-0.999999,Math.min(0.999999,b*rPer));const tt=r*Math.sqrt(nn-2)/Math.sqrt(1-r*r);return Math.abs(tt)>f.tc;}).length;
@@ -1571,7 +1573,9 @@ function doShuffle(k,animate){
 $('#s1').addEventListener('click',()=>doShuffle(1,true));
 $('#s100').addEventListener('click',()=>doShuffle(100,false));
 $('#s1000').addEventListener('click',()=>doShuffle(1000,false));
-$('#sClr').addEventListener('click',()=>{st.shuf=[];st.shufLines=[];renderD();});
+function stopSRun(){ if(st.stimer){clearInterval(st.stimer);st.stimer=null;} const r=$('#sRun'); if(r){r.setAttribute('aria-pressed','false'); r.textContent='Run';} }
+$('#sRun').addEventListener('click',()=>{ if(st.stimer){stopSRun();return;} $('#sRun').setAttribute('aria-pressed','true'); $('#sRun').textContent='Pause'; doShuffle(10,false); st.stimer=setInterval(()=>{ if(st.shuf.length>=5000){stopSRun();return;} doShuffle(10,false); },reduce?240:300); });
+$('#sClr').addEventListener('click',()=>{stopSRun();st.shuf=[];st.shufLines=[];renderD();});
 
 /* ================= Stata ================= */
 function pad(s,w){s=String(s);return s.length>=w?s:' '.repeat(w-s.length)+s;}
@@ -1619,7 +1623,7 @@ if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListene
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 { const i0=Math.max(0,DS.findIndex(d=>d.id==='income')); sel.value=String(i0); load(i0); }
-for(let i=0;i<300;i++){ const s=shuffleSlope(); st.shuf.push(s.b); st.shufLines.push(s.b); } renderD();
+renderD();
 })();
 </script>
 <script id="presentlab">window.PV_LAB="labs/lab-9-regression.pdf";</script>
