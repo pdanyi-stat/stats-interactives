@@ -1629,6 +1629,7 @@ const SCEN = [
 /* ---------- evaluation ---------- */
 const valsOf = (sc, picks, k) => picks.map(c => c.v[k]);
 const allSame = a => a.length > 0 && a.every(x => x === a[0]);
+const differsTxt = a => new Set(a).size < a.length ? 'differs, but some match' : 'differs';
 function mode(a) { const m = {}; a.forEach(x => m[x] = (m[x] || 0) + 1); return Object.entries(m).sort((p, q) => q[1] - p[1])[0][0]; }
 const fmt = (sc, k, v) => sc.vars[k].num ? sc.vars[k].fmt(v) : v;
 
@@ -1667,12 +1668,12 @@ function evalMDS(sc, picks, flips) {
   rows[sc.out] = n < 2 ? {st:'wait'} : (allSame(o) && o[0] === want) ? {st:'good', txt:'shared'} : {st:'bad', txt:allSame(o) ? 'wrong outcome' : 'must be shared', mode:want, odd:picks.map((c, i) => c.v[sc.out] !== want ? i : -1).filter(i => i >= 0)};
   sc.ctl.forEach(k => {
     const a = valsOf(sc, picks, k);
-    rows[k] = n < 2 ? {st:'wait'} : allSame(a) ? {st:'bad', txt:'shared'} : {st:'good', txt:'differs'};
+    rows[k] = n < 2 ? {st:'wait'} : allSame(a) ? {st:'bad', txt:'shared'} : {st:'good', txt:differsTxt(a)};
   });
   const open = n === sc.k && rows[sc.out].st === 'good';
   sc.tray.forEach(k => {
     if (!open || !flips.has(k)) { rows[k] = {st:'hide'}; return; }
-    rows[k] = allSame(valsOf(sc, picks, k)) ? {st:'good', txt:'shared by every case'} : {st:'cut', txt:'differs'};
+    rows[k] = allSame(valsOf(sc, picks, k)) ? {st:'good', txt:'shared by every case'} : {st:'cut', txt:differsTxt(valsOf(sc, picks, k))};
   });
   const live = n < 2 ? [] : sc.ctl.concat(sc.tray).filter(k => rows[k].st !== 'hide' && allSame(valsOf(sc, picks, k)));
   const ctlOK = sc.ctl.every(k => rows[k].st === 'good');
