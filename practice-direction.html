@@ -639,7 +639,12 @@ main [id]{scroll-margin-top:72px}
 
 .rv .mhd.sh .rt{display:inline-flex;align-items:center;gap:10px}
 .swipehint{display:none;letter-spacing:.09em}
-.mhd.sh.swipe .swipehint{display:inline-block}
+.shnav{display:none;font:inherit;letter-spacing:.09em;cursor:pointer;padding:4px 11px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;text-transform:inherit}
+.mhd.sh.swipe .shnav{display:inline-block}
+.mhd.sh .shnav[hidden]{display:none!important}
+.shnav.prev{margin-right:2px}
+.shnav .msm{display:none}
+@media (hover:hover) and (pointer:fine){.shnav .tch{display:none}.shnav .msm{display:inline}}
 .mhd.sh.swipe.swiped .swipehint{animation:none}
 /* one amber pulse for everything that asks to be tapped: the swipe hint, tappable terms and the Start here pill */
 .swipehint,.amberpill,button.tapterm{padding:4px 11px;border-radius:999px;color:#5c3d00;background:#FBE3A6;border:1px solid #E8B64A;animation:amberpulse 2s ease-in-out infinite}
