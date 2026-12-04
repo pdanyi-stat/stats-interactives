@@ -1144,6 +1144,11 @@ html.presenting .skwrap,html.presenting #spss{display:none}
 .skr .skchk label{display:flex;align-items:center;gap:8px;min-height:28px;color:#1b1b1b}
 .skr .skchk input{width:18px;height:18px;accent-color:#3478c9}
 .skr table.skx td.l{vertical-align:middle}
+
+/* the SPSS window always renders light, whatever the page theme */
+.skr{color-scheme:light}
+.skr .skdlg,.skr .skdlg label,.skr .skdlg b,.skr .skdlg div,.skr .skout{color:#1b1b1b}
+.skr .skchk b{color:#1b1b1b;display:block}
 </style>
 <script id="skjs">(()=>{
 /* SPSS clicker engine. One per page. A procedure file calls SK({...}) with its menus, dialog boxes,
@@ -1183,8 +1188,8 @@ place(d,e.offsetLeft,tb.offsetHeight);if(ev.type==='keydown'&&d.firstChild)d.fir
 document.addEventListener('click',e=>{if(!root.contains(e.target)||!e.target.closest('.skdd,.skmi'))closeDD()});
 root.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
 /* ---------- data editor ---------- */
-const num=x=>{if(x===''||x==null)return '.';if(typeof x==='string')return x;const s=x.toFixed(2);return Math.abs(x)<1?s.replace(/^(-?)0\./,'$1.'):s};
-function editor(){st.innerHTML='<div class="skgrid"><div class="skscroll"><table class="skg"><tr><th></th>'+V.map(v=>'<th>'+v[0]+'</th>').join('')+'</tr>'+cfg.rows.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map(x=>'<td'+(typeof x==='string'&&x!==''?' class="s"':'')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div><div style="padding:4px 8px;color:#777;font-size:12px">… '+cfg.nCases+' cases</div></div>'}
+const num=(x,d)=>{if(x===''||x==null)return '.';if(typeof x==='string')return x;const s=x.toFixed(d==null?2:d);return Math.abs(x)<1?s.replace(/^(-?)0\./,'$1.'):s};
+function editor(){st.innerHTML='<div class="skgrid"><div class="skscroll"><table class="skg"><tr><th></th>'+V.map(v=>'<th>'+v[0]+'</th>').join('')+'</tr>'+cfg.rows.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map((x,k)=>'<td'+(typeof x==='string'&&x!==''?' class="s"':'')+'>'+num(x,V[k]&&V[k].dec)+'</td>').join('')+'</tr>').join('')+'</table></div><div style="padding:4px 8px;color:#777;font-size:12px">… '+cfg.nCases+' cases</div></div>'}
 /* ---------- main dialog ---------- */
 const itemHTML=n=>{const v=VM[n];return ICON[v[2]]+v[1]+' ['+n+']'};
 function openDlg(){S={box:Object.fromEntries(D.boxes.map(b=>[b.key,[]])),sel:null,selIn:null,x:D.init?D.init():{}};drawDlg()}
@@ -1198,7 +1203,7 @@ function select(el){const n=el.dataset.n,from=el.dataset.in||null;S.sel=n;S.selI
 function drawDlg(){const left=V.map(v=>v[0]).filter(n=>!inAny(n));
  const rows=D.boxes.map(b=>'<div class="skbr"><button type="button" class="skab" id="ska-'+b.key+'" aria-label="'+b.aria+'">'+(S.selIn===b.key?'◀':'▶')+'</button><div class="skbc"><div>'+b.label+'</div><div class="sklb" style="'+(b.height?'height:'+b.height+'px':'min-height:32px')+'" data-drop="'+b.key+'">'+S.box[b.key].map(n=>'<div class="skit'+(S.sel===n&&S.selIn===b.key?' sel':'')+'" data-n="'+n+'" data-in="'+b.key+'" tabindex="0">'+(b.show?b.show(n,S):itemHTML(n))+'</div>').join('')+'</div>'+(b.under||'')+'</div></div>').join('');
  const side=(D.side||[]).map(x=>'<button type="button" class="skbt" id="'+x.id+'" '+(x.enabled&&!x.enabled(S)?'disabled':'')+'>'+x.label+'</button>').join('');
- st.innerHTML='<div class="skdlg"><div class="skdt"><span>'+D.title+'</span><span aria-hidden="true">✕</span></div><div class="skdg2"><div class="sklb sklist" data-drop="list" aria-label="Variables">'+left.map(n=>'<div class="skit'+(S.sel===n&&!S.selIn?' sel':'')+'" data-n="'+n+'" tabindex="0">'+itemHTML(n)+'</div>').join('')+'</div><div class="skboxes">'+rows+(side?'<div class="skside">'+side+'</div>':'')+'</div></div>'+
+ st.innerHTML='<div class="skdlg"><div class="skdt"><span>'+D.title+'</span><span aria-hidden="true">✕</span></div><div class="skdg2"><div class="sklb sklist" data-drop="list" aria-label="Variables">'+left.map(n=>'<div class="skit'+(S.sel===n&&!S.selIn?' sel':'')+'" data-n="'+n+'" tabindex="0">'+itemHTML(n)+'</div>').join('')+'</div><div class="skboxes">'+rows+(side?'<div class="skside">'+side+'</div>':'')+'</div></div>'+(D.extra?D.extra(S):'')+
  '<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 10px 10px"><button type="button" class="skbt def" id="skok" '+(D.ready(S)?'':'disabled')+'>OK</button><button type="button" class="skbt">Paste</button><button type="button" class="skbt" id="skrs">Reset</button><button type="button" class="skbt" id="skcx">Cancel</button><button type="button" class="skbt">Help</button></div></div>';
  st.querySelectorAll('.skit').forEach(el=>{
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el)}});
@@ -1214,7 +1219,8 @@ function drawDlg(){const left=V.map(v=>v[0]).filter(n=>!inAny(n));
  st.querySelectorAll('.skboxes [data-drop]').forEach(b=>b.addEventListener('click',ev=>{if(ev.target.closest('.skit'))return;if(S.sel&&!S.selIn)moveTo(b.dataset.drop,S.sel)}));
  D.boxes.forEach(b=>{$('ska-'+b.key).onclick=()=>{if(!S.sel)return fb(cfg.selectFirst,'bad');if(S.selIn===b.key)return moveOut(b.key,S.sel);if(S.selIn)return;moveTo(b.key,S.sel)}});
  (D.side||[]).forEach(x=>{$(x.id).onclick=()=>x.open(S,api)});
- $('skrs').onclick=openDlg;$('skcx').onclick=()=>{editor();fb('Dialog closed. Start again from Analyze.','n')};$('skok').onclick=run}
+ $('skrs').onclick=openDlg;$('skcx').onclick=()=>{editor();fb('Dialog closed. Start again from Analyze.','n')};$('skok').onclick=run;
+ if(D.wire)D.wire(S,api,st)}
 /* ---------- sub-dialog (Define Groups, Cells, ...) ---------- */
 function modal(o){const dlg=st.querySelector('.skdlg');const bk=document.createElement('div');bk.className='skbk';sp.appendChild(bk);
  const box=document.createElement('div');box.className='skdlg skmodal';box.setAttribute('role','dialog');box.setAttribute('aria-label',o.title);box.style.top=((dlg?dlg.offsetTop:0)+tb.offsetHeight+(o.top||40))+'px';
@@ -1228,7 +1234,7 @@ function modal(o){const dlg=st.querySelector('.skdlg');const bk=document.createE
   if(r)fb(r[0],r[1]);if(D.ready(S)){const ok=$('skok');nudge(ok);try{ok.scrollIntoView({block:'nearest',behavior:beh})}catch(_){}try{ok.focus({preventScroll:true})}catch(_){}}};
  try{box.scrollIntoView({block:'nearest'})}catch(_){}
  setTimeout(()=>{try{(o.focus?$(o.focus):$('skgc')).focus({preventScroll:true})}catch(_){}},50)}
-const api={modal,fb,VM,$};
+const api={modal,fb,VM,$,redraw:()=>drawDlg(),ready:()=>{const ok=$('skok');if(ok)ok.disabled=!D.ready(S)}};
 /* ---------- output ---------- */
 function run(){const o=cfg.run(S,api);st.innerHTML='<div class="skout">'+o.html+(o.pick?'<div id="skexb" class="skex" aria-live="polite">'+o.pick.prompt+'</div>':'')+'</div>';fb(o.fb[0],o.fb[1]);
  if(!o.pick)return;const P=o.pick;let done=false;
@@ -1285,7 +1291,7 @@ dialog:{title:'Crosstabs',
  ready:S=>S.box.row.length&&S.box.col.length},
 run:(S,api)=>{const VM=api.VM,rv=S.box.row[0],cv=S.box.col[0],x=S.x,t=XT[rv+'|'+cv],R=VM[rv],C=VM[cv];
  const rk=Object.keys(R[3]),ck=Object.keys(C[3]),rs=t.map(r=>r.reduce((a,b)=>a+b,0)),cs=ck.map((_,j)=>t.reduce((a,r)=>a+r[j],0)),N=rs.reduce((a,b)=>a+b,0);
- const miss=1309-N,pc=v=>(v*100).toFixed(1)+'%',n0=v=>v.toLocaleString('en-US');
+ const NT=1310,miss=NT-N,pc=v=>(v*100).toFixed(1)+'%',n0=v=>v.toLocaleString('en-US');
  const onTask=rv==='survived'&&cv==='sex';
  const lines=[['cnt','Count']].concat(x.col?[['col','% within '+C[1]]]:[],x.row?[['row','% within '+R[1]]]:[],x.tot?[['tot','% of Total']]:[]);
  const val=(kind,i,j)=>{const n=i==='T'?(j==='T'?N:cs[j]):(j==='T'?rs[i]:t[i][j]);const cd=j==='T'?N:cs[j],rd=i==='T'?N:rs[i];
@@ -1294,13 +1300,13 @@ run:(S,api)=>{const VM=api.VM,rv=S.box.row[0],cv=S.box.col[0],x=S.x,t=XT[rv+'|'+
  let body='';const cats=rk.map((r,i)=>[i,R[3][r]]).concat([['T','Total']]);
  cats.forEach(([i,lab],gi)=>{lines.forEach(([kind,name],li)=>{body+='<tr>'+(gi===0&&li===0?'<td class="l" rowspan="'+(rk.length*lines.length)+'">'+R[1]+'</td>':'')+(li===0?(i==='T'?'<td class="l" colspan="2" rowspan="'+lines.length+'">Total</td>':'<td class="l" rowspan="'+lines.length+'">'+lab+'</td>'):'')+'<td class="l">'+name+'</td>'+ck.map((_,j)=>c(kind+'|'+i+'|'+j,val(kind,i,j))).join('')+c(kind+'|'+i+'|T',val(kind,i,'T'))+'</tr>'})});
  const html='<div class="sktt">Crosstabs</div><div style="font-size:12px;margin:8px 0 2px">Case Processing Summary</div><div class="skscroll"><table class="sko"><tr><th></th><th colspan="6" style="text-align:center">Cases</th></tr><tr><th></th><th colspan="2" style="text-align:center">Valid</th><th colspan="2" style="text-align:center">Missing</th><th colspan="2" style="text-align:center">Total</th></tr><tr><th></th><th>N</th><th>Percent</th><th>N</th><th>Percent</th><th>N</th><th>Percent</th></tr>'+
- '<tr><td class="l">'+R[1]+' * '+C[1]+'</td>'+c('vN',n0(N))+c('vP',pc(N/1309))+c('mN',n0(miss))+c('mP',pc(miss/1309))+c('tN','1,309')+c('tP','100.0%')+'</tr></table></div>'+
+ '<tr><td class="l">'+R[1]+' * '+C[1]+'</td>'+c('vN',n0(N))+c('vP',pc(N/NT))+c('mN',n0(miss))+c('mP',pc(miss/NT))+c('tN','1,310')+c('tP','100.0%')+'</tr></table></div>'+
  '<div style="font-size:12px;margin:8px 0 2px">'+R[1]+' * '+C[1]+' Crosstabulation</div><div class="skscroll"><table class="sko skx"><tr><th colspan="3"></th><th colspan="'+ck.length+'" style="text-align:center">'+C[1]+'</th><th></th></tr><tr><th colspan="3"></th>'+ck.map(k=>'<th>'+C[3][k]+'</th>').join('')+'<th>Total</th></tr>'+
  body+'</table></div>';
  /* explanations */
  const surv=rv==='survived',rl=i=>i==='T'?'all':R[3][rk[i]],cl=j=>j==='T'?'all':C[3][ck[j]];
  const fate=i=>surv?(rk[i]==='1'?'survived':'did not survive'):'are '+R[3][rk[i]]+' on '+R[1].toLowerCase();
- const ex=k=>{if(['vN','vP','mN','mP','tN','tP'].includes(k))return k[0]==='v'?n0(N)+' passengers ('+pc(N/1309)+') have a value on both variables, so they are the ones in the table.':k[0]==='m'?(miss?n0(miss)+' passengers are missing a value on one of the variables, so SPSS leaves them out of the table.':'No passenger is missing either variable, so all of them are in the table.'):'1,309 passengers are in the file in all.';
+ const ex=k=>{if(['vN','vP','mN','mP','tN','tP'].includes(k))return k[0]==='v'?n0(N)+' passengers ('+pc(N/NT)+') have a value on both variables, so they are the ones in the table.':k[0]==='m'?(miss>1?n0(miss)+' cases are left out: '+n0(miss-1)+' passengers missing a value on one of the variables, plus the blank row at the end of the file.':'The 1 missing case is the blank row at the end of the file, not a passenger, so every passenger is in the table.'):'The file has 1,310 rows, 1,309 passengers and one blank row at the end.';
   const [kind,i,j]=k.split('|'),I=i==='T'?'T':+i,J=j==='T'?'T':+j,v=val(kind,I,J);
   if(I==='T'&&J==='T')return kind==='cnt'?'All '+n0(N)+' passengers in the table.':'The grand total, which is 100% whichever way you percentage it.';
   if(I==='T')return kind==='cnt'?n0(cs[J])+' passengers are '+cl(J)+', the total for that column.':kind==='col'?'Each column adds to 100%, which is what column percentages do.':v+' of everyone in the table is '+cl(J)+'.';

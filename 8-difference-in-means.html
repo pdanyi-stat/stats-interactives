@@ -1402,6 +1402,11 @@ html.presenting .skwrap,html.presenting #spss{display:none}
 .skr .skchk label{display:flex;align-items:center;gap:8px;min-height:28px;color:#1b1b1b}
 .skr .skchk input{width:18px;height:18px;accent-color:#3478c9}
 .skr table.skx td.l{vertical-align:middle}
+
+/* the SPSS window always renders light, whatever the page theme */
+.skr{color-scheme:light}
+.skr .skdlg,.skr .skdlg label,.skr .skdlg b,.skr .skdlg div,.skr .skout{color:#1b1b1b}
+.skr .skchk b{color:#1b1b1b;display:block}
 </style>
 <script id="skjs">(()=>{
 /* SPSS clicker engine. One per page. A procedure file calls SK({...}) with its menus, dialog boxes,
@@ -1441,8 +1446,8 @@ place(d,e.offsetLeft,tb.offsetHeight);if(ev.type==='keydown'&&d.firstChild)d.fir
 document.addEventListener('click',e=>{if(!root.contains(e.target)||!e.target.closest('.skdd,.skmi'))closeDD()});
 root.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
 /* ---------- data editor ---------- */
-const num=x=>{if(x===''||x==null)return '.';if(typeof x==='string')return x;const s=x.toFixed(2);return Math.abs(x)<1?s.replace(/^(-?)0\./,'$1.'):s};
-function editor(){st.innerHTML='<div class="skgrid"><div class="skscroll"><table class="skg"><tr><th></th>'+V.map(v=>'<th>'+v[0]+'</th>').join('')+'</tr>'+cfg.rows.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map(x=>'<td'+(typeof x==='string'&&x!==''?' class="s"':'')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div><div style="padding:4px 8px;color:#777;font-size:12px">… '+cfg.nCases+' cases</div></div>'}
+const num=(x,d)=>{if(x===''||x==null)return '.';if(typeof x==='string')return x;const s=x.toFixed(d==null?2:d);return Math.abs(x)<1?s.replace(/^(-?)0\./,'$1.'):s};
+function editor(){st.innerHTML='<div class="skgrid"><div class="skscroll"><table class="skg"><tr><th></th>'+V.map(v=>'<th>'+v[0]+'</th>').join('')+'</tr>'+cfg.rows.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map((x,k)=>'<td'+(typeof x==='string'&&x!==''?' class="s"':'')+'>'+num(x,V[k]&&V[k].dec)+'</td>').join('')+'</tr>').join('')+'</table></div><div style="padding:4px 8px;color:#777;font-size:12px">… '+cfg.nCases+' cases</div></div>'}
 /* ---------- main dialog ---------- */
 const itemHTML=n=>{const v=VM[n];return ICON[v[2]]+v[1]+' ['+n+']'};
 function openDlg(){S={box:Object.fromEntries(D.boxes.map(b=>[b.key,[]])),sel:null,selIn:null,x:D.init?D.init():{}};drawDlg()}
@@ -1456,7 +1461,7 @@ function select(el){const n=el.dataset.n,from=el.dataset.in||null;S.sel=n;S.selI
 function drawDlg(){const left=V.map(v=>v[0]).filter(n=>!inAny(n));
  const rows=D.boxes.map(b=>'<div class="skbr"><button type="button" class="skab" id="ska-'+b.key+'" aria-label="'+b.aria+'">'+(S.selIn===b.key?'◀':'▶')+'</button><div class="skbc"><div>'+b.label+'</div><div class="sklb" style="'+(b.height?'height:'+b.height+'px':'min-height:32px')+'" data-drop="'+b.key+'">'+S.box[b.key].map(n=>'<div class="skit'+(S.sel===n&&S.selIn===b.key?' sel':'')+'" data-n="'+n+'" data-in="'+b.key+'" tabindex="0">'+(b.show?b.show(n,S):itemHTML(n))+'</div>').join('')+'</div>'+(b.under||'')+'</div></div>').join('');
  const side=(D.side||[]).map(x=>'<button type="button" class="skbt" id="'+x.id+'" '+(x.enabled&&!x.enabled(S)?'disabled':'')+'>'+x.label+'</button>').join('');
- st.innerHTML='<div class="skdlg"><div class="skdt"><span>'+D.title+'</span><span aria-hidden="true">✕</span></div><div class="skdg2"><div class="sklb sklist" data-drop="list" aria-label="Variables">'+left.map(n=>'<div class="skit'+(S.sel===n&&!S.selIn?' sel':'')+'" data-n="'+n+'" tabindex="0">'+itemHTML(n)+'</div>').join('')+'</div><div class="skboxes">'+rows+(side?'<div class="skside">'+side+'</div>':'')+'</div></div>'+
+ st.innerHTML='<div class="skdlg"><div class="skdt"><span>'+D.title+'</span><span aria-hidden="true">✕</span></div><div class="skdg2"><div class="sklb sklist" data-drop="list" aria-label="Variables">'+left.map(n=>'<div class="skit'+(S.sel===n&&!S.selIn?' sel':'')+'" data-n="'+n+'" tabindex="0">'+itemHTML(n)+'</div>').join('')+'</div><div class="skboxes">'+rows+(side?'<div class="skside">'+side+'</div>':'')+'</div></div>'+(D.extra?D.extra(S):'')+
  '<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 10px 10px"><button type="button" class="skbt def" id="skok" '+(D.ready(S)?'':'disabled')+'>OK</button><button type="button" class="skbt">Paste</button><button type="button" class="skbt" id="skrs">Reset</button><button type="button" class="skbt" id="skcx">Cancel</button><button type="button" class="skbt">Help</button></div></div>';
  st.querySelectorAll('.skit').forEach(el=>{
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el)}});
@@ -1472,7 +1477,8 @@ function drawDlg(){const left=V.map(v=>v[0]).filter(n=>!inAny(n));
  st.querySelectorAll('.skboxes [data-drop]').forEach(b=>b.addEventListener('click',ev=>{if(ev.target.closest('.skit'))return;if(S.sel&&!S.selIn)moveTo(b.dataset.drop,S.sel)}));
  D.boxes.forEach(b=>{$('ska-'+b.key).onclick=()=>{if(!S.sel)return fb(cfg.selectFirst,'bad');if(S.selIn===b.key)return moveOut(b.key,S.sel);if(S.selIn)return;moveTo(b.key,S.sel)}});
  (D.side||[]).forEach(x=>{$(x.id).onclick=()=>x.open(S,api)});
- $('skrs').onclick=openDlg;$('skcx').onclick=()=>{editor();fb('Dialog closed. Start again from Analyze.','n')};$('skok').onclick=run}
+ $('skrs').onclick=openDlg;$('skcx').onclick=()=>{editor();fb('Dialog closed. Start again from Analyze.','n')};$('skok').onclick=run;
+ if(D.wire)D.wire(S,api,st)}
 /* ---------- sub-dialog (Define Groups, Cells, ...) ---------- */
 function modal(o){const dlg=st.querySelector('.skdlg');const bk=document.createElement('div');bk.className='skbk';sp.appendChild(bk);
  const box=document.createElement('div');box.className='skdlg skmodal';box.setAttribute('role','dialog');box.setAttribute('aria-label',o.title);box.style.top=((dlg?dlg.offsetTop:0)+tb.offsetHeight+(o.top||40))+'px';
@@ -1486,7 +1492,7 @@ function modal(o){const dlg=st.querySelector('.skdlg');const bk=document.createE
   if(r)fb(r[0],r[1]);if(D.ready(S)){const ok=$('skok');nudge(ok);try{ok.scrollIntoView({block:'nearest',behavior:beh})}catch(_){}try{ok.focus({preventScroll:true})}catch(_){}}};
  try{box.scrollIntoView({block:'nearest'})}catch(_){}
  setTimeout(()=>{try{(o.focus?$(o.focus):$('skgc')).focus({preventScroll:true})}catch(_){}},50)}
-const api={modal,fb,VM,$};
+const api={modal,fb,VM,$,redraw:()=>drawDlg(),ready:()=>{const ok=$('skok');if(ok)ok.disabled=!D.ready(S)}};
 /* ---------- output ---------- */
 function run(){const o=cfg.run(S,api);st.innerHTML='<div class="skout">'+o.html+(o.pick?'<div id="skexb" class="skex" aria-live="polite">'+o.pick.prompt+'</div>':'')+'</div>';fb(o.fb[0],o.fb[1]);
  if(!o.pick)return;const P=o.pick;let done=false;
