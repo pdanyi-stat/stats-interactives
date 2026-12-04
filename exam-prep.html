@@ -959,7 +959,7 @@ function build(c){
   h+=q({html:`Use SPSS and file 1 to find the standard deviation for the variable “${DV.label}” (${dv}).<br>a. The standard deviation for ${DV.what} is ${blank('d1',6)}`,tests:T1('d1',[D.sd,D.sd_shown],0.0006,2,dL1),
     check:()=>judge(val('d1'),[D.sd,D.sd_shown],0.0006,2,dL1,`The SD is ${sp(D.sd,3)}.`)||[false,'Read the Std. Deviation row of the Statistics table for this variable in your own file.'],answer:()=>`SD = ${sp(D.sd,3)}.`});
   const dL3=[S('mean_missing',D.mean_with_missing,dMiss('mean')),S('mean_missing',D.mean_all,dMiss('mean'))],NV=String(D.n_valid);
-  h+=q({html:`You will need two more numbers from the same table. Valid N = ${blank('d2',5)} &nbsp; Mean = ${blank('d3',5)}`,
+  h+=q({ref:['4-dispersion.html#spss','Reading the Statistics table in SPSS'],html:`You will need two more numbers from the same table. Valid N = ${blank('d2',5)} &nbsp; Mean = ${blank('d3',5)}`,
     tests:{ok:T1('d3',D.mean,0.006,2,[],{d2:NV}).ok,sig:[['n_total',{d2:String(D.n_total),d3:D.mean.toFixed(3)}],...T1('d3',D.mean,0.006,2,dL3,{d2:NV}).sig]},
     check:()=>{const a=num(val('d2'));if(a!==D.n_valid)return a===D.n_total?[false,'Use the Valid N. The missing cases aren\'t in the calculation.','n_total']:[false,'Read N Valid in the Statistics table.'];
       return judge(val('d3'),D.mean,0.006,2,dL3,`Valid N = ${D.n_valid.toLocaleString('en-US')}, mean = ${sp(D.mean,2)}.`)||[false,'Read the Mean row of the Statistics table.'];},answer:()=>`Valid N = ${D.n_valid.toLocaleString('en-US')}; mean = ${sp(D.mean,2)}.`});
@@ -973,16 +973,19 @@ function build(c){
     for(const [id,a,b,m] of ciAlts)if(both(a,b)||both(b,a))return [false,m,id];
     if(near(lo,mg,t)||near(hi,mg,t))return [false,'That\'s the margin (1.96 × SE). Add it to and subtract it from the mean.','margin'];
     return own?own(lo,hi,t):null;}
-  const seOk=[D.se,D.se_r],seL=[S('se_n',D.sd/D.n_valid,'Divide by the square root of n rather than n itself.'),S('se_total',D.sd/Math.sqrt(D.n_total),'Use the valid N in the SE. The missing cases aren\'t in the calculation.')];
+  const seOk=[D.se,D.se_r],seL=[S('se_sd',D.sd,`That's the SD (Std. Deviation), not the SE. The SE divides the SD by the square root of the valid N, so SE = ${sp(D.sd,3)} ÷ √${D.n_valid}.`,0.0006,3),S('se_n',D.sd/D.n_valid,'Divide by the square root of n rather than n itself.'),S('se_total',D.sd/Math.sqrt(D.n_total),'Use the valid N in the SE. The missing cases aren\'t in the calculation.')];
   const ciT=(f1,f2,pre)=>({ok:[{...pre,[f1]:D.lo.toFixed(4),[f2]:D.hi.toFixed(4)},{...pre,[f1]:D.lo.toFixed(2),[f2]:D.hi.toFixed(2)},{...pre,[f1]:D.hi.toFixed(3),[f2]:D.lo.toFixed(3)}],
     sig:[...ciAlts.map(([id,a,b])=>[id,{...pre,[f1]:a.toFixed(4),[f2]:b.toFixed(4)}]),['margin',{...pre,[f1]:mg.toFixed(4),[f2]:mg.toFixed(4)}]]});
   const ciPre={d4:D.se.toFixed(4)},ciTests=ciT('d5','d6',ciPre);
   live(seL,seOk,0.0006,3).forEach(g=>ciTests.sig.push([g.id,{d4:g.v.toFixed(5),d5:D.lo.toFixed(3),d6:D.hi.toFixed(3)}]));
   h+=q({ref:['7-confidence-intervals.html#byhand','The arithmetic behind a confidence interval'],html:`Compute the 95% confidence interval for ${DV.what}. Recall this is done via SE = SD ÷ √n and Mean ± (z-score) × (SE). Recall the z-score for 95% is 1.96.<br>SE = ${blank('d4',6)}<br>The confidence interval is ${blank('d5',6)} to ${blank('d6',6)}`,tests:ciTests,
     check:()=>{const r=judge(val('d4'),seOk,0.0006,3,seL,'');
-      if(!r||!r[0]){const x=num(val('d4')),lo=num(val('d5')),hi=num(val('d6')),t=0.006,fol=isFinite(x)&&[D.mean,D.mean_shown].some(m=>near(lo,m-1.96*x,t)&&near(hi,m+1.96*x,t));
-        const base=r?r[1]:'SE = SD ÷ √N. Take the square root of the valid N first, and then divide the SD by it.';
-        return [false,base+(fol?' Your interval does follow from the SE you entered, so only the SE needs fixing.':''),r?r[2]:'gen'];}
+      if(!r||!r[0]){const x=num(val('d4')),sl=val('d5'),sh=val('d6'),lo=num(sl),hi=num(sh),t=Math.max(0.006,tolFor(sl,0.004,1),tolFor(sh,0.004,1)),fol=isFinite(x)&&[D.mean,D.mean_shown].some(m=>near(lo,m-1.96*x,t)&&near(hi,m+1.96*x,t));
+        const base=r?r[1]:'SE = SD ÷ √N. Take the square root of the valid N first, and then divide the SD by it.',ci=ciJudge(sl,sh);
+        const sdUsed=[1.96,1].some(k=>near(lo,D.mean-k*D.sd,t)&&near(hi,D.mean+k*D.sd,t));
+        /* the second half of the feedback is about the interval, so a right interval with a wrong SE is never called wrong */
+        const tail=ci&&ci[0]?' Your interval is right, so only the SE needs fixing.':fol?' Your interval does follow from the SE you entered, so once the SE is fixed, redo the interval with it.':sdUsed?' Your interval is built from the SD too. Build it from the SE instead.':' Once the SE is right, the interval is the mean minus 1.96 × SE to the mean plus 1.96 × SE.';
+        return [false,base+tail,r?r[2]:'gen'];}
       return ciJudge(val('d5'),val('d6'))||[false,'Set the formula up twice, adding 1.96 × SE to the mean for the upper bound and subtracting it for the lower bound.'];},
     answer:()=>`SE = ${sp(D.sd,3)} ÷ √${D.n_valid} = ${sp(D.se,4)}. CI = ${sp(D.mean,3)} ± 1.96 × ${sp(D.se,4)} = ${sp(D.lo,3)} to ${sp(D.hi,3)}.`});
   const qCI=n,ciOff=()=>{const a=val('d5'),b=val('d6');if(!isFinite(num(a))||!isFinite(num(b)))return null;const r=ciJudge(a,b);return r&&r[0]?null:[num(a),num(b)];};
