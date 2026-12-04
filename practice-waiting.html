@@ -2172,6 +2172,8 @@ function play(svg,host,quiet){if(!svg||svg.dataset.nomotion)return;const Q=quiet
  const A=(e,k,o)=>Q?{}:e.animate(k,o);
  const H=host||svg,idx=H===svg?0:[...H.querySelectorAll('svg')].indexOf(svg),h=(H._mem=H._mem||{})[idx]||(H._mem[idx]={_diff:H._diff});
  const k=sig(svg);if(h._sig===k)return;h._sig=k;if(!Q)svg._growT=performance.now();
+ /* a shaded band (such as mean ± 1 SD) sweeps out from its middle the first time it appears; later changes are the page's own */
+ {const sh=[...svg.querySelectorAll('rect.shade')];if(sh.length&&!h._shade)sh.forEach(r=>{r.style.transformBox='fill-box';r.style.transformOrigin='50% 50%';A(r,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:650,delay:220,easing:'cubic-bezier(.3,.7,.2,1)',fill:'backwards'})});h._shade=sh.length>0}
  /* mean and median markers slide from where they were to where they now are, with their labels */
  if(!H._noslide){const mks=[...svg.querySelectorAll('line.meanl,line.medl')],was=h._mk||{},now={};
   mks.forEach(l=>{const c=l.classList.contains('meanl')?'meanl':'medl',k=c+(now[c+'#']=(now[c+'#']||0)+1),x=+l.getAttribute('x1');now[k]=x;

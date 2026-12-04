@@ -1776,7 +1776,7 @@ function interval(m,sd){
   const se = p.binary ? Math.sqrt(m*(1-m)/n) : sd/Math.sqrt(n);
   const c=crit(); return {lo:m-c*se, hi:m+c*se, se, est:m};
 }
-function draw(k){ for(let i=0;i<k;i++) st.S.push(sampleStats(st.n)); render(); }
+function draw(k){ for(let i=0;i<k;i++) st.S.push(sampleStats(st.n)); st.newK=k; render(); st.newK=0; }
 
 /* ---- svg helpers ---- */
 const NSVG='http://www.w3.org/2000/svg';
@@ -1807,7 +1807,7 @@ function intervalPlot(box,o){
     const tx=el('text',{x:xs(t),y:H-m.b+17,'text-anchor':'middle'},g0); tx.textContent=o.xfmt(t); }
   if(o.zero!=null && o.zero>o.xlo && o.zero<o.xhi) el('line',{x1:xs(o.zero),x2:xs(o.zero),y1:m.t,y2:H-m.b,stroke:css('--axis'),'stroke-width':1},g0);
   el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css('--axis')},svg);
-  const g=el('g',{},svg);
+  const g=el('g',{},svg), fresh=[];
   const hitC=css('--s1'), missC=css('--miss'), prev=box.__prev||[], now=[]; box.__prev=now;
   o.rows.forEach((r,i)=>{
     const y=m.t+(i+0.5)*o.rowH;
@@ -1817,6 +1817,7 @@ function intervalPlot(box,o){
       const x1=xs(a), x2=Math.max(xs(b), xs(a)+ (r.hi-r.lo===0?2:0));
       const ln=el('line',{x1,x2,y1:y,y2:y,stroke:col,'stroke-width':sw,'stroke-linecap':'butt'},g); now[i]=[x1,x2];
       if(o.anim&&prev[i]) ANI(ln,{x1:[prev[i][0],x1],x2:[prev[i][1],x2]},600);
+      if(i<(o.newK||0)) fresh.push([ln,(r.est>=o.xlo&&r.est<=o.xhi&&x2>x1)?(xs(r.est)-x1)/(x2-x1):.5]);
       const ah=Math.max(3,o.rowH*0.45);
       if(r.lo<o.xlo) el('path',{d:`M${xs(o.xlo)-4},${y}l${ah+2},${-ah}v${2*ah}z`,fill:col},g);
       if(r.hi>o.xhi) el('path',{d:`M${xs(o.xhi)+4},${y}l${-ah-2},${-ah}v${2*ah}z`,fill:col},g);
@@ -1828,7 +1829,21 @@ function intervalPlot(box,o){
   el('line',{x1:tx,x2:tx,y1:m.t-6,y2:H-m.b,stroke:css('--ink'),'stroke-width':1.75,'pointer-events':'none'},svg);
   const lab=el('text',{x:tx,y:m.t-10,'text-anchor':tx>W-90?'end':tx<90?'start':'middle',class:'mlab',fill:css('--ink')},svg);
   lab.textContent=o.truthLabel;
+  /* new intervals drop in at the top and push the stack down; each new line opens out from its estimate */
+  const k=o.newK||0;
+  if(k>0 && k<=20 && !RMQ.matches && g.animate){
+    g.animate([{transform:`translateY(${-k*o.rowH}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,.7,.2,1)'});
+    fresh.forEach(([ln,f])=>{ ln.style.transformBox='fill-box'; ln.style.transformOrigin=`${(f*100).toFixed(1)}% 50%`;
+      ln.animate([{transform:'scaleX(0)',opacity:0},{transform:'scaleX(1)',opacity:1}],{duration:340,delay:140,easing:'cubic-bezier(.25,.8,.25,1)',fill:'backwards'}); });
+  }
 }
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+/* a readout counts from its old value to its new one */
+function countTo(node,to,fmt,dur){ const from=node.__v; node.__v=to;
+  if(from==null||RMQ.matches||Math.abs(from-to)<1e-9){ node.textContent=fmt(to); return; }
+  cancelAnimationFrame(node.__raf); const t0=performance.now();
+  const stp=now=>{ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); node.textContent=fmt(from+(to-from)*e); if(p<1) node.__raf=requestAnimationFrame(stp); };
+  node.__raf=requestAnimationFrame(stp); }
 
 /* ---- running coverage line ---- */
 function runPlot(box,hits,level){
@@ -1895,8 +1910,8 @@ function render(){
     return {lo:iv.lo,hi:iv.hi,est:iv.est,hit,tip:`Sample ${num.toLocaleString('en-US')}: ${p.f(iv.est)}${p.u}<br>${st.lev}% CI ${p.f(iv.lo)} to ${p.f(iv.hi)}<br>${hit?'Captured μ':'Missed μ'}`}; });
   const missShown=rows.filter(r=>!r.hit).length;
   $('#ivSub').textContent = M ? `${st.lev}% ${p.binary?'Wald':st.method} intervals from samples of n = ${st.n}. ${missShown} of the ${rows.length} shown missed μ.` : 'Draw some samples.';
-  intervalPlot($('#ivChart'),{anim:st.anim,rows,slots:100,rowH:4.4,lw:1.6,xlo:p.xlo,xhi:p.xhi,truth:p.mu,truthLabel:'μ = '+p.f(p.mu)+p.u,xfmt:p.tick,aria:'Latest 100 confidence intervals'});
-  $('#covBig').textContent = M ? (100*H/M).toFixed(1)+'%' : '–';
+  intervalPlot($('#ivChart'),{anim:st.anim,newK:st.newK,rows,slots:100,rowH:4.4,lw:1.6,xlo:p.xlo,xhi:p.xhi,truth:p.mu,truthLabel:'μ = '+p.f(p.mu)+p.u,xfmt:p.tick,aria:'Latest 100 confidence intervals'});
+  if(M) countTo($('#covBig'),100*H/M,v=>v.toFixed(1)+'%',st.newK>1?650:420); else { cancelAnimationFrame($('#covBig').__raf); $('#covBig').__v=null; $('#covBig').textContent='–'; }
   $('#covBig').style.color = M && Math.abs(100*H/M-st.lev) > Math.max(3, 300/Math.sqrt(M)) ? css('--miss-ink') : '';
   $('#covOf').innerHTML = M ? `of ${M.toLocaleString('en-US')} intervals captured μ.<br><span class="target">Stated level: ${st.lev}%</span>` : '';
   runPlot($('#runChart'),hits,st.lev);
