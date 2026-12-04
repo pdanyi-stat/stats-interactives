@@ -2123,5 +2123,49 @@ $('axShow').addEventListener('click',()=>{if(anim)return;const e=ev(),ms=$('axMs
 lazy(box,()=>{built=true;draw();});
 })();
 </script><!-- /pz:vizjs -->
+<script id="growjs">/* Grow-in motion for charts: when a chart is redrawn after a click (or first scrolls into view), its bars rise from the
+   baseline with a slight left-to-right stagger and its curves draw across at the same time. Never on slider drags,
+   never with reduced motion. Hosts are listed per page in scripts/motion.py: GROW(['#skChart', ...]). */
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let lastAct=0;
+const act=e=>{const t=e.target;if(t.closest&&t.closest('button,select,[role=tab],[role=radio],label,summary,a,.chip,[data-k]')&&!(t.matches&&t.matches('input[type=range]')))lastAct=performance.now()};
+document.addEventListener('click',act,true);document.addEventListener('change',e=>{if(!(e.target.matches&&e.target.matches('input[type=range]')))lastAct=performance.now()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')act(e)},true);
+const fitLines=svg=>{const W=(svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width)||svg.getBoundingClientRect().width;return [...svg.querySelectorAll('line')].filter(l=>{if(l.closest('.tick,.ax,.axis,.grid'))return false;const c=getComputedStyle(l);if(parseFloat(c.strokeWidth)<1.75||c.stroke==='none')return false;const w=Math.abs((+l.getAttribute('x2')||0)-(+l.getAttribute('x1')||0));return w>=W*.3})};
+const sig=svg=>{const c=[...svg.querySelectorAll('circle')];const st=Math.max(1,Math.floor(c.length/24));return [...svg.querySelectorAll('rect.bar')].map(r=>Math.round(+r.getAttribute('height')||0)).join(',')+'|'+[...svg.querySelectorAll('path.ncurve')].map(p=>(p.getAttribute('d')||'').length).join(',')+'|'+c.length+':'+c.filter((_,i)=>i%st===0).map(e=>Math.round(+e.getAttribute('cx'))+','+Math.round(+e.getAttribute('cy'))).join(';')+'|'+fitLines(svg).map(l=>['x1','y1','x2','y2'].map(a=>Math.round(+l.getAttribute(a))).join(',')).join(';')};
+function play(svg,host){if(RM.matches||!svg||svg._growT&&performance.now()-svg._growT<250)return;
+ const H=host||svg,idx=H===svg?0:[...H.querySelectorAll('svg')].indexOf(svg),h=(H._mem=H._mem||{})[idx]||(H._mem[idx]={_diff:H._diff});
+ const k=sig(svg);if(h._sig===k)return;h._sig=k;svg._growT=performance.now();
+ const all=[...svg.querySelectorAll('rect.bar,rect[class~=bar]')],key=r=>Math.round(+r.getAttribute('x')||0),prev=h._hts,diff=h._diff&&prev;
+ h._hts=new Map(all.map(r=>[key(r),+r.getAttribute('height')||0]));
+ if(diff){all.forEach(r=>{const now=+r.getAttribute('height')||0,was=prev.has(key(r))?prev.get(key(r)):0;if(now<=0||Math.abs(now-was)<0.5)return;
+   r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';r.animate([{transform:'scaleY('+(was/now)+')'},{transform:'scaleY(1)'}],{duration:700,easing:'cubic-bezier(.25,.7,.25,1)',fill:'backwards'})});return}
+ const bars=all.filter(r=>+r.getAttribute('height')>0);
+ const xs=bars.map(r=>+r.getAttribute('x')||0),lo=Math.min(...xs),hi=Math.max(...xs),span=(hi-lo)||1;
+ bars.forEach(r=>{r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';
+  r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:460,delay:((+r.getAttribute('x')||0)-lo)/span*170,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
+ /* scatterplots: dots fade and settle in as one group, then the fitted line draws left to right */
+ const circ=[...svg.querySelectorAll('circle')];
+ if(circ.length>=8){const groups=new Set(circ.map(c=>c.parentNode)),st=Math.max(1,Math.floor(circ.length/24)),dsig=circ.length+':'+circ.filter((_,i)=>i%st===0).map(e=>Math.round(+e.getAttribute('cx'))+','+Math.round(+e.getAttribute('cy'))).join(';'),dotsNew=h._dsig!==dsig;h._dsig=dsig;h._dotsNew=dotsNew;
+  if(dotsNew)groups.forEach(g=>{if(g===svg){if(circ.length<=600)circ.forEach(c=>c.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out',fill:'backwards'}));return}
+   g.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out',fill:'backwards'})});
+  }
+ {const fl=fitLines(svg),lsig=fl.map(l=>['x1','y1','x2','y2'].map(a=>Math.round(+l.getAttribute(a))).join(',')).join(';'),linesNew=h._lsig!==lsig;h._lsig=lsig;const dotsNew=!!h._dotsNew;h._dotsNew=false;
+  if(linesNew)fl.forEach(l=>{const dx=(+l.getAttribute('x2'))-(+l.getAttribute('x1')),dy=(+l.getAttribute('y2'))-(+l.getAttribute('y1')),len=Math.hypot(dx,dy);const dashed=getComputedStyle(l).strokeDasharray!=='none'&&!/^0|^none/.test(getComputedStyle(l).strokeDasharray);
+   if(dashed){l.animate([{opacity:0},{opacity:1}],{duration:380,delay:dotsNew?320:0,fill:'backwards'});return}
+   const rev=dx<0;l.style.strokeDasharray=len;const a=l.animate([{strokeDashoffset:rev?-len:len},{strokeDashoffset:0}],{duration:560,delay:dotsNew?300:0,easing:'cubic-bezier(.3,.6,.2,1)',fill:'backwards'});a.onfinish=a.oncancel=()=>{l.style.strokeDasharray=''}})}
+ svg.querySelectorAll('path.ncurve,path[class~=grow-line]').forEach(p=>{p.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:640,easing:'cubic-bezier(.3,.6,.2,1)',fill:'backwards'})})}
+window.GROW=function(sels,opt){opt=opt||{};
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);(e.target.tagName==='svg'?[e.target]:[...e.target.querySelectorAll('svg')]).forEach(x=>play(x,e.target))}}),{threshold:.35}):null;
+ const watch=(h,sel)=>{if(!h||h._grow)return;h._grow=1;h._diff=(opt.diff||[]).includes(sel);if(io)io.observe(h);
+  new MutationObserver(ms=>{if(performance.now()-lastAct>700)return;const t=new Set();
+   ms.forEach(m=>[...m.addedNodes].forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='svg')t.add(n);else if(n.closest&&n.closest('svg')&&n.matches('rect.bar,path.ncurve,g,circle,line'))t.add(n.closest('svg'));else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(x=>t.add(x))}));
+   t.forEach(x=>play(x,h))}).observe(h,{childList:true,subtree:true})};
+ const go=()=>sels.forEach(s=>document.querySelectorAll(s).forEach(h=>watch(h,s)));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
+})();
+
+GROW(["#s4", "#pn3"],{});</script>
 </body>
 </html>
