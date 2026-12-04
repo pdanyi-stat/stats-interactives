@@ -2413,6 +2413,7 @@ window.COUNT=function(sels){
 window.GROW.sync=sel=>document.querySelectorAll(sel).forEach(h=>(h.tagName==='svg'?[h]:[...h.querySelectorAll('svg')]).forEach(x=>play(x,h,1)));
 })();
 
-GROW(["#aChart", "#bChart", "#cChart"],{});</script>
+GROW(["#aChart", "#bChart", "#cChart"],{});
+COUNT(["#aChips"]);</script>
 </body>
 </html>
