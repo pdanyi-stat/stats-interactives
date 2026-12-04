@@ -1574,12 +1574,15 @@ const L=DATA.lun.rows.map(r=>({n:r[0],v:r[1]})),vals=L.map(r=>r.v),mu=D.mean(val
 const maxd=Math.max(...vals.map(v=>Math.abs(v-mu)));let K=1;
 function sqK(){const w=$('#vaPile').clientWidth||600;K=Math.min(130,w*0.42)/maxd;}
 const done=new Set();let cur=-1;
-function strip(){const host=$('#vaStrip'),W=D.W(host),Hh=172,l=20,r=20;host.innerHTML='';const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,class:'chart',role:'img','aria-label':'Counties and the mean'},host);
+let stripCur=-1,stripDone=0;
+function strip(){const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches,moved=cur!==stripCur&&cur>=0,grew=done.size>stripDone;stripCur=cur;stripDone=done.size;const host=$('#vaStrip'),W=D.W(host),Hh=172,l=20,r=20;host.innerHTML='';const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,class:'chart',role:'img','aria-label':'Counties and the mean'},host);
   const X=v=>l+v/500*(W-l-r);S('line',{x1:l,x2:W-r,y1:142,y2:142,class:'axis'},svg);[0,100,200,300,400,500].forEach(t=>S('text',{x:X(t),y:162,'text-anchor':'middle'},svg,String(t)));
   S('line',{x1:X(mu),x2:X(mu),y1:8,y2:142,class:'meanl'},svg);S('text',{x:X(mu)+5,y:16,class:'meant'},svg,'Mean '+mu.toFixed(1));
   const used=[];L.forEach((c,i)=>{let lv=0;while(used.some(u=>u.l===lv&&Math.abs(u.x-X(c.v))<15))lv++;used.push({x:X(c.v),l:lv});const y=130-lv*21;
-    if(i===cur){S('line',{x1:X(mu),x2:X(c.v),y1:y,y2:y,style:'stroke:var(--dev)','stroke-width':4,'stroke-linecap':'round'},svg);const mx=Math.min(W-r-70,Math.max(l+70,(X(mu)+X(c.v))/2));S('text',{x:mx,y:44,'text-anchor':'middle',style:'font-weight:700;fill:var(--dev-ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px'},svg,`${c.n}: ${D.fx(c.v-mu,2)}`);}
-    const ci=S('circle',{cx:X(c.v),cy:y,r:7,fill:done.has(i)?'var(--s2)':'var(--s1)'},svg);S('title',{},ci,`${c.n}: ${c.v}`);});}
+    if(i===cur){const dl=S('line',{x1:X(mu),x2:X(c.v),y1:y,y2:y,style:'stroke:var(--dev)','stroke-width':4,'stroke-linecap':'round'},svg);
+      /* the deviation stretches out from the mean to the county */
+      if(anim&&moved&&dl.animate){const len=Math.abs(X(c.v)-X(mu));if(len>1){dl.style.strokeDasharray=len+' '+(len+20);dl.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:520,easing:'cubic-bezier(.25,.8,.25,1)'}).onfinish=()=>{dl.style.strokeDasharray=''}}}const mx=Math.min(W-r-70,Math.max(l+70,(X(mu)+X(c.v))/2));S('text',{x:mx,y:44,'text-anchor':'middle',style:'font-weight:700;fill:var(--dev-ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px'},svg,`${c.n}: ${D.fx(c.v-mu,2)}`);}
+    const ci=S('circle',{cx:X(c.v),cy:y,r:7,fill:done.has(i)?'var(--s2)':'var(--s1)'},svg);if(anim&&grew&&i===cur&&done.has(i)&&ci.animate){ci.style.transformBox='fill-box';ci.style.transformOrigin='50% 50%';ci.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'})}S('title',{},ci,`${c.n}: ${c.v}`);});}
 $('#vaTbl').innerHTML=`<tr><th class="l">County</th><th>X</th><th>X − mean</th><th>(X − mean)²</th></tr>`+L.map((c,i)=>`<tr data-i="${i}"><td class="l">${c.n}</td><td>${c.v}</td><td><input data-k="d" inputmode="decimal" aria-label="${c.n} minus the mean"></td><td><input data-k="q" inputmode="decimal" aria-label="${c.n} squared"></td></tr>`).join('');
 function rowCheck(i,silent){const tr=$(`#vaTbl tr[data-i="${i}"]`),d=tr.querySelector('[data-k="d"]'),q=tr.querySelector('[data-k="q"]'),dv=L[i].v-mu;
   const okd=D.near(D.num(d.value),dv,0.06),okq=D.near(D.num(q.value),dv*dv,Math.max(1,Math.abs(dv)*0.12));
@@ -2136,7 +2139,7 @@ window.COUNT=function(sels){
 window.GROW.sync=sel=>document.querySelectorAll(sel).forEach(h=>(h.tagName==='svg'?[h]:[...h.querySelectorAll('svg')]).forEach(x=>play(x,h,1)));
 })();
 
-GROW(["#nrChart", "#pw36", "#pw37"],{});
+GROW(["#nrChart", "#pw36", "#pw37", "#r14A", "#r14B", "#r24A", "#r24B", "#r24C", "#r24D"],{});
 COUNT([".stat"]);</script>
 </body>
 </html>

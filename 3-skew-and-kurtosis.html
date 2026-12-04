@@ -2138,7 +2138,7 @@ window.COUNT=function(sels){
 window.GROW.sync=sel=>document.querySelectorAll(sel).forEach(h=>(h.tagName==='svg'?[h]:[...h.querySelectorAll('svg')]).forEach(x=>play(x,h,1)));
 })();
 
-GROW(["#skChart", "#chChart", "#pgCards", "#caChart"],{"diff": ["#caChart"], "noslide": ["#caChart"]});
+GROW(["#skChart", "#chChart", "#pgCards", "#caChart", "#gdChart", "#apChart"],{"diff": ["#caChart", "#pgCards"], "noslide": ["#caChart"]});
 COUNT(["#caM", "#caMd", "#caS"]);</script>
 </body>
 </html>
