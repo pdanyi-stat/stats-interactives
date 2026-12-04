@@ -300,7 +300,7 @@ figure.xt,figure.swap,figure.ages{margin:16px 0 0;min-width:0}
 .xt .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .xt .chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .xt .chips span{font:500 12.5px var(--font-mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.xt .chips span.on{border-color:var(--s1-line);color:var(--ink);background:color-mix(in srgb,var(--s1) 12%,var(--surface))}
+.xt .chips span.on{border-color:color-mix(in srgb,var(--mci,#307470) 55%,var(--line));color:var(--ink);background:color-mix(in srgb,var(--mci,#307470) 13%,var(--surface))}
 .xt .cap{margin:0;min-height:3.2em;font-size:16px;line-height:1.55;color:var(--ink)}
 .xt svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
 .xt svg .fig{transition:transform 1s cubic-bezier(.45,.05,.3,1),fill .5s,opacity .35s}
@@ -813,7 +813,7 @@ html.presenting .pv-top{display:none}
 .face .ft{position:relative;font:600 26px/1.04 RvSans,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-top:10px;color:var(--k);text-wrap:balance}
 .face .fs2{position:relative;font:500 10.5px RvMono,var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-top:8px;opacity:.82;color:var(--k)}
 .face .cov{position:relative;margin-top:auto;width:100%}
-.face{padding-bottom:32px}.face .mk{left:16px;bottom:11px}
+.face{padding-bottom:32px}.face .mk{left:0;right:0;text-align:center;bottom:11px;padding-left:.08em}
 .gbox{display:flex;flex-direction:column;height:100%;flex:0 1 auto}
 .gbooks{flex:1;display:flex;align-items:flex-end;gap:2px;min-height:0}
 .gbooks .bk:not(.face){flex:0 1 var(--w);min-width:56px}
@@ -893,7 +893,7 @@ main [id]{scroll-margin-top:72px}
  .shelf2{--sh:320px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px}
  .board{margin:0 -16px 8px}.shelf2::-webkit-scrollbar{display:none}
  .gbooks .bk:not(.face){flex:0 0 58px}.bk .ti{font-size:calc(var(--fs) * .8)!important;margin-bottom:54px;max-height:calc(100% - 120px)}.bk .plate{font-size:9.5px;margin-top:46px}
- .face{flex:0 0 150px!important;padding:12px 11px 28px}.face .mk{left:11px;bottom:9px}.face .ft{font-size:19px}
+ .face{flex:0 0 150px!important;padding:12px 11px 28px}.face .mk{left:0;right:0;text-align:center;bottom:9px}.face .ft{font-size:19px}
  .gbox{flex:none;min-width:0!important}.rv .mhd.sh>span:first-child{display:none}
  .mtitle h1{font-size:40px}
 }
@@ -970,6 +970,8 @@ button.sn-pulse{background:var(--snbg)!important;border:1.5px solid var(--sng)!i
 @keyframes snpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sng) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--sng) 22%,transparent)}}
 @media (prefers-reduced-motion:reduce){button.sn-pulse{animation:none}}
 html.presenting .sn{display:none}
+.sn .snl{min-height:1.45em}
+@media (max-width:640px){.sn .snl{min-height:2.9em}}
 </style>
 </head>
 <body>
@@ -1412,7 +1414,7 @@ function XT(host,cfgs,opt){
     flapT.forEach(clearTimeout);flapT=[];const anim=!RM&&step!==lastStep;lastStep=step;
     gTxt.innerHTML='';gHit.innerHTML='';gFrame.innerHTML='';gHead.innerHTML='';
     const head=(y,tid,name,col,nid)=>{const e=mk('text',{x:4,y,'font-size':13,fill:'var(--ink)'},gHead);const a=mk('tspan',{'font-weight':700,fill:col},e);SET(a,tid,null,'','  ');const b=mk('tspan',{},e);if(nid)SET(b,nid);else b.textContent=name;};
-    if(step>=1)head(15,'head-iv',cfg.ivName,'var(--accent-ink)');
+    if(step>=1)head(15,'head-iv',cfg.ivName,'var(--mci,var(--accent-ink))');
     if(step>=2)head(34,'head-dv',null,'var(--s1)',cfg.k+'-question');
     const x0=c=>CX[c]+(CW-cfg.colw[c]*10.5)/2+5;
     if(step===0)ppl.forEach(p=>{p.x=p.cx;p.y=p.cy;});
@@ -1711,7 +1713,7 @@ window.SN=function(cfg){
   const dots='<span class="snd" aria-hidden="true">'+Array.from({length:st.n},(_,k)=>'<i class="'+(k<st.i-1||last?'on':k===st.i-1?'cur':'')+'"'+(st.names&&st.names[k]?' title="'+st.names[k].replace(/"/g,'&quot;')+'"':'')+'></i>').join('')+'</span>';
   const line=!last&&cfg.lines?(typeof cfg.lines==='function'?cfg.lines(st):cfg.lines[st.i]):'';
   const lab=cfg.label?cfg.label(st,last):last?'Done: '+st.n+' of '+st.n:w+' '+st.i+' of '+st.n;
-  el.innerHTML=(cfg.noCount&&!last?'':'<span class="snc">'+lab+'</span>')+dots+(line?'<span class="snl">Next: '+line+'</span>':'');
+  el.innerHTML=(cfg.noCount?'':'<span class="snc">'+lab+'</span>')+dots+(cfg.lines?'<span class="snl"'+(line?'':' aria-hidden="true" style="visibility:hidden"')+'>'+(line?'Next: '+line:'&nbsp;')+'</span>':'');
   if(pressed&&!last&&btn&&!btn.disabled&&!RM.matches)btn.classList.add('sn-pulse')}
  function settle(){clearTimeout(timer);clearTimeout(quietT);if(mo)mo.disconnect();const root=R();if(!root)return;const t0=Date.now(),min=cfg.min||350;
   const done=()=>{if(mo)mo.disconnect();clearTimeout(timer);refresh()};
