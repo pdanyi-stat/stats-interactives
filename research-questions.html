@@ -1063,7 +1063,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <div class="ws" data-ws="q-roads" data-file="questions-roads" data-title="Questions about roads at the state line">
       <label class="wf"><span>Your questions about the roads</span><textarea data-f="roads" data-label="Questions about the roads" rows="4"></textarea></label>
     </div>
-    <button type="button" class="linkbtn" data-reveal="roadsEx">See some questions we might ask</button>
+    <button type="button" class="linkbtn" data-reveal="roadsEx">See some questions I might ask</button>
     <ul class="reveal" id="roadsEx" hidden>
       <li>Why would the quality of a road change so sharply at a state line?</li>
       <li>How do North Carolina and Tennessee each pay for the roads they maintain?</li>
@@ -1083,7 +1083,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <div class="ws" data-ws="q-badges" data-file="questions-badges" data-title="Questions about badges on tombstones">
       <label class="wf"><span>Your questions about the badges</span><textarea data-f="badges" data-label="Questions about the badges" rows="4"></textarea></label>
     </div>
-    <button type="button" class="linkbtn" data-reveal="badgesEx">See some questions we might ask</button>
+    <button type="button" class="linkbtn" data-reveal="badgesEx">See some questions I might ask</button>
     <ul class="reveal" id="badgesEx" hidden>
       <li>Why did so many people once want their membership in a fraternal group carved on their grave?</li>
       <li>What happened to membership in groups like the Freemasons over the twentieth century?</li>
@@ -1100,7 +1100,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <div class="ws" data-ws="q-cons" data-file="questions-consequences" data-title="Consequences of the questions">
       <label class="wf"><span>Consequences you can identify</span><textarea data-f="cons" data-label="Consequences" rows="4"></textarea></label>
     </div>
-    <button type="button" class="linkbtn" data-reveal="consEx">See some consequences we might name</button>
+    <button type="button" class="linkbtn" data-reveal="consEx">See some consequences I might name</button>
     <ul class="reveal" id="consEx" hidden>
       <li>If worse roads follow from how a state raises money, then tax choices made in a state capitol show up in commute times, freight costs and crash rates for the people who live there.</li>
       <li>If the groups behind the tombstone badges once pulled people into civic life, their decline could help explain why fewer people take part in local politics today.</li>
@@ -1108,7 +1108,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   </section>
 
   <section class="part" id="p4"><p class="kick">Part 4</p><h2>Which route does an observation call for?</h2>
-    <p class="lede">Each card below is an observation, and most come from data used elsewhere on this site. Decide whether it is a normal pattern, where we would ask what produces it, or an odd case, where we would ask why it breaks the pattern. Then compare your call with ours and read a question that route might lead to.</p></section>
+    <p class="lede">Each card below is an observation, and most come from data used elsewhere on this site. Decide whether it is a normal pattern, where we would ask what produces it, or an odd case, where we would ask why it breaks the pattern. Then compare your call with mine and read a question that route might lead to.</p></section>
 
   <section class="dcard" id="sort">
     <div class="obs" id="obs"></div>
@@ -1270,7 +1270,7 @@ OBS.forEach((o, i) => {
     d.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const f = d.querySelector('.fbk'), right = b.dataset.v === o.a;
     f.className = 'fbk show ' + (right ? 'ok' : 'info');
-    f.innerHTML = (right ? 'That is our call too. ' : 'We would call it ' + (o.a === 'n' ? 'a normal pattern' : 'an odd case') + ', though you could argue it either way. ') + o.why + ' One question it could lead to is this: <i>' + o.q + '</i>';
+    f.innerHTML = (right ? 'That is my call too. ' : 'I would call it ' + (o.a === 'n' ? 'a normal pattern' : 'an odd case') + ', though you could argue it either way. ') + o.why + ' One question it could lead to is this: <i>' + o.q + '</i>';
   });
   host.appendChild(d);
 });

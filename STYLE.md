@@ -21,7 +21,9 @@ The model is his own course documents in Drive: *Describing Attributes of Data N
 
 1. **Full, connected sentences that explain why.** Ideas are linked with words like "so", "since", "because", "then", "that suggests", "meaning", "recall that", rather than chopped into fragments.
    - From the handouts: "PRE measures make a prediction about the value of the dependent variable without knowing the independent variable. Subsequently, we make a prediction about the dependent variable with knowledge of the independent variable."
-2. **"We" for what the class does together, "you" for what the student does.**
+2. **"We" for what the class does together, "you" for what the student does, and "I" for Paul.** When the copy speaks for the person who made the site (a recommendation, a choice about the data, his own call on an exercise), it says "I", "me" and "my", never "we", "our" or "us".
+   - Right: "I recommend working through the exam with all the help on the first time."
+   - Wrong: "We recommend …", "compare your call with ours", "our data".
    - "Let's take up lambda as an example so as to introduce it and walk through the calculation."
    - "You need, of course, to know how your grouping variable is coded, so be sure to check."
 3. **Set up the data before the task.** Say where the data come from, what each variable measures, how it is coded and which way it runs, which variable is the IV and which is the DV, and only then what to do.
