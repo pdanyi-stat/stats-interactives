@@ -1503,7 +1503,7 @@ function draw(k){
     s=drawSample(n); let sum=0; for(const i of s) sum+=v[i];
     st.means.push(sum/n);
   }
-  st.last=s; render();
+  st.last=s; st.drop=(k===1); render(); st.drop=false;
 }
 
 /* ---------- helpers ---------- */
@@ -1528,6 +1528,7 @@ function showTip(html, ev){
 function hideTip(){ tip.classList.remove('on'); }
 
 /* ---------- histogram ---------- */
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function histogram(box, o){
   // o: lo,w,k,counts,overflow,color,ylab,xfmt,markers,curve,hl,h,tipFn
   box.innerHTML='';
@@ -1550,13 +1551,14 @@ function histogram(box, o){
   const yl=el('text',{x:4,y:11,class:'axlab'},svg); yl.textContent=o.ylab;
   // bars
   const bw=(W-m.l-m.r)*o.w/span;
-  const bars=el('g',{},svg);
+  const bars=el('g',{},svg); let hlBar=null, dropX=null;
   for(let i=0;i<o.counts.length;i++){
     const c=o.counts[i]; const isOv=o.overflow && i===o.k;
     const x=isOv? xs(o.lo+(o.k+0.6)*o.w) : xs(o.lo+i*o.w);
     if(c>0){
       const gap=bw>6?1:bw>3?0.5:0;
-      el('path',{d:barPath(x+gap,ys(c),Math.max(0.8,bw-2*gap),ys(0)-ys(c),Math.min(3,bw/3)),fill:(o.hl===i? o.hlColor : o.color)},bars);
+      const bp=el('path',{d:barPath(x+gap,ys(c),Math.max(0.8,bw-2*gap),ys(0)-ys(c),Math.min(3,bw/3)),fill:(o.hl===i? o.hlColor : o.color)},bars);
+      if(o.hl===i) hlBar={el:bp,cx:x+bw/2,top:ys(c),c};
     }
     const hit=el('rect',{x:x,y:m.t,width:Math.max(bw,4),height:H-m.t-m.b,fill:'transparent'},bars);
     hit.addEventListener('pointerenter',e=>showTip(o.tipFn(i,c,isOv),e));
@@ -1588,12 +1590,21 @@ function histogram(box, o){
     let xv=Math.min(Math.max(mk.x,o.lo),o.overflow? o.lo+(o.k+1.6)*o.w : xmax);
     const px=xs(xv);
     el('line',{x1:px,x2:px,y1:m.t-4,y2:ys(0),stroke:mk.color,'stroke-width':mk.wd||2,'pointer-events':'none'},svg);
+    if(mk.drop) dropX=px;
     let row=0; while(placed.some(p=>p.row===row && Math.abs(p.x-px)<130)) row++;
     placed.push({x:px,row});
     const anchor= px>W-110 ? 'end' : px<m.l+60 ? 'start' : 'middle';
     const t=el('text',{x:px,y:m.t-8-row*15,'text-anchor':anchor,class:'mlab',fill:mk.text||mk.color,'pointer-events':'none'},svg);
     t.textContent=mk.label;
   });
+  /* the newest sample mean drops from its marker into its bin, and that bar steps up by one */
+  if(o.drop && hlBar && dropX!=null && !RMQ.matches && hlBar.el.animate){
+    const r=Math.max(2.5,Math.min(5,bw/2)), dot=el('circle',{cx:hlBar.cx,cy:hlBar.top-r,r,fill:o.hlColor,'pointer-events':'none'},svg);
+    const a=dot.animate([{transform:`translate(${dropX-hlBar.cx}px,${m.t-(hlBar.top-r)}px)`,opacity:0},{opacity:1,offset:.15},{transform:'none',opacity:1}],{duration:270,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'});
+    a.onfinish=()=>dot.remove();
+    const b=hlBar.el; b.style.transformBox='fill-box'; b.style.transformOrigin='50% 100%';
+    b.animate([{transform:`scaleY(${(hlBar.c-1)/hlBar.c})`},{transform:'scaleY(1)'}],{duration:110,delay:250,easing:'ease-out',fill:'backwards'});
+  }
 }
 
 /* ---------- strip of the current sample ---------- */
@@ -1700,7 +1711,8 @@ function render(){
   const curve = (st.curve && M>0) ? (x=>{ const z=(x-p.mu)/se; return M*w*Math.exp(-0.5*z*z)/(se*Math.sqrt(2*Math.PI)); }) : null;
   $('#sdSub').textContent = M ? `${M.toLocaleString('en-US')} sample mean${M>1?'s':''}, each from n = ${n} counties. ${st.zoom?'Zoomed to the region around μ.':'Same horizontal scale as the population in panel A.'}` : 'There are no samples yet, so draw some.';
   histogram($('#sdChart'),{lo,w,k,counts:cS,overflow:ov,color:css('--s1'),hlColor:css('--s2'),hl,ylab:'Samples',xfmt:p.tick,h:280,
-    markers:[{x:p.mu,label:'μ = '+p.mean(p.mu),color:css('--ink'),wd:1.5}].concat(xbar!=null?[{x:xbar,label:'latest x̄ = '+p.mean(xbar),color:css('--s2'),text:css('--s2-ink')}]:[]),
+    markers:[{x:p.mu,label:'μ = '+p.mean(p.mu),color:css('--ink'),wd:1.5}].concat(xbar!=null?[{x:xbar,label:'latest x̄ = '+p.mean(xbar),color:css('--s2'),text:css('--s2-ink'),drop:true}]:[]),
+    drop:!!st.drop,
     curve, aria:`Histogram of ${M} sample means`,
     tipFn:(i,c,isOv)=>{ const pct=M? (100*c/M).toFixed(1):'0';
       if(isOv) return `Above ${p.tick(p.hi)}<br>${c} samples (${pct}%)`;

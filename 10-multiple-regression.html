@@ -1680,7 +1680,7 @@ function renderA(){
     ? `Each ${DAT.unit} now sits at its leftover values, shifted back to the means so the axes stay in familiar units. What remains is variation in ${VK[st.x1].short} among ${DAT.units} with similar ${VK[st.x2].short}.`
     : `Color shows ${VK[st.x2].short}. If dark and light ${DAT.units} sit in different corners, the two IVs travel together and the bivariate slope mixes their effects.`;
 }
-function setView(v){ st.view=v; stepText(); cancelAnimationFrame(st.anim); if(v==='ylo'||v==='xlo'){st.t=0;renderA();return;} const target=v==='partial'?1:0; if(v==='partial')st.t=0; if(reduce){st.t=target;renderA();return;} const from=st.t,t0=performance.now();
+function setView(v){ st.view=v; stepText(); cancelAnimationFrame(st.anim); if(v==='ylo'||v==='xlo'){st.t=0;if(window.GROW&&GROW.hush)GROW.hush(reduce?300:1300);renderSticks(!reduce);return;} if(window.GROW&&GROW.hush)GROW.hush(reduce?300:1400); const target=v==='partial'?1:0; if(v==='partial')st.t=0; if(reduce){st.t=target;renderA();return;} const from=st.t,t0=performance.now();
   const stp=now=>{const p=Math.min(1,(now-t0)/1100),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; st.t=from+(target-from)*e; renderA(); if(p<1)st.anim=requestAnimationFrame(stp);}; st.anim=requestAnimationFrame(stp); }
 
 /* ---------- B: path diagram + decomposition ---------- */
@@ -1906,7 +1906,7 @@ function stepText(){ const c=core(), i=st.trace, x2=VK[st.x2].short, x1=VK[st.x1
     xlo:`<b>Step 3. Predict ${x1} from ${x2} and keep those leftovers too.</b> This is the same idea for the focus IV, so each stick is the part of a ${DAT.unit}'s ${x1} that doesn't simply travel with its ${x2}. ${nm}'s ${x1} leftover is <b>${ex>=0?'+':'−'}${fx(st.x1,Math.abs(ex))}</b>.`,
     partial:`<b>Step 4. Plot leftovers against leftovers.</b> Each ${DAT.unit} moves to its two leftovers, so ${nm} lands at X₁ leftover ${ex>=0?'+':'−'}${fx(st.x1,Math.abs(ex))}, Y leftover ${ey>=0?'+':'−'}${r(Math.abs(ey))} (shifted back to the means so the axes keep familiar units). The slope of this cloud, <b>${sgn(c.ctl.b[0])}</b>, is exactly ${x1}'s coefficient holding ${x2} constant.`};
   $('#aStep').innerHTML=T[st.view]; }
-function renderSticks(){
+function renderSticks(slide){
   const c=core(), box=$('#aChart'); box.innerHTML='';
   const isY=st.view==='ylo', X2=c.X2, Yv=isY?Y:c.X1, f=ols([X2],Yv), a=f.b[1], b=f.b[0];
   const W=Math.max(300,box.clientWidth),H=Math.round(Math.min(470,Math.max(320,W*0.55))),m={l:52,r:16,t:22,b:44};
@@ -1917,15 +1917,22 @@ function renderSticks(){
   const yfmt=isY?(v=>v+'%'):(v=>xtick(st.x1)(v));
   axes(svg,{W,H,m,xs,ys,xlo,xhi,ylo,yhi,xt:xtick(st.x2),yt:yfmt,xl:VK[st.x2].name+' (X₂) →',yl:'↑ '+(isY?DAT.ylong+' (Y)':VK[st.x1].name+' (X₁)')});
   el('line',{x1:xs(xlo),y1:ys(a+b*xlo),x2:xs(xhi),y2:ys(a+b*xhi),stroke:css('--ink'),'stroke-width':2.5},svg);
-  const g=el('g',{},svg);
+  const g=el('g',{},svg), mv=[];
   for(let i=0;i<N;i++){const x=X2[i],y=Yv[i],yh=a+b*x,up=y>=yh,on=i===st.trace;
-    el('line',{x1:xs(x),x2:xs(x),y1:ys(yh),y2:ys(y),stroke:up?css('--s2'):css('--s1'),'stroke-width':on?3.5:1.8,opacity:on?1:.8},g);
+    const sk=el('line',{x1:xs(x),x2:xs(x),y1:ys(yh),y2:ys(y),stroke:up?css('--s2'):css('--s1'),'stroke-width':on?3.5:1.8,opacity:on?1:.8},g);
     const ci=el('circle',{cx:xs(x),cy:ys(y),r:on?6.5:(N>1000?2:4.5),fill:up?css('--s2'):css('--s1'),stroke:css('--surface'),'stroke-width':N>1000?.3:1.2},g);
-    bindTip(ci,()=>`<b>${DAT.states[i]}</b><br>${VK[st.x2].short}: ${fx(st.x2,x)}<br>${isY?DAT.ytip+' '+y.toFixed(1)+'%':VK[st.x1].short+': '+fx(st.x1,y)} · predicted ${isY?yh.toFixed(1)+'%':fx(st.x1,yh)}<br>leftover ${y-yh>=0?'+':'−'}${isY?Math.abs(y-yh).toFixed(1):fx(st.x1,Math.abs(y-yh))}`);}
+    bindTip(ci,()=>`<b>${DAT.states[i]}</b><br>${VK[st.x2].short}: ${fx(st.x2,x)}<br>${isY?DAT.ytip+' '+y.toFixed(1)+'%':VK[st.x1].short+': '+fx(st.x1,y)} · predicted ${isY?yh.toFixed(1)+'%':fx(st.x1,yh)}<br>leftover ${y-yh>=0?'+':'−'}${isY?Math.abs(y-yh).toFixed(1):fx(st.x1,Math.abs(y-yh))}`);
+    if(slide) mv.push([sk,ci,ys(yh)-ys(y),up]);}
   { const i=st.trace,x=X2[i],y=Yv[i],yh=a+b*x,X=xs(x),Yp=ys(y),right=X<W*0.6,lv=y-yh;
     el('circle',{cx:X,cy:Yp,r:10,fill:'none',stroke:css('--ink'),'stroke-width':2.5},svg);
     const t=el('text',{x:X+(right?14:-14),y:Yp+(lv>=0?-10:18),'text-anchor':right?'start':'end',class:'mlab',fill:css('--ink'),style:'paint-order:stroke;stroke:var(--surface);stroke-width:4px'},svg);
-    t.textContent=`${DAT.abbr[i]}: leftover ${lv>=0?'+':'−'}${isY?Math.abs(lv).toFixed(1):fx(st.x1,Math.abs(lv))}`; }
+    t.textContent=`${DAT.abbr[i]}: leftover ${lv>=0?'+':'−'}${isY?Math.abs(lv).toFixed(1):fx(st.x1,Math.abs(lv))}`;
+    if(slide){ const ring=svg.lastChild.previousSibling; mv.push([null,ring,ys(yh)-Yp,lv>=0]); t.animate([{opacity:0},{opacity:1}],{duration:260,delay:620,fill:'backwards'}); } }
+  /* every point starts on the line, at what X₂ predicts for it, and slides out by its leftover while its stick grows behind it */
+  if(slide&&mv.length&&svg.animate){ const o={duration:700,delay:120,easing:'cubic-bezier(.25,.8,.25,1)',fill:'backwards'};
+    if(N>1000) g.animate([{opacity:0},{opacity:1}],{duration:500,delay:120,fill:'backwards'}); /* big datasets: one fade for all the sticks instead of thousands of separate ones */
+    mv.forEach(([sk,ci,dy,up])=>{ if(Math.abs(dy)<.5) return; ci.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],o);
+      if(sk&&N<=1000){ sk.style.transformBox='fill-box'; sk.style.transformOrigin=up?'50% 100%':'50% 0%'; sk.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],o); } }); }
   $('#aChips').innerHTML=`<span class="chip">The line predicts ${isY?DAT.yshort:VK[st.x1].short} from ${VK[st.x2].short}</span><span class="chip">Points <span style="color:var(--s2-ink);font-weight:600">above the line</span> have positive leftovers</span><span class="chip">Points <span style="color:var(--s1-ink);font-weight:600">below</span> have negative leftovers</span>`;
   $('#rampLab').parentElement.parentElement.style.display='none'; $('#lineLab').textContent=`fitted line on ${VK[st.x2].short}`; $('#ghostLab').parentElement.style.display='none';
   $('#aCap').textContent=isY?`The leftovers sum to zero, because the line runs through the middle of the cloud. Whatever pattern remains in these sticks is the part of ${DAT.ypos} that ${VK[st.x2].short} can't explain.`:`These leftovers are ${VK[st.x1].short} with ${VK[st.x2].short}'s influence removed. Some ${DAT.units} have a lot more (or less) ${VK[st.x1].short} than their ${VK[st.x2].short} would suggest.`;
