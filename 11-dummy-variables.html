@@ -1041,6 +1041,21 @@ details.tryit .linkish{background:none;border:0;padding:0;color:var(--s1-ink,var
 .cwtab td.cur{outline:2px solid var(--s1-ink,var(--ink));outline-offset:-2px}
 .cwtab p{font-size:13.5px!important;color:var(--ink-2)!important}
 </style>
+<style id="sncss">
+:root{--sng:#1F8A4C;--snbg:color-mix(in srgb,#1F8A4C 10%,var(--surface,#fff));--snk:#17693A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sng:#46B874;--snbg:color-mix(in srgb,#46B874 14%,var(--surface,#1c1f22));--snk:#8FD9AE}}
+:root[data-theme="dark"]{--sng:#46B874;--snbg:color-mix(in srgb,#46B874 14%,var(--surface,#1c1f22));--snk:#8FD9AE}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;font:500 12px/1.4 RvMono,var(--font-mono,ui-monospace),monospace;letter-spacing:.05em;color:var(--ink-2,#555);text-transform:uppercase}
+.sn .snd{display:inline-flex;gap:5px;align-items:center}
+.sn .snd i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--sng);display:inline-block;box-sizing:border-box}
+.sn .snd i.on{background:var(--sng)}
+.sn .snd i.cur{background:color-mix(in srgb,var(--sng) 45%,transparent)}
+.sn .snl{flex-basis:100%;text-transform:none;letter-spacing:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#222)}
+button.sn-pulse{background:var(--snbg)!important;border:1.5px solid var(--sng)!important;color:var(--snk)!important;animation:snpulse 2.6s ease-in-out infinite}
+@keyframes snpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sng) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--sng) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){button.sn-pulse{animation:none}}
+html.presenting .sn{display:none}
+</style>
 </head>
 <body>
 <nav class="topnav rv" aria-label="Site navigation"><a class="brand" href="index.html"><span class="dot"></span><span class="long">Intro to Political Science Research Methods</span><span class="short">Research methods</span></a><a class="pill ghost" href="index.html">← All modules</a><a class="pill f" href="visualizing-data.html" aria-label="Next: Visualizing data">Next →</a></nav>
@@ -1976,5 +1991,47 @@ $('dmShow').addEventListener('click',()=>{if(anim)return;const e=ev(),ms=$('dmMs
 lazy(box,build);
 })();
 </script><!-- /pz:m11js -->
+<script id="stepnudge">/* Step nudges: pulse Next after each step has finished drawing, show "Step 2 of 5" with dots, and a
+   "Next: ..." line until the last step. One SN({...}) call per stepper; configs live in scripts/steppers.py.
+   cfg: root (selector), next (selector inside root), read(root) -> {i (1-based), n, names?} or null,
+        word ('Step'|'Cell'|'Card'), lines {i: text} (omit for count-only decks), count (true: count only, no pulse),
+        min (ms to wait before the pulse, for animations that do not touch the DOM), doneText(n) optional. */
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+window.SN=function(cfg){
+ const R=()=>typeof cfg.root==='function'?cfg.root():document.querySelector(cfg.root);
+ let pressed=false,timer=null,mo=null,quietT=null;
+ function ui(btn){let el=R().querySelector('.sn[data-for="'+cfg.next+'"]');
+  const row=btn.parentElement;
+  if(!el){el=document.createElement('div');el.className='sn';el.dataset.for=cfg.next;el.setAttribute('aria-live','polite')}
+  if(el.previousElementSibling!==row)row.after(el);
+  return el}
+ function refresh(){const root=R();if(!root)return;const st=cfg.read(root);let btn=root.querySelector(cfg.next);const anchor=btn||(st&&st.i>=st.n&&cfg.alt?root.querySelector(cfg.alt):null);
+  root.querySelectorAll('.sn-pulse').forEach(b=>b.classList.remove('sn-pulse'));
+  const old=root.querySelector('.sn[data-for="'+cfg.next+'"]');
+  if(!st||!anchor||!anchor.offsetParent){if(old&&!anchor)old.remove();return}
+  const el=ui(anchor),last=st.i>=st.n,w=cfg.word||'Step';
+  if(cfg.count){el.innerHTML='<span class="snc">'+w+' '+st.i+' of '+st.n+'</span>';return}
+  const dots='<span class="snd" aria-hidden="true">'+Array.from({length:st.n},(_,k)=>'<i class="'+(k<st.i-1||last?'on':k===st.i-1?'cur':'')+'"'+(st.names&&st.names[k]?' title="'+st.names[k].replace(/"/g,'&quot;')+'"':'')+'></i>').join('')+'</span>';
+  const line=!last&&cfg.lines?(typeof cfg.lines==='function'?cfg.lines(st):cfg.lines[st.i]):'';
+  const lab=cfg.label?cfg.label(st,last):last?'Done: '+st.n+' of '+st.n:w+' '+st.i+' of '+st.n;
+  el.innerHTML=(cfg.noCount&&!last?'':'<span class="snc">'+lab+'</span>')+dots+(line?'<span class="snl">Next: '+line+'</span>':'');
+  if(pressed&&!last&&btn&&!btn.disabled&&!RM.matches)btn.classList.add('sn-pulse')}
+ function settle(){clearTimeout(timer);clearTimeout(quietT);if(mo)mo.disconnect();const root=R();if(!root)return;const t0=Date.now(),min=cfg.min||350;
+  const done=()=>{if(mo)mo.disconnect();clearTimeout(timer);refresh()};
+  const quiet=()=>{clearTimeout(quietT);quietT=setTimeout(()=>{if(Date.now()-t0>=min)done();else quietT=setTimeout(done,min-(Date.now()-t0))},260)};
+  mo=new MutationObserver(quiet);mo.observe(root,{subtree:true,childList:true,attributes:true,characterData:true});quiet();timer=setTimeout(done,4000)}
+ document.addEventListener('click',e=>{const root=R();if(!root||!root.contains(e.target))return;
+  const b=e.target.closest(cfg.next);root.querySelectorAll('.sn-pulse').forEach(x=>x.classList.remove('sn-pulse'));
+  if(b&&root.contains(b)){pressed=true;if(cfg.onNext)cfg.onNext(root)}
+  else if(e.target.closest('button,a,input,select,label,summary,[role=button]'))pressed=false;
+  settle()},true);
+ document.addEventListener('toggle',e=>{const root=R();if(root&&(root===e.target||root.contains(e.target)))settle()},true);
+ document.addEventListener('change',e=>{const root=R();if(root&&root.contains(e.target)){pressed=false;settle()}});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
+ addEventListener('load',refresh)};
+})();
+
+SN({root:'#flDetails',next:'#flNext',alt:'#flPrev',read:r=>{const b=[...r.querySelectorAll('#flSteps button')];const i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true'||x.getAttribute('aria-current')||x.classList.contains('on'));return i<0?null:{i:i+1,n:b.length,names:b.map(x=>x.textContent.replace(/^\d+\s*/,''))}},lines:{1:'bin the dots so the pattern shows.',2:'add the regression lines.',3:'predict ratings from the model.',4:'read the gap between women and men.',5:'compare the two parties.',6:'put both parties in one model.'}});</script>
 </body>
 </html>
