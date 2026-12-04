@@ -2067,21 +2067,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')act(e)},
 const sig=svg=>[...svg.querySelectorAll('rect.bar')].map(r=>Math.round(+r.getAttribute('height')||0)).join(',')+'|'+[...svg.querySelectorAll('path.ncurve')].map(p=>(p.getAttribute('d')||'').length).join(',');
 function play(svg,host){if(RM.matches||!svg||svg._growT&&performance.now()-svg._growT<250)return;
  const k=sig(svg),h=host||svg;if(h._sig===k)return;h._sig=k;svg._growT=performance.now();
- const bars=[...svg.querySelectorAll('rect.bar,rect[class~=bar]')].filter(r=>+r.getAttribute('height')>0);
+ const all=[...svg.querySelectorAll('rect.bar,rect[class~=bar]')],key=r=>Math.round(+r.getAttribute('x')||0),prev=h._hts,diff=h._diff&&prev;
+ h._hts=new Map(all.map(r=>[key(r),+r.getAttribute('height')||0]));
+ if(diff){all.forEach(r=>{const now=+r.getAttribute('height')||0,was=prev.has(key(r))?prev.get(key(r)):0;if(now<=0||Math.abs(now-was)<0.5)return;
+   r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';r.animate([{transform:'scaleY('+(was/now)+')'},{transform:'scaleY(1)'}],{duration:700,easing:'cubic-bezier(.25,.7,.25,1)',fill:'backwards'})});return}
+ const bars=all.filter(r=>+r.getAttribute('height')>0);
  const xs=bars.map(r=>+r.getAttribute('x')||0),lo=Math.min(...xs),hi=Math.max(...xs),span=(hi-lo)||1;
  bars.forEach(r=>{r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';
   r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:460,delay:((+r.getAttribute('x')||0)-lo)/span*170,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
  svg.querySelectorAll('path.ncurve,path[class~=grow-line]').forEach(p=>{p.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:640,easing:'cubic-bezier(.3,.6,.2,1)',fill:'backwards'})})}
-window.GROW=function(sels){
+window.GROW=function(sels,opt){opt=opt||{};
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);(e.target.tagName==='svg'?[e.target]:[...e.target.querySelectorAll('svg')]).forEach(x=>play(x,e.target.querySelectorAll('svg').length>1?x:e.target))}}),{threshold:.35}):null;
- const watch=h=>{if(!h||h._grow)return;h._grow=1;if(io)io.observe(h);
+ const watch=(h,sel)=>{if(!h||h._grow)return;h._grow=1;h._diff=(opt.diff||[]).includes(sel);if(io)io.observe(h);
   new MutationObserver(ms=>{if(performance.now()-lastAct>700)return;const t=new Set();
    ms.forEach(m=>[...m.addedNodes].forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='svg')t.add(n);else if(n.closest&&n.closest('svg')&&n.matches('rect.bar,path.ncurve,g'))t.add(n.closest('svg'));else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(x=>t.add(x))}));
    t.forEach(x=>play(x,h.querySelectorAll('svg').length>1?x:h))}).observe(h,{childList:true,subtree:true})};
- const go=()=>sels.forEach(s=>document.querySelectorAll(s).forEach(watch));
+ const go=()=>sels.forEach(s=>document.querySelectorAll(s).forEach(h=>watch(h,s)));
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
 })();
 
-GROW(["#nrChart", "#pw36", "#pw37"]);</script>
+GROW(["#nrChart", "#pw36", "#pw37"],{});</script>
 </body>
 </html>
