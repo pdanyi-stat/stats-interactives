@@ -1315,6 +1315,208 @@ details.tryit .linkish{background:none;border:0;padding:0;color:var(--s1-ink,var
     </ul>
   </section>
 
+  <section class="part" id="spss"><p class="kick">Lab practice</p><h2>Run it in SPSS</h2></section>
+<section class="dcard skwrap">
+<p>Practice the clicks before lab. This works like the SPSS dialog, with real results from the course Titanic file.</p>
+<details class="rvd skdrawer"><summary>Open the SPSS practice: independent-samples t test</summary><div class="skin">
+<p class="sktask"><b>Task:</b> Using the Titanic data, test whether men and women differed in age. Run it the way you would in SPSS.</p>
+<div class="skr" id="skr"><div class="sktb" id="sktb" role="menubar" aria-label="SPSS menu bar"></div><div class="skstage" id="skstage"></div></div>
+<div id="skfb" class="skfb" aria-live="polite">Start where you would in SPSS: the menu bar.</div>
+<p class="sknote">Practice simulation of the SPSS workflow, not IBM software. Results are real, computed from the course Titanic file (1,309 passengers).</p>
+</div></details>
+</section>
+<style id="skcss">
+/* outside the window: site type and colors */
+.skwrap>p{margin:0}
+.skdrawer .skin{padding:0 14px 14px;display:grid;gap:10px;min-width:0}
+.sktask{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.sktask b{font-weight:600}
+.sknote{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.skfb{font-size:15px;line-height:1.55;border-radius:10px;padding:10px 12px;border:1px solid var(--line,#ccc);border-left:4px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink-2,#333)}
+.skfb.ok{border-left-color:var(--pz-ok,#2c6b1f);background:color-mix(in srgb,var(--pz-ok,#2c6b1f) 11%,var(--surface,#fff));color:var(--ink,#111)}
+.skfb.bad{border-left-color:var(--pz-a,#B07A12);background:var(--pz-abg,#FFF1D6);color:var(--pz-aink,#6B4A00)}
+/* inside the window: SPSS look, same in light and dark mode */
+.skr{font-family:"Segoe UI",Arial,sans-serif;font-size:13px;line-height:1.35;color:#1b1b1b;background:#f3f3f3;border:1px solid #bdbdbd;border-radius:6px;position:relative;min-width:0;text-align:left}
+.skr *{box-sizing:border-box}
+.skr .sktb{background:#fff;border-bottom:1px solid #cfcfcf;display:flex;flex-wrap:wrap;gap:2px;padding:2px 4px;border-radius:6px 6px 0 0}
+.skr .skmi{padding:4px 7px;cursor:pointer;border-radius:3px;color:#1b1b1b}
+.skr .skmi:hover,.skr .skmi.on,.skr .skmi:focus-visible{background:#dbe8f7;outline:none}
+.skr .skdd{position:absolute;background:#fff;border:1px solid #9e9e9e;box-shadow:2px 2px 0 rgba(0,0,0,.12);z-index:5;width:250px;max-width:calc(100% - 4px);padding:2px 0}
+.skr .skdd.sub{z-index:6;width:265px}
+.skr .skdd>div{padding:3px 22px 3px 12px;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;text-overflow:ellipsis;color:#1b1b1b}
+.skr .skdd>div:hover,.skr .skdd>div.on,.skr .skdd>div:focus-visible{background:#cce0f5;outline:none}
+.skr .skdd .ar::after{content:"▸";position:absolute;right:8px}
+.skr .skstage{min-height:470px}
+.skr .skgrid{background:#fff;margin:6px;border:1px solid #cfcfcf;overflow:hidden}
+.skr table.skg{border-collapse:collapse;width:100%;font-size:12px;margin:0}
+.skr table.skg td,.skr table.skg th{border:1px solid #e3e3e3;padding:2px 6px;text-align:right;color:#1b1b1b;background:#fff}
+.skr table.skg td.s{text-align:left}
+.skr table.skg th{background:#efefef;font-weight:400;text-align:center}
+.skr .skdlg{background:#f0f0f0;border:1px solid #8a8a8a;margin:8px;box-shadow:3px 3px 0 rgba(0,0,0,.15)}
+.skr .skdt{background:#fff;padding:5px 8px;border-bottom:1px solid #ccc;display:flex;justify-content:space-between}
+.skr .sklb{background:#fff;border:1px solid #8f8f8f;min-height:30px;padding:2px}
+.skr .sklb.hot{outline:2px dashed #3478c9;outline-offset:-2px;background:#eef5fd}
+.skr .skit{padding:5px 4px;cursor:grab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:none;user-select:none;-webkit-user-select:none;color:#1b1b1b}
+.skr .skit:focus-visible{outline:2px solid #3478c9;outline-offset:-2px}
+.skr .skit.sel{background:#3478c9;color:#fff}
+.skr .skit svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.skr button{font:inherit;color:#1b1b1b!important;background:#fdfdfd!important;border:1px solid #8f8f8f!important;opacity:1!important;-webkit-text-fill-color:#1b1b1b;box-shadow:none;text-transform:none;letter-spacing:normal;min-height:34px;cursor:pointer}
+.skr button:disabled{color:#a5a5a5!important;-webkit-text-fill-color:#a5a5a5;border-color:#c4c4c4!important;cursor:default}
+.skr button.def{border:2px solid #3478c9!important}
+.skr button:focus-visible{outline:2px solid #3478c9;outline-offset:1px}
+.skr .skab{width:34px;height:32px;padding:0;border-radius:2px;font-size:14px}
+.skr .skbt{border-radius:3px;padding:3px 10px;min-width:60px}
+.skr .skbt.def{font-weight:600}
+.skr .skout{background:#fff;margin:6px;border:1px solid #cfcfcf;padding:10px 12px;color:#1b1b1b}
+.skr .skscroll{overflow-x:auto;max-width:100%}
+.skr table.sko{border-collapse:collapse;font-size:12px;margin:4px 0 14px;width:auto;max-width:none;table-layout:auto}
+.skr table.sko td{white-space:nowrap}
+.skr table.sko th{min-width:58px;white-space:normal}
+.skr table.sko tr>th:first-child{min-width:0}
+.skr table.sko td,.skr table.sko th{padding:3px 7px;border-bottom:1px solid #dcdcdc;text-align:right;font-weight:400;background:#fff;color:#1b1b1b}
+.skr table.sko th{color:#264a7a;vertical-align:bottom}
+.skr table.sko td.l{text-align:left;color:#264a7a}
+.skr td.pick{cursor:pointer}
+.skr td.pick:hover{background:#fff2c2}
+.skr td.pick.on{outline:2px solid #d99a1e;outline-offset:-2px}
+.skr .skex{background:#fff8db;border:1.5px solid #d99a1e;color:#111;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5;margin:4px 0 6px}
+.skr .sktt{font-weight:600;font-size:13px;margin:6px 0 2px}
+.skr .skbk{position:absolute;inset:0;background:rgba(0,0,0,.18);z-index:20;border-radius:6px}
+.skr .skmodal{position:absolute;left:50%;transform:translateX(-50%);width:min(290px,92%);z-index:21;margin:0}
+.skr .skmodal input{height:30px;width:70px;font:inherit;font-size:16px;color:#1b1b1b;background:#fff;border:1px solid #8f8f8f;padding:0 4px}
+.skr .nudge{animation:sknd 1s ease 2}
+@keyframes sknd{50%{box-shadow:0 0 0 4px rgba(52,120,201,.35)}}
+@media (prefers-reduced-motion:reduce){.skr .nudge{animation:none;box-shadow:0 0 0 3px rgba(52,120,201,.35)}}
+.skghost{position:fixed;pointer-events:none;z-index:50;background:#3478c9;color:#fff;font:13px "Segoe UI",Arial,sans-serif;padding:4px 8px;border-radius:3px;opacity:.9}
+html.presenting .skwrap,html.presenting #spss{display:none}
+</style>
+<script id="skjs">(()=>{
+const R={"age|sex|1|2":[658,30.585232979,14.28057103,0.55671462,388,28.687070619,14.576995177,0.740034808,0.545257072,0.460428112,2.06063174,1044,0.019792746,0.039585492,1.89816236,0.921155548,0.090635141,3.705689579,2.049723854,798.359853836,0.0203588,0.040717601,0.926057604,0.080366988,3.715957733],"age|sex|2|1":[388,28.687070619,14.576995177,0.740034808,658,30.585232979,14.28057103,0.55671462,0.545257072,0.460428112,-2.06063174,1044,0.019792746,0.039585492,-1.89816236,0.921155548,-3.705689579,-0.090635141,-2.049723854,798.359853836,0.0203588,0.040717601,0.926057604,-3.715957733,-0.080366988],"age|survived|0|1":[619,30.545368821,13.922538721,0.559594078,427,28.918228103,15.061481385,0.728876171,2.721701368,0.099293259,1.796434539,1044,0.03635722,0.072714439,1.627140718,0.905761208,-0.150179129,3.404460564,1.770718223,868.264472619,0.03847919,0.07695838,0.918915668,-0.176415,3.430696435],"age|survived|1|0":[427,28.918228103,15.061481385,0.728876171,619,30.545368821,13.922538721,0.559594078,2.721701368,0.099293259,-1.796434539,1044,0.03635722,0.072714439,-1.627140718,0.905761208,-3.404460564,0.150179129,-1.770718223,868.264472619,0.03847919,0.07695838,0.918915668,-3.430696435,0.176415],"age|pclass|1|2":[284,39.159917958,14.548059115,0.863268486,261,29.506704981,13.638627535,0.844209851,5.893503158,0.015520863,7.972985909,543,0.0,0.0,9.653212977,1.210740002,7.274905059,12.031520895,7.994745283,542.781706092,0.0,0.0,1.20744472,7.281375991,12.025049962],"age|pclass|2|1":[261,29.506704981,13.638627535,0.844209851,284,39.159917958,14.548059115,0.863268486,5.893503158,0.015520863,-7.972985909,543,0.0,0.0,-9.653212977,1.210740002,-12.031520895,-7.274905059,-7.994745283,542.781706092,0.0,0.0,1.20744472,-12.025049962,-7.281375991],"age|pclass|1|3":[284,39.159917958,14.548059115,0.863268486,501,24.816367265,11.958202222,0.534253075,26.633667995,3.12e-07,14.907030226,783,0.0,0.0,14.343550692,0.962200417,12.454752897,16.232348488,14.128602578,499.796638019,0.0,0.0,1.015213685,12.348938256,16.338163128],"age|pclass|3|1":[501,24.816367265,11.958202222,0.534253075,284,39.159917958,14.548059115,0.863268486,26.633667995,3.12e-07,-14.907030226,783,0.0,0.0,-14.343550692,0.962200417,-16.232348488,-12.454752897,-14.128602578,499.796638019,0.0,0.0,1.015213685,-16.338163128,-12.348938256],"age|pclass|2|3":[261,29.506704981,13.638627535,0.844209851,501,24.816367265,11.958202222,0.534253075,4.107088984,0.043052521,4.892501236,760,6.08e-07,1.216e-06,4.690337715,0.958678902,2.808364474,6.572310957,4.694760808,470.699352577,1.753e-06,3.506e-06,0.999057866,2.727172389,6.653503042],"age|pclass|3|2":[501,24.816367265,11.958202222,0.534253075,261,29.506704981,13.638627535,0.844209851,4.107088984,0.043052521,-4.892501236,760,6.08e-07,1.216e-06,-4.690337715,0.958678902,-6.572310957,-2.808364474,-4.694760808,470.699352577,1.753e-06,3.506e-06,0.999057866,-6.653503042,-2.727172389],"fare|sex|1|2":[842,26.154600831,42.486876842,1.464194469,466,46.198096567,63.292598815,2.931973022,65.633855444,0.0,-6.822992524,1306,0.0,0.0,-20.043495735,2.937639997,-25.806505241,-14.28048623,-6.115959911,701.72149185,1e-09,2e-09,3.27724446,-26.477874854,-13.609116616],"fare|sex|2|1":[466,46.198096567,63.292598815,2.931973022,842,26.154600831,42.486876842,1.464194469,65.633855444,0.0,6.822992524,1306,0.0,0.0,20.043495735,2.937639997,14.28048623,25.806505241,6.115959911,701.72149185,1e-09,2e-09,3.27724446,13.609116616,26.477874854],"fare|survived|0|1":[808,23.353830569,34.145095752,1.201220277,500,49.3611836,68.648795307,3.070067458,115.818829797,0.0,-9.103166942,1306,0.0,0.0,-26.007353031,2.856956617,-31.612079328,-20.402626733,-7.888900091,654.001987249,0.0,0.0,3.296702041,-32.480750261,-19.533955801],"fare|survived|1|0":[500,49.3611836,68.648795307,3.070067458,808,23.353830569,34.145095752,1.201220277,115.818829797,0.0,9.103166942,1306,0.0,0.0,26.007353031,2.856956617,20.402626733,31.612079328,7.888900091,654.001987249,0.0,0.0,3.296702041,19.533955801,32.480750261],"fare|pclass|1|2":[323,87.508991641,80.447178249,4.476200736,277,21.17919639,13.607122056,0.817572727,167.048874857,0.0,13.555803812,598,0.0,0.0,66.329795251,4.893092005,56.720061531,75.939528971,14.577167892,343.396708976,0.0,0.0,4.550252542,57.379920654,75.279669848],"fare|pclass|2|1":[277,21.17919639,13.607122056,0.817572727,323,87.508991641,80.447178249,4.476200736,167.048874857,0.0,-13.555803812,598,0.0,0.0,-66.329795251,4.893092005,-75.939528971,-56.720061531,-14.577167892,343.396708976,0.0,0.0,4.550252542,-75.279669848,-57.379920654],"fare|pclass|1|3":[323,87.508991641,80.447178249,4.476200736,708,13.302888701,11.494358453,0.431984444,460.221828031,0.0,24.025671311,1029,0.0,0.0,74.20610294,3.088617254,68.145395579,80.266810302,16.501256296,328.012924364,0.0,0.0,4.496997175,65.359508738,83.052697143],"fare|pclass|3|1":[708,13.302888701,11.494358453,0.431984444,323,87.508991641,80.447178249,4.476200736,460.221828031,0.0,-24.025671311,1029,0.0,0.0,-74.20610294,3.088617254,-80.266810302,-68.145395579,-16.501256296,328.012924364,0.0,0.0,4.496997175,-83.052697143,-65.359508738],"fare|pclass|2|3":[277,21.17919639,13.607122056,0.817572727,708,13.302888701,11.494358453,0.431984444,13.65333644,0.000231982,9.166143715,983,0.0,0.0,7.876307689,0.859282588,6.190068549,9.56254683,8.517860895,438.283243444,0.0,0.0,0.924681418,6.058946827,9.693668552],"fare|pclass|3|2":[708,13.302888701,11.494358453,0.431984444,277,21.17919639,13.607122056,0.817572727,13.65333644,0.000231982,-9.166143715,983,0.0,0.0,-7.876307689,0.859282588,-9.56254683,-6.190068549,-8.517860895,438.283243444,0.0,0.0,0.924681418,-9.693668552,-6.058946827]};
+const ROWS=[[1.0,1.0,"2",29.0,211.3375,3.0],[1.0,1.0,"1",0.9167,151.55,1.0],[1.0,0.0,"2",2.0,151.55,1.0],[1.0,0.0,"1",30.0,151.55,3.0],[1.0,0.0,"2",25.0,151.55,3.0],[1.0,1.0,"1",48.0,26.55,4.0],[1.0,1.0,"2",63.0,77.9583,5.0],[1.0,0.0,"1",39.0,0.0,4.0],[1.0,1.0,"2",53.0,51.4792,4.0],[1.0,0.0,"1",71.0,49.5042,5.0],[1.0,0.0,"1",47.0,227.525,4.0],[1.0,1.0,"2",18.0,227.525,3.0],[1.0,1.0,"2",24.0,69.3,3.0],[1.0,1.0,"2",26.0,78.85,3.0],[1.0,1.0,"1",80.0,30.0,5.0],[1.0,0.0,"1","",25.925,""]];
+
+const V=[["pclass","Passenger Class","n",{1:"First Class",2:"Middle Class",3:"Lower Class"}],["survived","Did the passenger survive","n",{0:"No",1:"Yes"}],["sex","Sex of passenger","n",{1:"Male",2:"Female"}],["age","Age of passenger","s"],["fare","Fare in British Pounds","s"],["age5","Age in Five Categories","o"]];
+const VM=Object.fromEntries(V.map(v=>[v[0],v]));
+const ICON={s:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11 11 2l3 3-9 9z" fill="#e9d48a" stroke="#7a6522" stroke-width="1"/><path d="M5 8l1 1M7 6l1 1M9 4l1 1" stroke="#7a6522" stroke-width="1"/></svg>',
+ n:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="11" r="3" fill="#d8553f"/><circle cx="11.5" cy="11" r="3" fill="#3f7fd8"/><circle cx="8" cy="5" r="3" fill="#4cae4f"/></svg>',
+ o:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="5" fill="#d8553f"/><rect x="6.5" y="6" width="3" height="8" fill="#3f7fd8"/><rect x="11" y="3" width="3" height="11" fill="#4cae4f"/></svg>'};
+const root=document.getElementById('skr');if(!root)return;
+const q=s=>root.querySelector(s),$=id=>document.getElementById(id),st=$('skstage'),tb=$('sktb'),sp=root;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,beh=RM?'auto':'smooth';
+let S={test:[],group:null,codes:null,sel:null,selIn:null};
+function fb(t,k){const f=$('skfb');f.innerHTML=t;f.className='skfb'+(k==='ok'?' ok':k==='bad'?' bad':'')}
+const act=(el,fn)=>{el.tabIndex=0;el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e)}})};
+const MENUS=["File","Edit","View","Data","Transform","Analyze","Graphs","Utilities","Extensions","Window","Help"];
+const AN=["Reports","Descriptive Statistics","Bayesian Statistics","Tables","Compare Means and Proportions","General Linear Model","Generalized Linear Models","Mixed Models","Correlate","Regression","Loglinear","Classify","Dimension Reduction","Scale","Nonparametric Tests","Forecasting","Survival","Multiple Response"];
+const CM=["Means...","One-Sample T Test...","One-Sample Proportions...","Independent-Samples T Test...","Summary Independent-Samples T Test...","Independent-Samples Proportions...","Paired-Samples T Test...","Paired-Samples Proportions...","One-Way ANOVA..."];
+const WRONG={"Means...":"Means gives group averages, but no t test or p-value.","One-Sample T Test...":"A one-sample t test compares one group to a fixed number. Here we compare two groups, men and women.","Paired-Samples T Test...":"Paired tests are for two measures on the same cases, like before and after. Men and women are two separate groups.","One-Way ANOVA...":"ANOVA compares three or more groups. With two groups, the course uses the independent-samples t test.","Summary Independent-Samples T Test...":"That version takes typed-in summary numbers. We have the raw data, so use the regular one.","One-Sample Proportions...":"Proportions tests are for yes/no outcomes. Age is measured in years.","Independent-Samples Proportions...":"Proportions tests are for yes/no outcomes. Age is measured in years.","Paired-Samples Proportions...":"Paired tests are for two measures on the same cases."};
+let openM=null;
+function closeDD(){sp.querySelectorAll('.skdd').forEach(e=>e.remove());tb.querySelectorAll('.skmi').forEach(e=>e.classList.remove('on'));openM=null}
+function place(el,left,top){const W=sp.clientWidth;el.style.left=Math.max(0,Math.min(left,W-el.offsetWidth-2))+'px';el.style.top=top+'px'}
+MENUS.forEach(m=>{const e=document.createElement('div');e.className='skmi';e.setAttribute('role','menuitem');e.textContent=m;tb.appendChild(e);
+act(e,ev=>{ev.stopPropagation();const was=openM===m;closeDD();if(was)return;
+if(m!=='Analyze'){fb(m+' holds '+(m==='Transform'?'recodes and computed variables':m==='Graphs'?'charts':'file and display tools')+'. Tests are under Analyze.','bad');return}
+e.classList.add('on');openM=m;const d=document.createElement('div');d.className='skdd';d.setAttribute('role','menu');sp.appendChild(d);
+AN.forEach(a=>{const i=document.createElement('div');i.textContent=a;i.className='ar';i.setAttribute('role','menuitem');d.appendChild(i);
+act(i,ev2=>{ev2.stopPropagation();d.querySelectorAll('div').forEach(x=>x.classList.remove('on'));sp.querySelectorAll('.skdd.sub').forEach(x=>x.remove());
+if(a!=='Compare Means and Proportions'){fb('Not under '+a+'. A t test compares the means of two groups, so look for a menu about comparing means.','bad');return}
+i.classList.add('on');const s=document.createElement('div');s.className='skdd sub';s.setAttribute('role','menu');sp.appendChild(s);
+CM.forEach(c=>{const j=document.createElement('div');j.textContent=c;j.setAttribute('role','menuitem');s.appendChild(j);
+act(j,ev3=>{ev3.stopPropagation();if(c!=='Independent-Samples T Test...'){fb(WRONG[c],'bad');return}closeDD();fb('Right menu. Now move variables into the boxes: select one and press an arrow, double-click it, or drag it into a box.','ok');openDlg()})});
+place(s,d.offsetLeft+d.offsetWidth-12,d.offsetTop+i.offsetTop+4);const f0=s.firstChild;if(ev2.type==='keydown'&&f0)f0.focus()})});
+place(d,e.offsetLeft,tb.offsetHeight);if(ev.type==='keydown'&&d.firstChild)d.firstChild.focus()})});
+document.addEventListener('click',e=>{if(!root.contains(e.target)||!e.target.closest('.skdd,.skmi'))closeDD()});
+root.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
+const num=x=>{if(x===''||x==null)return '.';if(typeof x==='string')return x;const s=x.toFixed(2);return Math.abs(x)<1?s.replace(/^(-?)0\./,'$1.'):s};
+function editor(){st.innerHTML='<div class="skgrid"><div class="skscroll"><table class="skg"><tr><th></th>'+V.map(v=>'<th>'+v[0]+'</th>').join('')+'</tr>'+ROWS.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map(x=>'<td'+(typeof x==='string'&&x!==''?' class="s"':'')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div><div style="padding:4px 8px;color:#777;font-size:12px">… 1,309 cases</div></div>'}
+function itemHTML(n){const v=VM[n];return ICON[v[2]]+v[1]+' ['+n+']'}
+function openDlg(){S={test:[],group:null,codes:null,sel:null,selIn:null};drawDlg()}
+function nudge(el){if(!el)return;el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge')}
+function moveTo(box,n){const v=VM[n];
+ if(box==='test'){if(v[2]!=='s'){fb(v[1]+' is '+(v[2]==='n'?'nominal':'ordinal')+'. The test variable is the DV you are averaging, so it has to be measured in numbers, like age in years.','bad');return false}
+  S.test=[n];fb('Good. '+v[1]+' is the variable we average in each group.'+(S.group?'':' Now choose the grouping variable.'),'ok')}
+ else{if(v[2]==='s'){fb(v[1]+' is measured in numbers. The grouping variable is the IV that splits cases into two groups, like sex.','bad');return false}
+  if(n==='age5'){fb('Age in Five Categories has five groups, and a t test compares two.','bad');return false}
+  if(S.group){fb('Only one grouping variable fits. Move '+S.group+' back out first.','bad');return false}
+  S.group=n;S.codes=null;fb('Good. SPSS now shows '+n+'(? ?): it still needs to know which two codes to compare. Press Define Groups.','ok')}
+ S.sel=null;S.selIn=null;drawDlg();if(box==='group')nudge($('skdg'));return true}
+function moveOut(box,n){if(box==='test')S.test=S.test.filter(x=>x!==n);else{S.group=null;S.codes=null}S.sel=null;S.selIn=null;drawDlg()}
+function select(el){const n=el.dataset.n,from=el.dataset.in||null;S.sel=n;S.selIn=from;st.querySelectorAll('.skit').forEach(o=>o.classList.toggle('sel',o===el));
+ const aT=$('skaT'),aG=$('skaG');aT.textContent=from==='test'?'◀':'▶';aG.textContent=from==='group'?'◀':'▶'}
+function drawDlg(){const left=V.map(v=>v[0]).filter(n=>!S.test.includes(n)&&S.group!==n);const gl=S.group?S.group+'('+(S.codes?S.codes.join(' '):'? ?')+')':'';
+st.innerHTML='<div class="skdlg"><div class="skdt"><span>Independent-Samples T Test</span><span aria-hidden="true">✕</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:8px;padding:10px">'+
+'<div class="sklb" style="height:200px;overflow:auto" data-drop="list" aria-label="Variables">'+left.map(n=>'<div class="skit'+(S.sel===n&&!S.selIn?' sel':'')+'" data-n="'+n+'" tabindex="0">'+itemHTML(n)+'</div>').join('')+'</div>'+
+'<div style="display:flex;flex-direction:column;gap:60px;padding-top:22px"><button type="button" class="skab" id="skaT" aria-label="Move to or from test variables">'+(S.selIn==='test'?'◀':'▶')+'</button><button type="button" class="skab" id="skaG" aria-label="Move to or from grouping variable">'+(S.selIn==='group'?'◀':'▶')+'</button></div>'+
+'<div><div>Test Variable(s):</div><div class="sklb" style="height:90px" data-drop="test">'+S.test.map(n=>'<div class="skit'+(S.sel===n&&S.selIn==='test'?' sel':'')+'" data-n="'+n+'" data-in="test" tabindex="0">'+itemHTML(n)+'</div>').join('')+'</div>'+
+'<div style="margin-top:8px">Grouping Variable:</div><div class="sklb" style="min-height:32px" data-drop="group">'+(S.group?'<div class="skit'+(S.selIn==='group'?' sel':'')+'" data-n="'+S.group+'" data-in="group" tabindex="0">'+gl+'</div>':'')+'</div>'+
+'<button type="button" class="skbt" id="skdg" style="margin-top:6px" '+(S.group?'':'disabled')+'>Define Groups...</button></div></div>'+
+'<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 10px 10px"><button type="button" class="skbt def" id="skok" '+(S.test.length&&S.group&&S.codes?'':'disabled')+'>OK</button><button type="button" class="skbt">Paste</button><button type="button" class="skbt" id="skrs">Reset</button><button type="button" class="skbt" id="skcx">Cancel</button><button type="button" class="skbt">Help</button></div></div>';
+st.querySelectorAll('.skit').forEach(el=>{
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el)}});
+ el.addEventListener('pointerdown',ev=>{const n=el.dataset.n,from=el.dataset.in||null,x0=ev.clientX,y0=ev.clientY;let g=null,hot=null;
+  select(el);try{el.setPointerCapture(ev.pointerId)}catch(_){}
+  const mv=e=>{if(!g&&Math.hypot(e.clientX-x0,e.clientY-y0)>6){g=document.createElement('div');g.className='skghost';g.textContent=VM[n][1];document.body.appendChild(g)}
+   if(g){g.style.left=(e.clientX+8)+'px';g.style.top=(e.clientY+8)+'px';const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.skr [data-drop]');if(hot&&hot!==b)hot.classList.remove('hot');hot=b;if(b)b.classList.add('hot')}};
+  const up=e=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+   if(g){g.remove();if(hot)hot.classList.remove('hot');const d=hot&&hot.dataset.drop;
+    if(d&&d!=='list'&&d!==from){if(from)moveOut(from,n);moveTo(d,n)}else if(d==='list'&&from)moveOut(from,n);else drawDlg()}};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+ el.addEventListener('dblclick',()=>{const n=el.dataset.n,from=el.dataset.in;if(from)return moveOut(from,n);const v=VM[n];moveTo(v[2]==='s'?'test':'group',n)})});
+st.querySelectorAll('[data-drop="test"],[data-drop="group"]').forEach(b=>b.addEventListener('click',ev=>{if(ev.target.closest('.skit'))return;if(S.sel&&!S.selIn)moveTo(b.dataset.drop,S.sel)}));
+const arrow=box=>()=>{if(!S.sel)return fb('Select a variable in the list first, then press the arrow. You can also double-click it or drag it into a box.','bad');if(S.selIn===box)return moveOut(box,S.sel);if(S.selIn)return;moveTo(box,S.sel)};
+$('skaT').onclick=arrow('test');$('skaG').onclick=arrow('group');
+$('skdg').onclick=defGroups;$('skrs').onclick=openDlg;$('skcx').onclick=()=>{editor();fb('Dialog closed. Start again from Analyze.','n')};$('skok').onclick=run}
+function defGroups(){const v=VM[S.group];const dlg=st.querySelector('.skdlg');const bk=document.createElement('div');bk.className='skbk';sp.appendChild(bk);
+const box=document.createElement('div');box.className='skdlg skmodal';box.setAttribute('role','dialog');box.setAttribute('aria-label','Define Groups');box.style.top=((dlg?dlg.offsetTop:0)+tb.offsetHeight+40)+'px';
+box.innerHTML='<div class="skdt"><span>Define Groups</span><button type="button" id="skgq" aria-label="Close" style="min-height:0;padding:0 6px;border:0!important;background:transparent!important">✕</button></div><div style="padding:10px"><div style="margin-bottom:8px">● Use specified values</div><div style="display:grid;grid-template-columns:70px 80px;gap:6px;align-items:center;margin-left:10px"><label for="skg1">Group 1:</label><input id="skg1" inputmode="numeric" enterkeyhint="next" autocomplete="off"><label for="skg2">Group 2:</label><input id="skg2" inputmode="numeric" enterkeyhint="done" autocomplete="off"></div><div style="margin:8px 0 0;color:#6b6b6b">○ Cut point:</div><div id="skgerr" style="color:#a3301b;min-height:16px;margin-top:6px;font-size:12px"></div></div><div style="display:flex;justify-content:center;gap:8px;padding:0 10px 12px"><button type="button" class="skbt def" id="skgc">Continue</button><button type="button" class="skbt" id="skgx">Cancel</button><button type="button" class="skbt">Help</button></div>';
+sp.appendChild(box);const close=()=>{box.remove();bk.remove()};
+const cancel=()=>{close();drawDlg();const d=$('skdg');d&&d.focus()};
+$('skgx').onclick=cancel;$('skgq').onclick=cancel;bk.onclick=cancel;
+box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();cancel()}});
+$('skg1').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('skg2').focus()}});
+$('skg2').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('skgc').click()}});
+$('skgc').onclick=()=>{const a=$('skg1').value.trim(),b=$('skg2').value.trim();if(!a||!b){$('skgerr').textContent='Enter a value for both groups first.';return}S.codes=[a,b];const codes=Object.keys(v[3]);close();
+const bad=!codes.includes(a)||!codes.includes(b)||a===b;
+if(bad)fb(v[1]+' is coded '+codes.map(c=>c+' = '+v[3][c]).join(', ')+'. With '+a+' and '+b+', at least one group would be empty. Check the codes in Variable View.','bad');else fb('Groups defined. The box now reads '+S.group+'('+a+' '+b+'). Press OK to run the test.','ok');
+drawDlg();const ok=$('skok');nudge(ok);try{ok.scrollIntoView({block:'nearest',behavior:beh})}catch(_){}try{ok.focus({preventScroll:true})}catch(_){}};
+try{box.scrollIntoView({block:'nearest'})}catch(_){}setTimeout(()=>{try{$('skg1').focus({preventScroll:true})}catch(_){}},50)}
+const fp=x=>x<0.001?'<.001':x.toFixed(3).replace(/^0/,''),fk=(x,d)=>{const s=x.toFixed(d);return Math.abs(x)<1?s.replace(/^(-?)0\./,'$1.'):s};
+function run(){const tv=S.test[0],gv=S.group,[a,b]=S.codes,r=R[tv+'|'+gv+'|'+a+'|'+b];
+if(!r){st.innerHTML='<div class="skout"><div class="sktt">T-Test</div><div style="color:#a3301b">Warnings: The Independent Samples table is not produced. At least one of the groups is empty.</div></div>';fb('SPSS ran, but one group had no cases. '+VM[gv][1]+' uses codes '+Object.keys(VM[gv][3]).join(' and ')+'. Reopen the dialog from Analyze and fix Define Groups.','bad');return}
+const L=VM[gv][3],onTask=tv==='age'&&gv==='sex',g1=L[a],g2=L[b],dv=VM[tv][1].toLowerCase(),u=tv==='age'?' years':' pounds';let done=false;
+const c=(k,v)=>'<td class="pick" data-k="'+k+'" tabindex="0">'+v+'</td>';
+st.innerHTML='<div class="skout"><div class="sktt">T-Test</div><div style="font-size:12px;margin:8px 0 2px">Group Statistics</div><div class="skscroll"><table class="sko"><tr><th></th><th>'+gv+'</th><th>N</th><th>Mean</th><th>Std. Deviation</th><th>Std. Error Mean</th></tr>'+
+'<tr><td class="l">'+VM[tv][1]+'</td><td class="l">'+g1+'</td>'+c('n1',r[0])+c('m1',r[1].toFixed(4))+c('s1',r[2].toFixed(5))+c('e1',fk(r[3],5))+'</tr><tr><td></td><td class="l">'+g2+'</td>'+c('n2',r[4])+c('m2',r[5].toFixed(4))+c('s2',r[6].toFixed(5))+c('e2',fk(r[7],5))+'</tr></table></div>'+
+'<div style="font-size:12px;margin:8px 0 2px">Independent Samples Test</div><div class="skscroll"><table class="sko"><tr><th></th><th colspan="2" style="text-align:center">Levene\'s Test for Equality of Variances</th><th colspan="8" style="text-align:center">t-test for Equality of Means</th></tr><tr><th></th><th>F</th><th>Sig.</th><th>t</th><th>df</th><th>One-Sided p</th><th>Two-Sided p</th><th>Mean Difference</th><th>Std. Error Difference</th><th>95% CI Lower</th><th>Upper</th></tr>'+
+'<tr><td class="l">Equal variances assumed</td>'+c('lev',fk(r[8],3))+c('levp',fp(r[9]))+c('t',fk(r[10],3))+c('df',r[11])+c('one',fp(r[12]))+c('two',fp(r[13]))+c('md',fk(r[14],5))+c('se',fk(r[15],5))+c('lo',fk(r[16],5))+c('hi',fk(r[17],5))+'</tr>'+
+'<tr><td class="l">Equal variances not assumed</td><td></td><td></td>'+c('wt',fk(r[18],3))+c('wdf',r[19].toFixed(3))+c('none1',fp(r[20]))+c('none2',fp(r[21]))+c('wmd',fk(r[14],5))+c('wse',fk(r[22],5))+c('wlo',fk(r[23],5))+c('whi',fk(r[24],5))+'</tr></table></div>'+
+'<div id="skexb" class="skex" aria-live="polite">First, tap the p-value you would report. After that, tap any number to see what it means.</div></div>';
+fb((onTask?'That is the right test for the task. ':'That runs, but the task asked about age by sex. ')+'Tap the p-value you would report in the output.',onTask?'ok':'bad');
+const P=v=>fp(v),n2=x=>Math.abs(x).toFixed(2),inc0=r[16]<0&&r[17]>0;
+const EX={n1:'N for '+g1+': '+r[0]+' passengers with a known '+dv+'. Passengers missing the value are left out.',n2:'N for '+g2+': '+r[4]+' passengers with a known '+dv+'.',
+m1:'The mean '+dv+' for '+g1+': '+r[1].toFixed(2)+u+'.',m2:'The mean '+dv+' for '+g2+': '+r[5].toFixed(2)+u+'.',
+s1:'Std. Deviation for '+g1+': '+dv+' typically falls about '+r[2].toFixed(2)+u+' from the group mean.',s2:'Std. Deviation for '+g2+': '+dv+' typically falls about '+r[6].toFixed(2)+u+' from the group mean.',
+e1:'Std. Error Mean for '+g1+': SD ÷ √N = '+r[2].toFixed(2)+' ÷ √'+r[0]+' = '+r[3].toFixed(2)+'. How much this group\'s mean would vary from sample to sample.',e2:'Std. Error Mean for '+g2+': SD ÷ √N = '+r[6].toFixed(2)+' ÷ √'+r[4]+' = '+r[7].toFixed(2)+'.',
+lev:'Levene\'s F tests whether the two groups spread out equally. It is not the test of the means.',levp:'Levene\'s Sig. = '+P(r[9])+'. This tests equal spread, not equal means. In class we read the Equal variances assumed row either way.',
+t:'t = Mean Difference ÷ Std. Error Difference = '+r[14].toFixed(2)+' ÷ '+r[15].toFixed(2)+' = '+r[10].toFixed(2)+'. The gap sits about '+n2(r[10])+' standard errors away from 0.',
+df:'df = N₁ + N₂ − 2 = '+r[0]+' + '+r[4]+' − 2 = '+r[11]+'.',
+one:'One-Sided p = '+P(r[12])+', for an H₁ that names a direction in advance. The course reports the Two-Sided p.',
+two:'Two-Sided p = '+P(r[13])+'. If H₀ were true (no difference), a gap this large or larger would turn up '+(r[13]<0.001?'fewer than 1 time in 1,000':'about '+Math.round(r[13]*100)+' times in 100')+'. '+(r[13]<.05?'Below .05, so we reject H₀.':'Above .05, so we fail to reject H₀.'),
+md:'Mean Difference = '+g1+' − '+g2+' = '+r[1].toFixed(2)+' − '+r[5].toFixed(2)+' = '+r[14].toFixed(2)+u+'. The sign only shows which group you entered as Group 1.',
+se:'Std. Error Difference = '+r[15].toFixed(2)+'. How much the gap between the two means would vary from sample to sample.',
+lo:'95% CI for the difference: '+r[16].toFixed(2)+' to '+r[17].toFixed(2)+u+'. '+(inc0?'It includes 0, so a true difference of 0 is plausible and we fail to reject H₀.':'It does not include 0, so we reject H₀ at .05, the same conclusion as the p-value.'),
+wt:'The Welch version of t, which does not assume equal spread. In class we read the row above.',wdf:'Welch df, which usually is not a whole number. In class we read the row above.',
+none1:'In class we read the Equal variances assumed row, and the Two-Sided p.',none2:'In class we read the Equal variances assumed row, one row up.',
+wmd:'Same Mean Difference as the row above.',wse:'The Welch standard error. In class we read the row above.',wlo:'The Welch interval. In class we read the interval in the row above.'};
+EX.hi=EX.lo;EX.whi=EX.wlo;
+const TASK={lev:'That is Levene\'s F, a test of whether the groups spread out equally. It is not the test of the means.',levp:'That is Levene\'s Sig., which tests equal spread, not equal means. A common mix-up: read the t test columns to the right.',one:'Right row, wrong column. The course reports the Two-Sided p, since H₁ just says the groups differ.',none1:'In class we read the Equal variances assumed row. And the course uses the Two-Sided p.',none2:'In class we read the Equal variances assumed row, one row up.'};
+const show=k=>{const x=$('skexb');x.textContent=EX[k];try{x.scrollIntoView({block:'nearest',behavior:beh})}catch(_){}};
+st.querySelectorAll('td.pick').forEach(td=>act(td,()=>{const k=td.dataset.k;st.querySelectorAll('td.pick').forEach(x=>x.classList.remove('on'));td.classList.add('on');
+if(!done&&TASK[k]){fb(TASK[k],'bad');show(k);return}
+if(!done&&k==='two'){done=true;fb('Yes. That is the p-value to report. Now tap any other number in the output to see what it means, like the confidence interval for the difference.','ok')}
+show(k)}))}
+editor();
+})();</script>
+
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
     Petitions: Carpenter, Daniel, and Colin D. Moore. 2014. “When Canvassers Became Activists: Antislavery Petitioning and the Political Mobilization of American Women.” <i>American Political Science Review</i> 108 (3): 479–98, <a href="https://doi.org/10.1017/S000305541400029X">doi.org/10.1017/S000305541400029X</a>. Data from the Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/27176">doi.org/10.7910/DVN/27176</a> (<a href="data/antislavery_petitions.sav">antislavery_petitions.sav</a>), drawn from the Records of the U.S. House of Representatives at the National Archives. We use the 8,609 petitions with 1,000 signatures or fewer.
     County data: 2026 news-desert and turnout data for 2,709 counties in 38 states (<a href="data/newsdeserts_turnout2026.sav">newsdeserts_turnout2026.sav</a>, built for this course in November 2026). Local news outlets per county come from the Medill State of Local News Project's 2026 report. 2026 votes are AP county results as published by NBC News, counted for the governor's race where there was one and otherwise the U.S. Senate race, and they are <b>unofficial counts as of Nov. 25, 2026</b>, before states certified. Turnout divides those votes by the citizen voting-age population from the American Community Survey, 2019–2023, and 2024 turnout uses Tony McGovern's county presidential results.
