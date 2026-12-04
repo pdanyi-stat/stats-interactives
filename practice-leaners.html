@@ -2179,6 +2179,26 @@ window.GROW=function(sels,opt){opt=opt||{};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
 /* GROW.hush(ms): changes in the next ms are recorded but not animated (a page running its own motion). GROW.sync(sel): record the current state now. */
 window.GROW.hush=ms=>{hushT=performance.now()+ms};
+/* COUNT(sels): numbers inside these readouts count from their old value to their new one when a click changes them.
+   Text is compared node by node; a node only counts when its wording is unchanged and just its numbers differ
+   (so "p = .043" to "p < .001" simply switches). Never during drags, sliders, hushed motion or reduced motion. */
+window.COUNT=function(sels){
+ const NUM=/[+−-]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)/g,sk=t=>t.replace(NUM,'#'),val=x=>parseFloat(x.replace(/[,+]/g,'').replace('−','-'));
+ const fmt=(v,tpl,neg)=>{const dp=(tpl.split('.')[1]||'').length,lead0=!/^[+−-]?\./.test(tpl),comma=/\d,\d/.test(tpl);
+  let a=Math.abs(v).toFixed(dp);if(comma){const [i,d]=a.split('.');a=i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d!=null?'.'+d:'')}if(!lead0)a=a.replace(/^0\./,'.');
+  const r=Math.abs(v)<Math.pow(10,-dp)/2;return (v<0&&!r?neg:(/^\+/.test(tpl)&&!r?'+':''))+a};
+ const texts=h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),o=[];let n;while(n=w.nextNode())o.push(n);return o};
+ const watch=h=>{if(!h||h._count)return;h._count=1;h.style.fontVariantNumeric='tabular-nums';let snap=texts(h).map(n=>n.data),runs=[];
+  const mo=new MutationObserver(()=>{const now=texts(h),cur=now.map(n=>n.data);
+   const live=performance.now()-lastAct<700&&performance.now()>=hushT&&!RM.matches&&cur.length===snap.length;
+   runs.forEach(cancelAnimationFrame);runs=[];
+   if(live)now.forEach((n,i)=>{const was=snap[i],is=cur[i];if(was===is||sk(was)!==sk(is))return;const A=was.match(NUM),B=is.match(NUM);if(!A||A.length!==B.length)return;
+    const neg=/−/.test(was+is)?'−':'-',parts=is.split(NUM),from=A.map(val),to=B.map(val),t0=performance.now(),D=420;
+    const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-p,3);n.data=parts.map((x,j)=>x+(j<B.length?(p<1?fmt(from[j]+(to[j]-from[j])*e,B[j],neg):B[j]):'')).join('');mo.takeRecords();if(p<1)runs.push(requestAnimationFrame(step))};
+    step(t0)});
+   snap=cur});mo.observe(h,{childList:true,subtree:true,characterData:true})};
+ const go=()=>sels.forEach(s=>document.querySelectorAll(s).forEach(watch));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
 window.GROW.sync=sel=>document.querySelectorAll(sel).forEach(h=>(h.tagName==='svg'?[h]:[...h.querySelectorAll('svg')]).forEach(x=>play(x,h,1)));
 })();
 

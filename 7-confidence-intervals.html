@@ -1842,7 +1842,7 @@ const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function countTo(node,to,fmt,dur){ const from=node.__v; node.__v=to;
   if(from==null||RMQ.matches||Math.abs(from-to)<1e-9){ node.textContent=fmt(to); return; }
   cancelAnimationFrame(node.__raf); const t0=performance.now();
-  const stp=now=>{ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); node.textContent=fmt(from+(to-from)*e); if(p<1) node.__raf=requestAnimationFrame(stp); };
+  const stp=now=>{ const p=Math.max(0,Math.min(1,(now-t0)/dur)), e=1-Math.pow(1-p,3); node.textContent=fmt(from+(to-from)*e); if(p<1) node.__raf=requestAnimationFrame(stp); };
   node.__raf=requestAnimationFrame(stp); }
 
 /* ---- running coverage line ---- */
