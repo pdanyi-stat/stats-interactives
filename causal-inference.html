@@ -739,6 +739,11 @@ button.locked{cursor:not-allowed}
 .an-drop{animation:ciDrop .55s cubic-bezier(.3,.7,.2,1) both}
 .an-carry{animation:ciCarry 1.3s ease-in-out .7s both}
 @media (prefers-reduced-motion:reduce){.an-draw,.an-fade,.an-gone,.an-drop,.an-carry{animation:none!important}}
+
+/* the coin over each person's head spins once, then the person takes their group's color */
+.coin{opacity:0;transform-box:fill-box;transform-origin:center}
+.coin.spin{animation:ciCoin .6s ease-in-out both}
+@keyframes ciCoin{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}32%{transform:scaleX(.08)}50%{transform:scaleX(1)}68%{transform:scaleX(.08)}85%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:translateY(-4px)}}
 </style>
 <style id="polish">
 /* polish: shared section bands, data bars and axis titles */
@@ -1110,12 +1115,12 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
 
   <section class="dcard" id="steps">
     <h3>The steps of an experiment</h3>
-    <p class="p">Here are the steps of a simple experiment with a control group and an experimental group, using the mailer as the treatment and turnout as the dependent variable. Step through them and watch the bars.</p>
+    <p class="p">Here are the steps of a simple experiment with a control group and an experimental group, using the mailer as the treatment and turnout as the dependent variable. Start by flipping the coins, then step through and watch the bars.</p>
     <div class="stepper">
       <ol class="stl" id="stList"></ol>
       <svg class="four" id="stSvg" viewBox="0 0 340 210" role="img" aria-label="Turnout before and after in each group"></svg>
     </div>
-    <div class="btnrow"><button type="button" id="stBack">← Back</button><button type="button" id="stNext" class="primary">Next step →</button></div>
+    <div class="btnrow"><button type="button" id="stBack">← Back</button><button type="button" id="stFlip" class="primary">Flip a coin for each person</button><button type="button" id="stNext" class="primary">Next step →</button></div>
     <div class="ci-call" id="stSay" aria-live="polite"></div>
   </section>
 
@@ -1730,6 +1735,48 @@ const COIN = (() => {
   const top = v => BASE - v * H, ghost = V.eb + (V.ca - V.cb);
   // anim holds the step just entered with Next, so its new pieces play once; going Back shows them already in place
   let k = 0, cur = { cb: 0, ca: 0, eb: 0, ea: 0 }, settled = true, anim = null;
+  // step 1 is the coin itself: sixteen different people, some of whom already vote in every election (gold stars), each get their own flip
+  sv.innerHTML = '<g class="chart"></g><g class="crowd fade"></g>';
+  const chartG = $('.chart', sv), crowdG = $('.crowd', sv);
+  const SZ = [.82, .7, .92, .76, .88, .72, .95, .8, .74, .9, .78, .86, .7, .93, .8, .84], HB = [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1];
+  crowdG.innerHTML = SZ.map((z, i) => `<g class="mv" data-i="${i}"><g class="pb" style="fill:var(--muted)"><circle cx="0" cy="${(-17 * z).toFixed(1)}" r="${(5.6 * z).toFixed(1)}"/><path d="M${(-9 * z).toFixed(1)} 0 Q${(-9 * z).toFixed(1)} ${(-10 * z).toFixed(1)} 0 ${(-10 * z).toFixed(1)} Q${(9 * z).toFixed(1)} ${(-10 * z).toFixed(1)} ${(9 * z).toFixed(1)} 0 Z"/></g>`
+    + (HB[i] ? '<path transform="translate(2 -6) scale(.75)" d="M9 -22 l2.4 5 5.4 .6 -4 3.7 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.7 5.4 -.6z" fill="var(--cgold)"/>' : '')
+    + '<circle class="coin" cx="0" cy="-36" r="5.5" fill="var(--cgold)" stroke="var(--ink-2)" stroke-width=".8"/></g>').join('');
+  let grp = null, flipping = false;
+  const CX = [(X.cb + X.ca + BW) / 2, (X.eb + X.ea + BW) / 2];
+  const place = () => {
+    const c = [0, 0];
+    $$('g.mv', crowdG).forEach((el, i) => {
+      let x, y;
+      if (!grp) { x = 170 + (i % 8 - 3.5) * 28; y = 112 + Math.floor(i / 8) * 42; }
+      else { const g = grp[i], j = c[g]++; x = CX[g] + (j % 5 - 2) * 21; y = 102 + Math.floor(j / 5) * 33; }
+      el.style.transform = `translate(${x}px,${y}px)`;
+      $('.pb', el).style.fill = !grp ? 'var(--muted)' : grp[i] ? 'var(--s2)' : 'var(--s1)';
+    });
+  };
+  place();
+  // re-flipping gathers everyone back first; then each coin spins in turn, the person takes its group's color, and the groups walk to their sides
+  const flip = () => {
+    if (flipping) return; flipping = true;
+    let g; do { g = SZ.map(() => Math.random() < .5 ? 1 : 0); } while (g.filter(x => x).length < 5 || g.filter(x => !x).length < 5);
+    if (RM.matches) { grp = g; place(); flipping = false; return draw(); }
+    const back = grp ? 700 : 0; grp = null; place(); draw();
+    setTimeout(() => {
+      $$('g.mv', crowdG).forEach((el, i) => setTimeout(() => {
+        const c = $('.coin', el); c.classList.remove('spin'); c.getBoundingClientRect(); c.classList.add('spin');
+        setTimeout(() => { $('.pb', el).style.fill = g[i] ? 'var(--s2)' : 'var(--s1)'; }, 420);
+      }, i * 55));
+      setTimeout(() => { grp = g; place(); setTimeout(() => { flipping = false; draw(); }, 700); }, SZ.length * 55 + 560);
+    }, back);
+  };
+  const coinSay = () => {
+    if (!grp) return flipping ? 'The coins are deciding. <b>No one, not even the researcher, chooses who gets the mailer.</b>' : 'Every person gets a coin flip, which decides whether they join the experimental group (orange) or the control group (blue). <b>No one, not even the researcher, chooses who gets the mailer.</b>';
+    const sh = v => { const ix = grp.map((x, i) => x === v ? i : -1).filter(i => i >= 0); return ix.filter(i => HB[i]).length / ix.length; };
+    const even = Math.abs(sh(1) - sh(0)) <= .2;
+    return 'The coin alone decided each group. The gold stars mark the people who already vote in every election, and '
+      + (even ? '<b>the coin split them about evenly</b> without anyone looking for them. The same goes, on average, for every trait nobody measured.'
+              : '<b>this flip happened to give one group more of them</b>. A single flip can do that, but across many experiments it evens out, as the pile above showed.');
+  };
   const bar = (key, col) => `<rect x="${X[key]}" y="${BASE - cur[key] * H}" width="${BW}" height="${cur[key] * H}" rx="4" fill="${col}"${key.endsWith('b') ? ' opacity=".55"' : ''}/>`;
   const goal = () => ({ cb: k >= 1 ? V.cb : 0, eb: k >= 1 ? V.eb : 0, ca: k >= 3 ? V.ca : 0, ea: k >= 3 ? V.ea : 0 });
   const curve = (x1, v1, x2, v2, cls, delay) => {
@@ -1745,7 +1792,6 @@ const COIN = (() => {
       <text x="${(X.eb + X.ea + BW) / 2}" y="${BASE + 34}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--s2-ink)">Experimental group</text>`;
     ['cb', 'ca', 'eb', 'ea'].forEach(key => { g += `<text x="${X[key] + BW / 2}" y="${BASE + 16}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${key.endsWith('b') ? 'before' : 'after'}</text>`; });
     g += bar('cb', 'var(--s1)') + bar('ca', 'var(--s1)') + bar('eb', 'var(--s2)') + bar('ea', 'var(--s2)');
-    if (k === 0) g += [...Array(10)].map((_, i) => person(i % 2 ? 'var(--s2)' : 'var(--s1)', (i % 2 ? 222 : 60) + Math.floor(i / 2) * 9 - 18, 140 - (i % 3) * 4, .7)).join('');
     if (k >= 2 && settled) g += `<g${anim === 2 ? ' class="an-drop"' : ''}>${envelope(X.ea + BW / 2, 20, 1.2)}<line x1="${X.ea + BW / 2}" x2="${X.ea + BW / 2}" y1="31" y2="44" stroke="var(--s2)" stroke-width="2" stroke-dasharray="3 2"/></g>`;
     if (k >= 4 && settled) {
       const a = anim === 4;
@@ -1760,7 +1806,7 @@ const COIN = (() => {
           + `<g${b ? ' class="an-fade" style="animation-delay:.4s"' : ''}><text x="${bx + 10}" y="${my - 2}" font-size="12" font-weight="700" fill="var(--good)">effect of</text><text x="${bx + 10}" y="${my + 12}" font-size="12" font-weight="700" fill="var(--good)">the mailer</text></g>`;
       }
     }
-    sv.innerHTML = g;
+    chartG.innerHTML = g;
   };
   let gid = 0;
   const draw = () => {
@@ -1768,11 +1814,15 @@ const COIN = (() => {
     settled = false;
     tween(550, p => { if (id !== gid) return; for (const q in to) cur[q] = from[q] + (to[q] - from[q]) * p; settled = p >= 1; paint(); });
     $$('#stList li').forEach((li, i) => li.className = i < k ? 'done' : i === k ? 'now' : '');
-    $('#stBack').disabled = k === 0; $('#stNext').disabled = k === STEPS.length - 1;
+    crowdG.style.opacity = k === 0 ? 1 : 0;
+    const fb = $('#stFlip'); fb.hidden = k !== 0; fb.disabled = flipping; fb.textContent = grp ? 'Flip the coins again' : 'Flip a coin for each person';
+    $('#stBack').disabled = k === 0; $('#stNext').disabled = k === STEPS.length - 1 || (k === 0 && (!grp || flipping));
+    $('#stNext').classList.toggle('primary', !(k === 0 && !grp));
     $('#stNext').textContent = k === STEPS.length - 1 ? 'Done' : 'Next step →';
-    say($('#stSay'), `<p><b>Step ${k + 1}.</b> ${SAY[k]}</p>`, k === 5 ? 'good' : '');
+    say($('#stSay'), `<p><b>Step ${k + 1}.</b> ${k === 0 ? coinSay() : SAY[k]}</p>`, k === 5 ? 'good' : '');
     sv.setAttribute('aria-label', `Step ${k + 1}: ${STEPS[k]}`);
   };
+  $('#stFlip').addEventListener('click', flip);
   $('#stBack').addEventListener('click', () => { if (k > 0) { k--; anim = null; draw(); } });
   $('#stNext').addEventListener('click', () => { if (k < STEPS.length - 1) { k++; anim = k; draw(); } });
   draw();
