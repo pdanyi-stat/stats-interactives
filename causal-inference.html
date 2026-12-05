@@ -1598,8 +1598,8 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   };
   const btn = $('#soCtl');
   const sync = () => { btn.textContent = split ? 'Put the groups back together' : 'Control for shape'; $('#soDiag').hidden = !split; verdict(); if (split) diag(); else shown = null; };
-  // switching worlds keeps the groups as they are, so in World 1 and World 3 only an arrow changes
-  segInit($('#sorter .seg'), 'sc', v => { setWorld(v); sync(); });
+  // switching worlds starts over with the groups together, so students see the overall pattern first
+  segInit($('#sorter .seg'), 'sc', v => { split = false; setWorld(v); sync(); });
   btn.addEventListener('click', () => { split = !split; relayout(); sync(); });
   setWorld('rival'); sync();
 })();
