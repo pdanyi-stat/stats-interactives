@@ -264,7 +264,7 @@ main > *,main > div > *,.grid2 > *,.two > *,.figs > *,.out > *,.learn > *,.side 
 @media (max-width:520px){.fx math{font-size:17px}}
 
 /* site palette: data fills in EIU blue get a cyan edge in dark mode; party fills get a darker outline */
-svg [fill="var(--s1)"]:not(text):not([stroke]),svg [fill="var(--c1)"]:not(text):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
+svg [fill="var(--s1)"]:not(text):not(tspan):not(textPath):not([stroke]),svg [fill="var(--c1)"]:not(text):not(tspan):not(textPath):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
 svg text[fill="var(--s1)"],svg text[fill="var(--c1)"]{fill:var(--s1-ink)}
 svg [fill="var(--dem)"]:not(text):not([stroke]){stroke:var(--dem-ink);stroke-width:1px}
 svg [fill="var(--rep)"]:not(text):not([stroke]){stroke:var(--rep-ink);stroke-width:1px}

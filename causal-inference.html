@@ -272,7 +272,7 @@ main > *,main > div > *,.grid2 > *,.two > *,.figs > *,.out > *,.learn > *,.side 
 .publink{margin:0;font-size:14.5px;color:var(--ink-2)}.publink a{font-weight:600;color:var(--s1-ink);text-decoration:none;border-bottom:1px solid currentColor}.publink a:hover{border-bottom-width:2px}
 
 /* site palette: data fills in EIU blue get a cyan edge in dark mode; party fills get a darker outline */
-svg [fill="var(--s1)"]:not(text):not([stroke]),svg [fill="var(--c1)"]:not(text):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
+svg [fill="var(--s1)"]:not(text):not(tspan):not(textPath):not([stroke]),svg [fill="var(--c1)"]:not(text):not(tspan):not(textPath):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
 svg text[fill="var(--s1)"],svg text[fill="var(--c1)"]{fill:var(--s1-ink)}
 svg [fill="var(--dem)"]:not(text):not([stroke]){stroke:var(--dem-ink);stroke-width:1px}
 svg [fill="var(--rep)"]:not(text):not([stroke]){stroke:var(--rep-ink);stroke-width:1px}
@@ -744,6 +744,56 @@ button.locked{cursor:not-allowed}
 .coin{opacity:0;transform-box:fill-box;transform-origin:center}
 .coin.spin{animation:ciCoin .6s ease-in-out both}
 @keyframes ciCoin{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}32%{transform:scaleX(.08)}50%{transform:scaleX(1)}68%{transform:scaleX(.08)}85%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:translateY(-4px)}}
+
+/* sorter cards: two rows of tabs, one card showing */
+.cardtabs{display:flex;flex-wrap:wrap;gap:10px 22px}
+.cardtabs>div{display:grid;gap:4px}
+.cardtabs .lab2{margin:0}
+.sonote{margin:0;color:var(--ink-2)}
+#soTok[hidden]{display:none}
+.shr .nm{line-height:1.25}
+
+/* rivals we measured and rivals we didn't */
+.rvg{display:grid;gap:5px;max-width:560px}
+.rvr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.rvr.hd span{font:700 11px/1.3 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);align-self:end}
+.rvr>span:first-child{display:grid;gap:1px;font-size:14px;line-height:1.3;color:var(--ink);align-content:center}
+.rvr>span:first-child small{font-size:11.5px;color:var(--muted)}
+.cl{display:grid;align-items:center;justify-items:center;text-align:center;min-height:38px;padding:4px 6px;border-radius:8px;border:1.5px dashed var(--axis);font-size:12.5px;line-height:1.25;color:var(--muted)}
+.cl>span{grid-area:1/1}
+.cl .b{opacity:0}
+.cl.on .a{opacity:0}.cl.on .b{opacity:1}
+.cl.on.ok{background:var(--goodbg);border:1.5px solid var(--good);color:var(--ink);font-weight:600}
+.cl.on.no{background:var(--badbg);border:1.5px solid var(--bad);color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.cl,.cl>span{transition:background-color .3s,border-color .3s,opacity .3s;transition-delay:var(--d)}}
+
+/* decks: one question card at a time */
+.deck{display:grid;gap:10px;max-width:640px}
+.dk-card{border:1px solid var(--line);border-radius:10px;padding:14px 15px;display:grid;gap:10px;background:var(--page);min-height:170px;align-content:start}
+.dk-card .q{margin:0;font-weight:600;color:var(--ink);font-size:16px;line-height:1.45}
+.dk-card .opts{display:flex;flex-wrap:wrap;gap:6px}
+.dk-card .opts button{font-size:14px;min-height:42px}
+.dk-card .opts button.right{background:var(--goodbg);border-color:var(--good);color:var(--ink);font-weight:600}
+.dk-card .opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.dk-card .fb{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.dk-card .fb:empty{display:none}
+.dk-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dk-nav>button{min-height:40px;font-size:14px}
+.dk-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.dk-dots button{width:24px;height:24px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.dk-dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--axis);box-sizing:border-box}
+.dk-dots button.ok::before{background:var(--good);border-color:var(--good)}
+.dk-dots button.no::before{background:var(--bad);border-color:var(--bad)}
+.dk-dots button.cur::before{width:12px;height:12px;border-color:var(--ink);border-width:2px}
+@media (prefers-reduced-motion:no-preference){.dk-card{transition:transform .17s ease,opacity .17s ease}}
+.dk-card.out-l{transform:translateX(-26px);opacity:0}
+.dk-card.out-r{transform:translateX(26px);opacity:0}
+.dk-card.in-r{transform:translateX(26px);opacity:0;transition:none}
+.dk-card.in-l{transform:translateX(-26px);opacity:0;transition:none}
+.dk-nav{flex-wrap:wrap;row-gap:4px}
+.dk-dots{order:-1;flex-basis:100%}
+.dk-nav>button{white-space:nowrap}
+#soBars .shr{grid-template-columns:112px 1fr}
 </style>
 <style id="polish">
 /* polish: shared section bands, data bars and axis titles */
@@ -1068,11 +1118,17 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="lede">In the statistical workaround we use controls to account for alternative explanations by holding measured attributes constant. We divide the cases into groups where a rival variable does not vary, and then we ask whether the relationship we care about survives inside each group. This is the same idea as holding constant in multiple regression, shown here with shapes.</p></section>
 
   <section class="dcard" id="sorter">
-    <h3>Does being orange go with voting yes?</h3>
-    <p class="p">Each token is a voter who was asked about a proposal for higher taxes. Its color is the independent variable (the potential cause), so orange and blue are the two groups we compare. Its place in the bins is the dependent variable (the outcome), which is whether the voter said no or yes to higher taxes. Its shape, circle or square, is a possible rival explanation. Choose a world below, look at the overall pattern, and then control for shape.</p>
-    <div class="seg" role="group" aria-label="Which world"><button type="button" aria-pressed="true" data-sc="rival">World 1</button><button type="button" aria-pressed="false" data-sc="real">World 2</button><button type="button" aria-pressed="false" data-sc="step">World 3</button></div>
-    <svg class="sorter" id="soSvg" viewBox="0 0 340 200" role="img" aria-label="Voters sorted by their answer on higher taxes"></svg>
-    <p class="legend"><span><i class="tk o"></i>orange</span><span><i class="tk b"></i>blue</span><span><i class="tk sq"></i>square</span><span><i class="tk ci"></i>circle</span></p>
+    <h3>Control by dividing the cases</h3>
+    <p class="p">Each card asks whether a possible cause goes with an outcome, then divides the cases on a possible rival explanation to see whether the relationship survives inside each group. The three made-up worlds use colored shapes, and the two real cards use real passengers and real voters.</p>
+    <div class="cardtabs" id="soTabs">
+      <div><p class="lab2">Made-up worlds</p><div class="seg" role="group" aria-label="Made-up worlds"><button type="button" aria-pressed="true" data-sc="rival">World 1</button><button type="button" aria-pressed="false" data-sc="real">World 2</button><button type="button" aria-pressed="false" data-sc="step">World 3</button></div></div>
+      <div><p class="lab2">Real data</p><div class="seg" role="group" aria-label="Real data"><button type="button" aria-pressed="false" data-sc="titanic">Titanic</button><button type="button" aria-pressed="false" data-sc="anes">2024 voters</button></div></div>
+    </div>
+    <p class="p sonote" id="soNote"></p>
+    <div id="soTok">
+      <svg class="sorter" id="soSvg" viewBox="0 0 340 200" role="img" aria-label="Voters sorted by their answer on higher taxes"></svg>
+      <p class="legend"><span><i class="tk o"></i>orange</span><span><i class="tk b"></i>blue</span><span><i class="tk sq"></i>square</span><span><i class="tk ci"></i>circle</span></p>
+    </div>
     <div class="shares" id="soBars"></div>
     <div class="btnrow"><button type="button" id="soCtl" class="primary">Control for shape</button></div>
     <div class="ci-call" id="soSay" aria-live="polite"></div>
@@ -1087,6 +1143,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
         <li>A rival we never thought of, or never measured, stays in the comparison untouched.</li>
         <li>When a relationship fades inside the groups, the control could be a rival cause or a step in between, and the data alone can't tell us which. The order of events and our theory decide it.</li>
         <li>When we study large parts of society, or events that have already happened, statistical controls are often our only option.</li>
+        <li>Dividing the cases is the same move multiple regression makes when it holds a variable constant. The <a href="10-multiple-regression.html#sec-does-to-the-data">holding-constant panel</a> in the multiple regression module does it with lines and leftovers instead of bins.</li>
       </ul>
     </div>
   </section>
@@ -1113,6 +1170,14 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <div class="ci-call" id="mnSay" aria-live="polite"><p>The canvasser's split is marked on the scale for comparison.</p></div>
   </section>
 
+  <section class="dcard" id="rivals">
+    <h3>Rivals we measured and rivals we didn't</h3>
+    <p class="p">Suppose we want to know whether the mailer raises turnout. A few rivals are in our data, and others are traits nobody measured. Try each workaround and see which rivals it handles.</p>
+    <div class="rvg" id="rvGrid" role="table" aria-label="Which rivals each workaround handles"></div>
+    <div class="btnrow"><button type="button" id="rvStat">Control for what we measured</button><button type="button" id="rvCoin" class="primary">Flip a coin for each person</button><button type="button" id="rvReset">Start over</button></div>
+    <div class="ci-call" id="rvSay" aria-live="polite"></div>
+  </section>
+
   <section class="dcard" id="steps">
     <h3>The steps of an experiment</h3>
     <p class="p">Here are the steps of a simple experiment with a control group and an experimental group, using the mailer as the treatment and turnout as the dependent variable. Start by flipping the coins, then step through and watch the bars.</p>
@@ -1135,6 +1200,12 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     </div>
   </section>
 
+  <section class="dcard" id="canrand">
+    <h3>Can a coin decide this?</h3>
+    <p class="p">An experiment needs the researcher to assign the cause at random. For each idea, decide whether a coin could do it, or whether random assignment would be impossible or unethical.</p>
+    <div class="deck" id="crDeck"></div>
+  </section>
+
   <!-- PART 5 -->
   <section class="part" id="p5"><p class="kick">Part 5</p><h2>Choosing a workaround</h2>
     <p class="lede">The question decides the workaround. When we study one case or a few, there is a third route, which is process tracing. We argue that a cause produced an effect by identifying the steps in a political process and gathering evidence at each one, and the case selection module covers this in <a href="case-selection.html#trace">Tracing the steps</a>.</p></section>
@@ -1142,7 +1213,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   <section class="dcard" id="pick">
     <h3>Which route fits?</h3>
     <p class="p">For each question, choose the workaround you would reach for first.</p>
-    <div class="picks" id="pkList"></div>
+    <div class="deck" id="pkDeck"></div>
   </section>
 
   <!-- SOURCES -->
@@ -1154,6 +1225,8 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
       <li>Holland, Paul W. 1986. "Statistics and Causal Inference." <i>Journal of the American Statistical Association</i> 81 (396): 945–960.</li>
       <li>King, Gary, Robert O. Keohane, and Sidney Verba. 1994. <i>Designing Social Inquiry: Scientific Inference in Qualitative Research</i>. Princeton, NJ: Princeton University Press.</li>
       <li>Counties: the 2026 county turnout and news-desert data built for this course, with population, income, education and age from the American Community Survey, 2019–2023, and the 2024 presidential vote. The tracks show each county's rank among all counties in the data.</li>
+      <li>Titanic: the 1,309-passenger list (titanic3), compiled by Thomas Cason from Encyclopedia Titanica and distributed by Vanderbilt University's Department of Biostatistics. The card uses the first- and third-class passengers and leaves out second class.</li>
+      <li>2024 voters: American National Election Studies, ANES 2024 Time Series Study (release of May 19, 2026), electionstudies.org, unweighted. The card uses respondents who reported a vote for Harris or Trump, gave their education, and said whether they usually think of themselves as a city, suburban, small-town or country person. City and suburban people form one group and small-town and country people the other, and a college degree means a bachelor's degree or more.</li>
       <li>The rats, twins, voters, tokens and mailer experiment on this page are made up for illustration.</li>
     </ol></div>
   </details>
@@ -1561,13 +1634,36 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   };
   // share bars: when the groups split, the one pair of bars becomes two pairs, each starting from the all-voters length
   const share = (f) => { const ts = toks.filter(f); return ts.length ? ts.filter(t => t.y).length / ts.length : 0; };
-  const barRows = g => ['o', 'b'].map(c => `<div class="shr"><span>${c === 'o' ? 'Orange voters' : 'Blue voters'}</span><span class="tr" role="img" aria-label="${c === 'o' ? 'Orange' : 'Blue'} voters saying yes"><span class="fl ${c}" data-g="${g}"></span></span></div>`).join('');
-  $('#soBars').innerHTML = `<div class="shg"><p class="lab2 ga">All voters</p>${barRows('a')}</div><div class="shcol"><div><div class="shg"><p class="lab2">Circles only</p>${barRows('b')}</div></div></div><p class="shn">Each bar fills with the share of that color who said yes.</p>`;
+  // the real cards carry their own shares (unweighted, from the course files); the made-up worlds count their tokens
+  const REAL = {
+    titanic: { all: [.6192, .2553], A: [.9653, .4907], B: [.3408, .1521] },
+    anes: { all: [.6558, .4533], A: [.7312, .5906], B: [.5119, .337] } };
+  const WORLD_CARD = { names: ['Orange voters', 'Blue voters'], groups: ['Squares only', 'Circles only'], all: 'All voters', ctl: 'Control for shape', shn: 'Each bar fills with the share of that color who said yes.',
+    note: 'Each token is a voter who was asked about a proposal for higher taxes. Its color is the independent variable (the potential cause), so orange and blue are the two groups we compare. Its place in the bins is the dependent variable (the outcome), which is whether the voter said no or yes to higher taxes. Its shape, circle or square, is a possible rival explanation. Look at the overall pattern, and then control for shape.' };
+  const CARDS = {
+    titanic: { names: ['First class', 'Third class'], groups: ['Women only', 'Men only'], all: 'All passengers', ctl: 'Control for sex', shn: 'Each bar fills with the share of that class who survived.',
+      note: 'Here the cases are passengers on the Titanic. Class is the possible cause, with first class in orange and third class in blue, and second class left out so there are two groups. The outcome is whether the passenger survived. Sex is a possible rival explanation, because first class carried a larger share of women than third class did, and women survived far more often than men.',
+      say0: '<p>First-class passengers survived far more often than third-class passengers. Since first class also carried more women, <b>control for sex</b> to see whether class still matters among women alone and among men alone.</p>',
+      say1: '<p>Among women, first-class passengers still survived far more often than third-class passengers, and the same is true among men, though the gap is smaller for men. <b>The class relationship survives the control for sex.</b></p>' },
+    anes: { names: ['College degree', 'No degree'], groups: ['City or suburb', 'Small town or country'], all: 'All voters', ctl: 'Control for place', shn: 'Each bar fills with the share of that group who voted for Harris rather than Trump.',
+      note: 'Here the cases are 2024 voters in the American National Election Studies. A college degree is the possible cause, with graduates in orange and everyone else in blue. The outcome is a vote for Harris rather than Trump. Place is a possible rival explanation, because graduates more often think of themselves as city or suburban people, and city and suburban people voted for Harris more often than small-town and country people did.',
+      say0: '<p>Voters with a college degree voted for Harris more often than voters without one. Since graduates also lean toward cities and suburbs, <b>control for place</b> to see whether education still matters within each kind of place.</p>',
+      say1: '<p>Among city and suburban people, graduates still voted for Harris more often than voters without a degree, and the same is true among small-town and country people. <b>The education relationship survives the control for place.</b></p>' } };
+  const isReal = () => sc in CARDS;
+  const card = () => isReal() ? CARDS[sc] : WORLD_CARD;
+  const barRows = g => [0, 1].map(k => `<div class="shr"><span class="nm" data-k="${k}"></span><span class="tr" role="img"><span class="fl ${k ? 'b' : 'o'}" data-g="${g}"></span></span></div>`).join('');
+  $('#soBars').innerHTML = `<div class="shg"><p class="lab2 ga"></p>${barRows('a')}</div><div class="shcol"><div><div class="shg"><p class="lab2 gb"></p>${barRows('b')}</div></div></div><p class="shn"></p>`;
+  // share bars: when the groups split, the one pair of bars becomes two pairs, each starting from the all-cases length
   const bars = () => {
-    const el = $('#soBars');
-    const A = split ? (t => t.s === 'sq') : () => true, B = split ? (t => t.s === 'ci') : () => true;
-    $('.ga', el).textContent = split ? 'Squares only' : 'All voters';
-    $$('.fl', el).forEach(f => { const g = f.dataset.g === 'a' ? A : B, c = f.classList.contains('o') ? 'o' : 'b'; f.style.width = (share(t => g(t) && t.c === c) * 100) + '%'; });
+    const el = $('#soBars'), C = card();
+    const vals = isReal() ? { a: split ? REAL[sc].A : REAL[sc].all, b: split ? REAL[sc].B : REAL[sc].all }
+      : (() => { const A = split ? (t => t.s === 'sq') : () => true, B = split ? (t => t.s === 'ci') : () => true;
+          return { a: [share(t => A(t) && t.c === 'o'), share(t => A(t) && t.c === 'b')], b: [share(t => B(t) && t.c === 'o'), share(t => B(t) && t.c === 'b')] }; })();
+    $('.ga', el).textContent = split ? C.groups[0] : C.all; $('.gb', el).textContent = C.groups[1];
+    $$('.nm', el).forEach(n => { n.textContent = C.names[+n.dataset.k]; });
+    $('.shn', el).textContent = C.shn;
+    $$('.fl', el).forEach(f => { const k = f.classList.contains('o') ? 0 : 1, v = vals[f.dataset.g][k]; f.style.width = (v * 100) + '%';
+      f.parentNode.setAttribute('aria-label', `${C.names[k]}: ${v > .8 ? 'nearly all' : v > .6 ? 'most' : v > .4 ? 'about half' : v > .2 ? 'some' : 'few'}`); });
     $('.shcol', el).classList.toggle('open', split);
     $('.shcol', el).setAttribute('aria-hidden', !split);
   };
@@ -1597,15 +1693,24 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   };
   const verdict = () => {
     const el = $('#soSay');
+    if (isReal()) return say(el, split ? CARDS[sc].say1 : CARDS[sc].say0, split ? 'good' : '');
     if (!split) return say(el, '<p>Orange voters said yes more often than blue voters, so color and the tax vote go together. <b>Now control for shape</b> to see whether that pattern survives inside each shape.</p>');
     if (sc === 'real') return say(el, '<p>Among the squares, orange voters still say yes more often than blue voters, and the same is true among the circles. <b>The relationship survives the control for shape.</b></p>', 'good');
     say(el, '<p>Among the squares, orange and blue voters said yes at the same rate, and the same is true among the circles. <b>The relationship between color and the vote disappeared once we held shape constant.</b> What that means depends on how the world was built.</p>', 'bad');
   };
   const btn = $('#soCtl');
-  const sync = () => { btn.textContent = split ? 'Put the groups back together' : 'Control for shape'; $('#soDiag').hidden = !split; verdict(); if (split) diag(); else shown = null; };
+  const sync = () => { btn.textContent = split ? 'Put the groups back together' : card().ctl; $('#soDiag').hidden = !split || isReal(); verdict(); if (split && !isReal()) diag(); else shown = null; $('#soNote').textContent = card().note; };
   // switching worlds starts over with the groups together, so students see the overall pattern first
-  segInit($('#sorter .seg'), 'sc', v => { split = false; setWorld(v); sync(); });
-  btn.addEventListener('click', () => { split = !split; relayout(); sync(); });
+  // one set of cards across both rows of tabs; every switch starts over with the groups together
+  const tabs = $$('#soTabs button');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    split = false; const v = b.dataset.sc;
+    if (v in CARDS) { sc = v; $('#soTok').hidden = true; bars(); }
+    else { $('#soTok').hidden = false; setWorld(v); }
+    sync();
+  }));
+  btn.addEventListener('click', () => { split = !split; if (isReal()) bars(); else relayout(); sync(); });
   setWorld('rival'); sync();
 })();
 
@@ -1828,32 +1933,96 @@ const COIN = (() => {
   draw();
 })();
 
-/* ---------- Part 5: which route fits? ---------- */
+/* ---------- Part 4: rivals we measured and rivals we didn't ---------- */
 (() => {
-  const el = $('#pkList'); if (!el) return;
-  const OPT = [['stat', 'Statistical controls'], ['exp', 'An experiment'], ['trace', 'Process tracing']];
-  const Q = [
-    ['Does a text message reminder raise turnout among the students at one university?', 'exp', 'An experiment fits, since the researcher can randomly choose which students get the text, and doing so is cheap and harmless.'],
-    ['Do countries with proportional representation elect more women to their legislatures?', 'stat', 'Statistical controls fit, because no one can assign electoral systems to countries at random. We compare many countries while holding rivals such as wealth and region constant.'],
-    ['How did one governor push a sweeping tax reform through a hostile legislature?', 'trace', 'Process tracing fits, because this is one case and the question asks how the outcome came about, step by step.'],
-    ['Does learning about a candidate\'s military service change how voters rate her?', 'exp', 'A survey experiment fits, since we can randomly show half of the respondents a profile that mentions her service and the other half one that doesn\'t.'],
-    ['Did counties that lost their local newspaper see turnout fall in 2026?', 'stat', 'Statistical controls fit, because the closures already happened and no one assigned them. We compare counties while holding rivals such as population and income constant.'],
-    ['Why did one city\'s police reform survive a change of mayor when the reforms in similar cities did not?', 'trace', 'Process tracing fits, because the question is about how events unfolded in one case, compared with a few others, and the evidence lives in the steps.']];
-  const WRONG = {
-    exp: 'An experiment would need us to assign the cause at random, which isn\'t possible or ethical here.',
-    stat: { exp: 'Controls could work, but here we can assign the treatment ourselves, and random assignment also handles the rivals we never measured.', trace: 'With one case there is nothing to divide into groups, so statistical controls have little to work with here.' },
-    trace: 'Process tracing suits one case or a few followed step by step, but this question is about many cases.' };
-  el.innerHTML = Q.map(([q], i) => `<div class="pk" data-i="${i}"><p class="q">${q}</p><div class="opts">${OPT.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
-  $$('.pk', el).forEach(card => {
-    const [, right, why] = Q[+card.dataset.i];
-    $$('button', card).forEach(b => b.addEventListener('click', () => {
-      const k = b.dataset.k;
-      $$('button', card).forEach(x => x.classList.remove('right', 'wrong'));
-      b.classList.add(k === right ? 'right' : 'wrong');
-      $('.fb', card).textContent = k === right ? why : (k === 'stat' ? WRONG.stat[right] : WRONG[k]);
-    }));
-  });
+  const el = $('#rvGrid'); if (!el) return;
+  const R = [['Age', 1], ['Party', 1], ['Voted last time', 1], ['Interest in this campaign', 0], ['A friend who nags them to vote', 0], ['A busy week at work', 0]];
+  let st = { stat: false, coin: false };
+  // each cell keeps "still a rival" underneath; the workaround's result fades in over it, one row after another
+  el.innerHTML = '<div class="rvr hd" role="row"><span role="columnheader">Rival</span><span role="columnheader">Statistical controls</span><span role="columnheader">Random assignment</span></div>'
+    + R.map(([n, m], i) => `<div class="rvr" role="row"><span role="rowheader"><b>${n}</b><small>${m ? 'measured' : 'not measured'}</small></span>`
+      + ['stat', 'coin'].map(c => `<span class="cl" role="cell" data-c="${c}" style="--d:${i * 80}ms"><span class="a">still a rival</span><span class="b"></span></span>`).join('') + '</div>').join('');
+  const draw = () => {
+    $$('.rvr:not(.hd)', el).forEach((r, i) => {
+      const m = R[i][1], s = $('[data-c="stat"]', r), c = $('[data-c="coin"]', r);
+      s.className = 'cl' + (st.stat ? (m ? ' on ok' : ' on no') : ''); $('.b', s).textContent = m ? 'held constant' : 'still a rival';
+      c.className = 'cl' + (st.coin ? ' on ok' : ''); $('.b', c).textContent = 'balanced on average';
+      s.setAttribute('aria-label', 'Statistical controls: ' + (st.stat ? $('.b', s).textContent : 'still a rival'));
+      c.setAttribute('aria-label', 'Random assignment: ' + (st.coin ? 'balanced on average' : 'still a rival'));
+    });
+    $('#rvStat').disabled = st.stat; $('#rvCoin').disabled = st.coin;
+    const sy = $('#rvSay');
+    if (st.stat && st.coin) say(sy, '<p>Controls handle only the rivals on our list, while the coin handles the whole list, measured or not. <b>That is why experiments are so good at ruling out rivals.</b></p>', 'good');
+    else if (st.stat) say(sy, '<p>Controls held constant the three rivals we measured. <b>The three nobody measured are still in the comparison</b>, and any of them could explain a gap in turnout.</p>', 'bad');
+    else if (st.coin) say(sy, '<p>The coin balanced every rival on average, <b>including the ones nobody measured</b>, because it never looked at anyone\'s traits.</p>', 'good');
+    else say(sy, '<p>Each rival could explain a gap in turnout between the people who got the mailer and the people who didn\'t. <b>Try each workaround.</b></p>');
+  };
+  $('#rvStat').addEventListener('click', () => { st.stat = true; draw(); });
+  $('#rvCoin').addEventListener('click', () => { st.coin = true; draw(); });
+  $('#rvReset').addEventListener('click', () => { st = { stat: false, coin: false }; draw(); });
+  draw();
 })();
+
+/* ---------- question decks: one card at a time ---------- */
+// dots below the card remember each answer; Previous and Next slide the card a short way
+const deck = (el, opts, items, wrongFor) => {
+  if (!el) return;
+  let i = 0; const got = items.map(() => null);
+  el.innerHTML = `<div class="dk-card"><p class="q"></p><div class="opts">${opts.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`
+    + `<div class="dk-nav"><button type="button" class="dk-prev">← Previous</button><span class="dk-dots">${items.map((_, k) => `<button type="button" aria-label="Question ${k + 1}"></button>`).join('')}</span><button type="button" class="dk-next">Next →</button></div>`;
+  const cardEl = $('.dk-card', el), dots = $$('.dk-dots button', el);
+  const fill = () => {
+    $('.q', cardEl).textContent = items[i].q;
+    $$('.opts button', cardEl).forEach(b => { b.classList.remove('right', 'wrong'); if (got[i] && got[i].k === b.dataset.k) b.classList.add(got[i].ok ? 'right' : 'wrong'); });
+    $('.fb', cardEl).textContent = got[i] ? got[i].fb : '';
+  };
+  const show = dir => {
+    if (dir && !RM.matches) {
+      cardEl.classList.add(dir > 0 ? 'out-l' : 'out-r');
+      setTimeout(() => { fill(); cardEl.classList.remove('out-l', 'out-r'); cardEl.classList.add(dir > 0 ? 'in-r' : 'in-l'); cardEl.getBoundingClientRect(); cardEl.classList.remove('in-r', 'in-l'); }, 170);
+    } else fill();
+    dots.forEach((d, k) => { d.className = (k === i ? 'cur ' : '') + (got[k] ? (got[k].ok ? 'ok' : 'no') : ''); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    $('.dk-prev', el).disabled = i === 0; $('.dk-next', el).disabled = i === items.length - 1;
+  };
+  $$('.opts button', cardEl).forEach(b => b.addEventListener('click', () => {
+    const it = items[i], k = b.dataset.k, ok = k === it.right;
+    got[i] = { k, ok, fb: ok ? it.why : wrongFor(k, it) };
+    show(0);
+  }));
+  $('.dk-prev', el).addEventListener('click', () => { if (i > 0) { i--; show(-1); } });
+  $('.dk-next', el).addEventListener('click', () => { if (i < items.length - 1) { i++; show(1); } });
+  dots.forEach((d, k) => d.addEventListener('click', () => { if (k !== i) { const dir = k > i ? 1 : -1; i = k; show(dir); } }));
+  show(0);
+};
+
+/* ---------- Part 4: can a coin decide this? ---------- */
+deck($('#crDeck'), [['coin', 'A coin can decide'], ['impossible', 'Impossible'], ['unethical', 'Unethical']], [
+  { q: 'Which registered voters in a city get a postcard reminding them to vote', right: 'coin', why: 'A coin can decide this. The researcher controls who gets the postcard, and a reminder to vote harms no one.' },
+  { q: 'Whether a country becomes a democracy', right: 'impossible', why: 'This is impossible. No researcher can assign a political system to a country, so studies of democracy compare countries and control for rivals instead.' },
+  { q: 'Which workers lose their jobs, to see whether unemployment changes how people vote', right: 'unethical', why: 'This would be unethical. Taking away people\'s jobs would do real harm, so researchers study job loss as it happens and control for rivals.' },
+  { q: 'Which half of a survey\'s respondents see a candidate\'s photo before rating her', right: 'coin', why: 'A coin can decide this. Survey experiments do exactly this, showing one version of a question to a random half of the respondents.' },
+  { q: 'Which states let voters register on Election Day', right: 'impossible', why: 'This is impossible for a researcher. States set their own election laws, so studies compare states with and without the rule and control for rivals.' },
+  { q: 'Which voters get false information about where to vote', right: 'unethical', why: 'This would be unethical. Misleading people about how to vote would harm them and the election, whatever we might learn.' },
+  { q: 'Which neighborhoods a campaign\'s volunteers canvass first', right: 'coin', why: 'A coin can decide this. Researchers have worked with campaigns to assign canvassing at random many times.' },
+  { q: 'Which prisoners get longer sentences, to see whether prison changes political attitudes', right: 'unethical', why: 'This would be unethical. Lengthening anyone\'s sentence for a study would do serious harm.' }],
+  (k, it) => k === 'coin'
+    ? (it.right === 'impossible' ? 'A coin can\'t decide this, because no researcher has the power to assign it.' : 'Even if it could be arranged, doing it on purpose would harm people, which makes it unethical.')
+    : k === 'impossible'
+      ? (it.right === 'coin' ? 'This one is possible. The researcher controls the treatment and can let a coin choose who gets it.' : 'Even if it could be arranged, the real barrier is that doing it on purpose would harm people.')
+      : (it.right === 'coin' ? 'This one does no harm. The treatment is small and harmless, so a coin can decide it.' : 'The bigger barrier is that no researcher has the power to assign this, whether or not it would be ethical.'));
+
+/* ---------- Part 5: which route fits? ---------- */
+deck($('#pkDeck'), [['stat', 'Statistical controls'], ['exp', 'An experiment'], ['trace', 'Process tracing']], [
+  { q: 'Does a text message reminder raise turnout among the students at one university?', right: 'exp', why: 'An experiment fits, since the researcher can randomly choose which students get the text, and doing so is cheap and harmless.' },
+  { q: 'Do countries with proportional representation elect more women to their legislatures?', right: 'stat', why: 'Statistical controls fit, because no one can assign electoral systems to countries at random. We compare many countries while holding rivals such as wealth and region constant.' },
+  { q: 'How did one governor push a sweeping tax reform through a hostile legislature?', right: 'trace', why: 'Process tracing fits, because this is one case and the question asks how the outcome came about, step by step.' },
+  { q: 'Does learning about a candidate\'s military service change how voters rate her?', right: 'exp', why: 'A survey experiment fits, since we can randomly show half of the respondents a profile that mentions her service and the other half one that doesn\'t.' },
+  { q: 'Did counties that lost their local newspaper see turnout fall in 2026?', right: 'stat', why: 'Statistical controls fit, because the closures already happened and no one assigned them. We compare counties while holding rivals such as population and income constant.' },
+  { q: 'Why did one city\'s police reform survive a change of mayor when the reforms in similar cities did not?', right: 'trace', why: 'Process tracing fits, because the question is about how events unfolded in one case, compared with a few others, and the evidence lives in the steps.' }],
+  (k, it) => k === 'exp' ? 'An experiment would need us to assign the cause at random, which isn\'t possible or ethical here.'
+    : k === 'trace' ? 'Process tracing suits one case or a few followed step by step, but this question is about many cases.'
+    : it.right === 'exp' ? 'Controls could work, but here we can assign the treatment ourselves, and random assignment also handles the rivals we never measured.'
+    : 'With one case there is nothing to divide into groups, so statistical controls have little to work with here.');
 })();
 </script>
 <script id="presentjs">/* Presentation mode: the same page, one projector-sized slide at a time.

@@ -269,7 +269,7 @@ main > *,main > div > *,.grid2 > *,.two > *,.figs > *,.out > *,.learn > *,.side 
 .publink{margin:0;font-size:14.5px;color:var(--ink-2)}.publink a{font-weight:600;color:var(--s1-ink);text-decoration:none;border-bottom:1px solid currentColor}.publink a:hover{border-bottom-width:2px}
 
 /* site palette: data fills in EIU blue get a cyan edge in dark mode; party fills get a darker outline */
-svg [fill="var(--s1)"]:not(text):not([stroke]),svg [fill="var(--c1)"]:not(text):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
+svg [fill="var(--s1)"]:not(text):not(tspan):not(textPath):not([stroke]),svg [fill="var(--c1)"]:not(text):not(tspan):not(textPath):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
 svg text[fill="var(--s1)"],svg text[fill="var(--c1)"]{fill:var(--s1-ink)}
 svg [fill="var(--dem)"]:not(text):not([stroke]){stroke:var(--dem-ink);stroke-width:1px}
 svg [fill="var(--rep)"]:not(text):not([stroke]){stroke:var(--rep-ink);stroke-width:1px}
@@ -317,6 +317,10 @@ table.pcts th{background:var(--page);font-weight:600}
 table.pcts td .p{display:block;font:700 19px var(--font-mono);color:var(--ink)}
 table.pcts td .n{display:block;font-size:13px;color:var(--muted)}
 table.pcts td.hl{background:color-mix(in srgb,var(--s1) 12%,var(--surface))}
+table.pcts .pf3{display:block;perspective:420px}
+table.pcts .pfi{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.15,.8,.25,1)}
+table.pcts .pff{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+table.pcts .pfb{transform:rotateY(180deg)}
 .swsay{margin:0;font-size:16px;line-height:1.55;color:var(--ink);max-width:72ch}
 .ages{display:grid;gap:10px}
 .agewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
@@ -1421,7 +1425,7 @@ function XT(host,cfgs,opt){
     gTxt.innerHTML='';gHit.innerHTML='';gFrame.innerHTML='';gHead.innerHTML='';
     const head=(y,tid,name,col,nid)=>{const e=mk('text',{x:4,y,'font-size':13,fill:'var(--ink)'},gHead);const a=mk('tspan',{'font-weight':700,fill:col},e);SET(a,tid,null,'','  ');const b=mk('tspan',{},e);if(nid)SET(b,nid);else b.textContent=name;};
     if(step>=1)head(15,'head-iv',cfg.ivName,'var(--mci,var(--accent-ink))');
-    if(step>=2)head(34,'head-dv',null,'var(--s1)',cfg.k+'-question');
+    if(step>=2)head(34,'head-dv',null,'var(--s1-ink)',cfg.k+'-question');
     const x0=c=>CX[c]+(CW-cfg.colw[c]*10.5)/2+5;
     if(step===0)ppl.forEach(p=>{p.x=p.cx;p.y=p.cy;});
     if(step===1)[0,1].forEach(c=>{ppl.filter(p=>p.c===c).sort((a,b)=>a.k-b.k).forEach((p,i)=>{p.x=x0(c)+(i%cfg.colw[c])*10.5;p.y=318-Math.floor(i/cfg.colw[c])*15;});});
@@ -1474,17 +1478,29 @@ XT($('xtA'),ANES,{ghost:true});
 /* ---------- which way to percentage ---------- */
 (function(){
   const T=[[339,161],[127,682]],C=['Women','Men'],R=['Survived','Died'];let mode='col';
-  const seg=$('swSeg');[['col','p2-col-button'],['row','p2-row-button']].forEach(([v,l],i)=>{const id='sw'+v;const inp=h('input',{type:'radio',name:'swm',id,value:v});if(i===0)inp.checked=true;const lb=h('label',{for:id});SET(lb,l);inp.onchange=()=>{mode=v;draw();};seg.append(inp,lb);});
-  function draw(){
-    const ct=c=>T[0][c]+T[1][c],rt=r=>T[r][0]+T[r][1];
-    let s=`<tr><th></th><th>${C[0]}</th><th>${C[1]}</th><th>Total</th></tr>`;
-    for(let r=0;r<2;r++){s+=`<tr><th>${R[r]}</th>`;for(let c=0;c<2;c++){const p=mode==='col'?T[r][c]/ct(c):T[r][c]/rt(r);s+=`<td class="${r===0?'hl':''}"><span class="p">${pc(p)}</span><span class="n">${nf(T[r][c])}</span></td>`;}
-      s+=`<td><span class="p">${mode==='col'?pc(rt(r)/1309):'100%'}</span><span class="n">${nf(rt(r))}</span></td></tr>`;}
-    s+=`<tr><th>Total</th><td><span class="p">${mode==='col'?'100%':pc(ct(0)/1309)}</span><span class="n">466</span></td><td><span class="p">${mode==='col'?'100%':pc(ct(1)/1309)}</span><span class="n">843</span></td><td><span class="p">100%</span><span class="n">1,309</span></td></tr>`;
-    $('swTab').innerHTML=s;
+  const seg=$('swSeg');[['col','p2-col-button'],['row','p2-row-button']].forEach(([v,l],i)=>{const id='sw'+v;const inp=h('input',{type:'radio',name:'swm',id,value:v});if(i===0)inp.checked=true;const lb=h('label',{for:id});SET(lb,l);inp.onchange=()=>{mode=v;draw(true);};seg.append(inp,lb);});
+  // every percentage is a small card with the column-percentage value on its front and the row-percentage value on its back;
+  // switching spins each card that changes a turn or two, left or right at random, and it settles on its other face
+  const ct=c=>T[0][c]+T[1][c],rt=r=>T[r][0]+T[r][1];
+  const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+  const both=(a,b)=>a===b?`<span class="p">${a}</span>`:`<span class="pf3" data-a="0"><span class="pfi"><span class="pff p">${a}</span><span class="pff pfb p" aria-hidden="true">${b}</span></span></span>`;
+  let s=`<tr><th></th><th>${C[0]}</th><th>${C[1]}</th><th>Total</th></tr>`;
+  for(let r=0;r<2;r++){s+=`<tr><th>${R[r]}</th>`;for(let c=0;c<2;c++){s+=`<td class="${r===0?'hl':''}">${both(pc(T[r][c]/ct(c)),pc(T[r][c]/rt(r)))}<span class="n">${nf(T[r][c])}</span></td>`;}
+    s+=`<td>${both(pc(rt(r)/1309),'100%')}<span class="n">${nf(rt(r))}</span></td></tr>`;}
+  s+=`<tr><th>Total</th><td>${both('100%',pc(ct(0)/1309))}<span class="n">466</span></td><td>${both('100%',pc(ct(1)/1309))}<span class="n">843</span></td><td><span class="p">100%</span><span class="n">1,309</span></td></tr>`;
+  $('swTab').innerHTML=s;
+  function draw(spin){
+    $('swTab').querySelectorAll('.pf3').forEach(f=>{
+      let a=+f.dataset.a;
+      const want=mode==='row'?180:0, now=((a%360)+360)%360;
+      if(now!==want)a+=(Math.random()<.5?-1:1)*(180+360*(RMQ.matches||!spin?0:1+Math.floor(Math.random()*2)));
+      f.dataset.a=a;
+      const fi=f.querySelector('.pfi');fi.style.transitionDuration=(RMQ.matches||!spin?0:.7+Math.random()*.25)+'s';fi.style.transform=`rotateY(${a}deg)`;
+      const [fr,bk]=f.querySelectorAll('.pff');fr.setAttribute('aria-hidden',mode==='row');bk.setAttribute('aria-hidden',mode!=='row');
+    });
     SET($('swSay'),mode==='col'?'p2-col-says':'p2-row-says');
   }
-  draw();
+  draw(false);
 })();
 
 /* ---------- interval variables ---------- */

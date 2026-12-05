@@ -271,7 +271,7 @@ main > *,main > div > *,.grid2 > *,.two > *,.figs > *,.out > *,.learn > *,.side 
 .publink{margin:0;font-size:14.5px;color:var(--ink-2)}.publink a{font-weight:600;color:var(--s1-ink);text-decoration:none;border-bottom:1px solid currentColor}.publink a:hover{border-bottom-width:2px}
 
 /* site palette: data fills in EIU blue get a cyan edge in dark mode; party fills get a darker outline */
-svg [fill="var(--s1)"]:not(text):not([stroke]),svg [fill="var(--c1)"]:not(text):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
+svg [fill="var(--s1)"]:not(text):not(tspan):not(textPath):not([stroke]),svg [fill="var(--c1)"]:not(text):not(tspan):not(textPath):not([stroke]){stroke:var(--s1-edge);stroke-width:1px}
 svg text[fill="var(--s1)"],svg text[fill="var(--c1)"]{fill:var(--s1-ink)}
 svg [fill="var(--dem)"]:not(text):not([stroke]){stroke:var(--dem-ink);stroke-width:1px}
 svg [fill="var(--rep)"]:not(text):not([stroke]){stroke:var(--rep-ink);stroke-width:1px}
@@ -1050,7 +1050,7 @@ details.tryit .linkish{background:none;border:0;padding:0;color:var(--s1-ink,var
   <!-- A -->
   <figure id="sec-does-to-the-data">
     <div class="fighead"><h2><span class="step">A</span>What “holding X₂ constant” does to the data</h2></div>
-    <p class="sub" style="margin-top:4px">Step through it. Each step is one piece of what “holding X₂ constant” means, and one state stays highlighted the whole way so you can follow it.</p>
+    <p class="sub" style="margin-top:4px">Step through it. Each step is one piece of what “holding X₂ constant” means, and one state stays highlighted the whole way so you can follow it. The same idea with groups instead of lines, dividing the cases on a rival and comparing inside each group, is in <a href="causal-inference.html#p3">the statistical workaround</a> of the causal inference draft.</p>
     <div class="row" style="margin:10px 0 6px;gap:10px 16px">
       <div class="seg" role="radiogroup" aria-label="Step" id="view"></div>
       <label style="font-size:13px;color:var(--ink-2)">Follow <select id="traceSel" aria-label="State to follow"></select></label>
