@@ -590,13 +590,14 @@ svg text{font-family:var(--font-body);fill:var(--ink-2)}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .door{border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start;background:var(--page);min-width:0}
 .door .lab2{margin:0;font-size:11px}
-.door .dbody{min-height:118px;display:grid;place-items:center;border-radius:8px}
+.door .dbody{min-height:118px;display:grid;place-items:center;border-radius:8px;position:relative;overflow:hidden;perspective:520px}
 .door .dbody svg{max-width:120px}
 .door button{width:100%;min-height:44px}
 .door.on{border-color:var(--s2)}
-.door.off .dbody{background:repeating-linear-gradient(135deg,var(--fog) 0 6px,transparent 6px 12px);border:1.5px dashed var(--axis)}
-.door.off .dbody span{font:700 44px var(--font-body);color:var(--muted)}
-.door.off{opacity:.85}
+.shut{position:absolute;inset:0;border-radius:8px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--fog) 0 6px,transparent 6px 12px) var(--page);border:1.5px dashed var(--axis);transform-origin:left center;transform:rotateY(-92deg);opacity:0;pointer-events:none}
+.shut span{font:700 44px var(--font-body);color:var(--muted)}
+.door.off .shut{transform:none;opacity:1}
+@media (prefers-reduced-motion:no-preference){.shut{transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .2s}.pf{transition:fill .4s}}
 @media (max-width:420px){.door{padding:9px}.door .lab2{font-size:10px;letter-spacing:.03em}}
 
 /* roster */
@@ -605,13 +606,29 @@ svg text{font-family:var(--font-body);fill:var(--ink-2)}
 .rrow.hd{font:700 11px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .rrow.hd span{text-align:center}.rrow.hd span:first-child,.rrow.hd span:last-child{text-align:left}
 .rc{height:30px;border-radius:7px;display:grid;place-items:center}
-.rc.yes{background:var(--goodbg);border:1.5px solid var(--good)}
-.rc.no{background:var(--badbg);border:1.5px solid var(--bad)}
-.rc.q{background:repeating-linear-gradient(135deg,var(--fog) 0 4px,transparent 4px 8px);border:1.5px dashed var(--axis)}
+.rc.yes,.fc.yes{background:var(--goodbg);border:1.5px solid var(--good)}
+.rc.no,.fc.no{background:var(--badbg);border:1.5px solid var(--bad)}
+.rc.q,.fc.q{background:repeating-linear-gradient(135deg,var(--fog) 0 4px,transparent 4px 8px);border:1.5px dashed var(--axis)}
 .rc svg{width:16px;height:16px}
 .rc.got{box-shadow:0 0 0 2.5px var(--surface),0 0 0 4.5px var(--s2)}
-.rtag{font-size:12.5px;line-height:1.3;color:var(--muted)}
-.rtag.hit{color:var(--ink);font-weight:600}
+.rtag{font-size:12.5px;line-height:1.3;color:var(--muted);display:grid}
+.rtag>span{grid-area:1/1}
+.rtag .t1{opacity:0}.rost.sim .rtag .t0{opacity:0}.rost.sim .rtag .t1{opacity:1}
+.rtag .hit{color:var(--ink);font-weight:600}
+.rc.fl{background:none;border:0;display:block;position:relative}
+.rc .fc{position:absolute;inset:0;border-radius:7px;display:grid;place-items:center}
+/* a flat card flip: the hidden face narrows to nothing, then the answer widens into place */
+.rc .fc.rb{transform:scaleX(0)}
+.rost.sim .rc .fc.q{transform:scaleX(0)}
+.rost.sim .rc .fc.rb{transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .rc .fc{transition:transform .22s ease-in}
+  .rc .fc.q{transition-delay:calc(var(--d) + .22s)}
+  .rc .fc.rb{transition-delay:var(--d)}
+  .rost.sim .rc .fc.q{transition-delay:var(--d)}
+  .rost.sim .rc .fc.rb{transition-delay:calc(var(--d) + .22s);transition-timing-function:ease-out}
+  .rtag>span{transition:opacity .35s}
+}
 
 /* Part 2: bench and twin */
 .bench{max-width:520px}
@@ -637,6 +654,7 @@ svg text{font-family:var(--font-body);fill:var(--ink-2)}
 .trk.unk .bar{background:repeating-linear-gradient(135deg,var(--fog) 0 5px,transparent 5px 10px);border-style:dashed}
 .trk.unk .bar .q{position:absolute;top:0;font:700 15px/22px var(--font-body);color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.trk .bar .m,.trk .bar .span{transition:left .6s cubic-bezier(.3,.7,.2,1),width .6s cubic-bezier(.3,.7,.2,1)}}
+.tracks.live .bar .m,.tracks.live .bar .span{transition:none!important}
 
 /* Part 3: sorter */
 .sorter{max-width:560px}
@@ -694,6 +712,33 @@ button.locked .lock{width:14px;height:14px}
 
 /* EIU blue keeps its true color in dark mode and gets the site's thin cyan edge (transparent in light mode) */
 svg [fill="var(--s1)"]{stroke:var(--s1-edge);stroke-width:1.2px}
+
+/* motion: the collapsing second pair of share bars, people's colors and stars, the locked button, and one-time step animations */
+.shcol{display:grid;grid-template-rows:0fr;opacity:0}
+.shcol.open{grid-template-rows:1fr;opacity:1}
+.shcol>div{overflow:hidden;min-height:0}
+.shcol .shg{padding-top:12px}
+.shg+.shcol{margin-top:-12px}
+.sl{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .shcol{transition:grid-template-rows .55s cubic-bezier(.3,.7,.2,1),opacity .35s}
+  .pb{transition:fill .45s}
+  .stx{transition:opacity .4s}
+  button.locked.shake{animation:ciShake .42s}
+}
+button.locked{cursor:not-allowed}
+@keyframes ciShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes ciDraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes ciFade{from{opacity:0}to{opacity:1}}
+@keyframes ciGone{from{opacity:1}to{opacity:0}}
+@keyframes ciDrop{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ciCarry{0%{transform:translate(0,0)}22%{transform:translate(0,-16px)}80%{transform:translate(var(--dx),calc(var(--dy) - 16px))}100%{transform:translate(var(--dx),var(--dy))}}
+.an-draw{animation:ciDraw .55s ease-out both}
+.an-fade{animation:ciFade .35s both}
+.an-gone{opacity:0;animation:ciGone .35s both}
+.an-drop{animation:ciDrop .55s cubic-bezier(.3,.7,.2,1) both}
+.an-carry{animation:ciCarry 1.3s ease-in-out .7s both}
+@media (prefers-reduced-motion:reduce){.an-draw,.an-fade,.an-gone,.an-drop,.an-carry{animation:none!important}}
 </style>
 <style id="polish">
 /* polish: shared section bands, data bars and axis titles */
@@ -980,7 +1025,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <h3>Could we do this with people?</h3>
     <p class="p">We can't, because breeding people for research, or raising them in identical rooms on identical food, is out of the question. People stay as varied as they come, so the button stays locked.</p>
     <svg class="crowd2" id="ppSvg" viewBox="0 0 340 96" role="img" aria-label="Seven people who all differ from one another"></svg>
-    <div class="btnrow"><button type="button" class="locked" disabled aria-disabled="true"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Breed the next generation</button></div>
+    <div class="btnrow"><button type="button" class="locked" id="ppLock" aria-disabled="true"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Breed the next generation</button></div>
   </section>
 
   <section class="dcard" id="twins">
@@ -988,7 +1033,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="p">Nature does make one kind of near copy, which is identical twins. They share their genes, and at birth they share almost everything else too. Move the slider to watch the twins grow up, with one mark for each twin on every track.</p>
     <svg class="twfig" id="tnSvg" viewBox="0 0 340 92" role="img" aria-label="Two identical twins"></svg>
     <label class="age"><span>Age</span><input type="range" id="tnAge" min="0" max="100" value="0" aria-label="Age of the twins, from birth to adulthood"><span class="ends"><span>birth</span><span>adulthood</span></span></label>
-    <div class="tracks" id="tnT"></div>
+    <div class="tracks live" id="tnT"></div>
     <div class="ci-call" id="tnSay" aria-live="polite"></div>
   </section>
 
@@ -1058,7 +1103,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   <section class="dcard" id="many">
     <h3>Balance holds on average</h3>
     <p class="p">A single coin can still deal one group more of the hidden trait than the other. The promise of random assignment is about what happens across many experiments, so this panel runs the same coin over and over. Each dot is one run of the experiment, placed by which group ended up with more of the people who vote in every election.</p>
-    <svg class="pile" id="mnSvg" viewBox="0 0 340 170" role="img" aria-label="Many coin experiments piled by their balance"></svg>
+    <svg class="pile" id="mnSvg" viewBox="0 0 340 200" role="img" aria-label="Many coin experiments piled by their balance"></svg>
     <div class="btnrow"><button type="button" id="mnRun" class="primary">Run the coin many times</button><button type="button" id="mnClr">Clear</button></div>
     <div class="ci-call" id="mnSay" aria-live="polite"><p>The canvasser's split is marked on the scale for comparison.</p></div>
   </section>
@@ -1134,6 +1179,14 @@ const segInit = (root, attr, fn) => {
   const bs = $$('button', root);
   bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); fn(b.dataset[attr]); }));
 };
+const tween = (ms, fn, done) => {
+  if (RM.matches) { fn(1); return done && done(); }
+  const t0 = performance.now();
+  const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); fn(p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); if (p < 1) requestAnimationFrame(step); else done && done(); };
+  requestAnimationFrame(step);
+};
+// run fn after the browser has painted the current state, so a change of style animates
+const later = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- little pictures ---------- */
@@ -1150,10 +1203,17 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
   const sayEl = $('#drSay'), rw = $('#drRewind');
   const TYPES = { always: [1, 1], never: [0, 0], persuade: [1, 0] };   // [with reminder, without]
   let type, picked;
-  const outcome = v => `<svg viewBox="0 0 120 100" role="img" aria-label="${v ? 'The voter voted' : 'The voter stayed home'}">${person('var(--ink-2)', 36, 56, 1.6)}${v ? ballot(88, 50) : house(88, 48)}<text x="60" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${v ? 'Voted' : 'Stayed home'}</text></svg>`;
+  // each door keeps one picture: the voter glides aside as the outcome fades in, and a panel swings shut over the world that never happened
+  $$('.door', root).forEach(d => {
+    $('.dbody', d).innerHTML = `<svg viewBox="0 0 120 100" role="img" aria-label="A voter"><g class="pp mv" style="transform:translate(60px,52px)"><g class="pf" style="fill:var(--muted)"><circle cx="0" cy="-16" r="9.6"/><path d="M-16 16 Q-16 -3.2 0 -3.2 Q16 -3.2 16 16 Z"/></g></g><g class="oc fade" style="opacity:0"></g></svg><div class="shut" aria-hidden="true"><span>?</span></div>`;
+  });
   const reset = () => {
     type = shuffle(['always', 'never', 'persuade', 'persuade'])[0]; picked = null;
-    $$('.door', root).forEach(d => { d.className = 'door'; $('.dbody', d).innerHTML = `<svg viewBox="0 0 120 100" aria-hidden="true">${person('var(--muted)', 60, 52, 1.6)}</svg>`; $('button', d).disabled = false; });
+    $$('.door', root).forEach(d => {
+      d.className = 'door'; $('button', d).disabled = false;
+      $('.pp', d).style.transform = 'translate(60px,52px)'; $('.pf', d).style.fill = 'var(--muted)'; $('.oc', d).style.opacity = 0;
+      $('svg', d).setAttribute('aria-label', 'A voter');
+    });
     rw.disabled = true;
     say(sayEl, '<p>Pick a world to begin.</p>');
   };
@@ -1162,8 +1222,18 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
     picked = +b.dataset.pick;
     const v = TYPES[type][picked ? 0 : 1];
     $$('.door', root).forEach(d => {
-      const on = +d.dataset.w === picked; d.className = 'door ' + (on ? 'on' : 'off'); $('button', d).disabled = true;
-      $('.dbody', d).innerHTML = on ? outcome(v) : '<span aria-label="Never observed">?</span>';
+      const on = +d.dataset.w === picked; $('button', d).disabled = true;
+      if (on) {
+        d.className = 'door on';
+        $('.pp', d).style.transform = 'translate(36px,56px)'; $('.pf', d).style.fill = 'var(--ink-2)';
+        const oc = $('.oc', d);
+        oc.innerHTML = `${v ? ballot(88, 50) : house(88, 48)}<text x="60" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${v ? 'Voted' : 'Stayed home'}</text>`;
+        later(() => { oc.style.opacity = 1; });
+        $('svg', d).setAttribute('aria-label', v ? 'The voter voted' : 'The voter stayed home');
+      } else {
+        d.className = 'door off';
+        $('svg', d).setAttribute('aria-label', 'Never observed');
+      }
     });
     rw.disabled = false;
     const here = picked ? 'with the reminder' : 'without the reminder', there = picked ? 'without it' : 'with it';
@@ -1182,16 +1252,25 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
   const O = { always: [1, 1], never: [0, 0], persuade: [1, 0] };
   const TAG = { always: 'votes either way', never: 'stays home either way', persuade: 'the reminder made the difference' };
   const sayEl = $('#rostSay');
-  const cell = (v, aria) => v === null ? `<span class="rc q" role="cell" aria-label="${aria}: never observed"></span>` : `<span class="rc ${v ? 'yes' : 'no'}" role="cell" aria-label="${aria}: ${v ? 'voted' : 'did not vote'}">${v ? check : cross}</span>`;
+  const said = (lab, v) => `${lab}: ${v ? 'voted' : 'did not vote'}`;
+  // the boxes we observe stay put; only the hidden ones flip over, row by row
+  let h = '<div class="rrow hd" role="row"><span role="columnheader">Voter</span><span role="columnheader">With</span><span role="columnheader">Without</span><span role="columnheader"></span></div>';
+  T.forEach((t, i) => {
+    const cells = [0, 1].map(j => {
+      const v = O[t][j], seen = GOT[i] ? j === 0 : j === 1, lab = j ? 'Without the reminder' : 'With the reminder';
+      return seen
+        ? `<span class="rc ${v ? 'yes' : 'no'}" role="cell" aria-label="${said(lab, v)}">${v ? check : cross}</span>`
+        : `<span class="rc fl" role="cell" data-on="${said(lab, v)}" data-off="${lab}: never observed" style="--d:${i * 45}ms"><span class="fc q"></span><span class="fc rb ${v ? 'yes' : 'no'}">${v ? check : cross}</span></span>`;
+    }).join('');
+    h += `<div class="rrow" role="row"><span role="rowheader">Voter ${String.fromCharCode(65 + i)}</span>${cells}<span class="rtag" role="cell"><span class="t0">${GOT[i] ? 'got the reminder' : 'no reminder'}</span><span class="t1${t === 'persuade' ? ' hit' : ''}">${TAG[t]}</span></span></div>`;
+  });
+  el.innerHTML = h;
   const draw = mode => {
-    let h = '<div class="rrow hd" role="row"><span role="columnheader">Voter</span><span role="columnheader">With</span><span role="columnheader">Without</span><span role="columnheader"></span></div>';
-    T.forEach((t, i) => {
-      const w = mode === 'sim' || GOT[i] ? O[t][0] : null, wo = mode === 'sim' || !GOT[i] ? O[t][1] : null;
-      const tag = mode === 'sim' ? `<span class="rtag${t === 'persuade' ? ' hit' : ''}" role="cell">${TAG[t]}</span>` : `<span class="rtag" role="cell">${GOT[i] ? 'got the reminder' : 'no reminder'}</span>`;
-      h += `<div class="rrow" role="row"><span role="rowheader">Voter ${String.fromCharCode(65 + i)}</span>${cell(w, 'With the reminder')}${cell(wo, 'Without the reminder')}${tag}</div>`;
-    });
-    el.innerHTML = h;
-    say(sayEl, mode === 'sim'
+    const sim = mode === 'sim';
+    el.classList.toggle('sim', sim);
+    $$('.rc.fl', el).forEach(c => c.setAttribute('aria-label', sim ? c.dataset.on : c.dataset.off));
+    $$('.rtag', el).forEach(r => { $('.t0', r).setAttribute('aria-hidden', sim); $('.t1', r).setAttribute('aria-hidden', !sim); });
+    say(sayEl, sim
       ? '<p>With both boxes showing, we can see that the reminder changed only some voters, the ones marked in bold. Others vote either way and others stay home either way. <b>In the real world those rows look just like the rest</b>, because half of every row is always missing.</p>'
       : '<p>Every row is missing a box, so for no single voter can we tell whether the reminder mattered. Comparing the voters who got it with the voters who didn\'t means comparing different people, which is where the workarounds come in.</p>');
   };
@@ -1226,20 +1305,16 @@ const RAT_WILD = [
 const RAT_LAB = { coat: WHITE, ear: 5.5, tail: 28, s: 1, eye: RED };
 const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat, RAT_LAB.coat, f), hoodc: w.hoodc, hood: (w.hood || 0) * (1 - f), spotc: w.spotc, spot: (w.spot || 0) * (1 - f),
   ear: w.ear + (RAT_LAB.ear - w.ear) * f, tail: w.tail + (RAT_LAB.tail - w.tail) * f, s: w.s + (RAT_LAB.s - w.s) * f, eye: f > .6 ? RED : w.eye });
-const tween = (ms, fn, done) => {
-  if (RM.matches) { fn(1); return done && done(); }
-  const t0 = performance.now();
-  const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); fn(p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); if (p < 1) requestAnimationFrame(step); else done && done(); };
-  requestAnimationFrame(step);
-};
 (() => {
   const sv = $('#rtSvg'); if (!sv) return;
   const G = 5, SL = [[60, 50], [170, 50], [280, 50], [60, 126], [170, 126], [280, 126]];
   let gen = 0, f = 0, caged = false, busy = false;
-  const cage = (x, y) => `<g class="cg"><rect x="${x - 52}" y="${y - 34}" width="104" height="60" rx="4" fill="none" stroke="var(--axis)" stroke-width="1.6"/>${[...Array(9)].map((_, i) => `<line x1="${x - 52 + (i + 1) * 10.4}" x2="${x - 52 + (i + 1) * 10.4}" y1="${y - 34}" y2="${y + 26}" stroke="var(--axis)" stroke-width=".8" opacity=".55"/>`).join('')}<path d="M${x + 30} ${y + 24} h14 l-2 -6 h-10 z" fill="var(--axis)"/><rect x="${x - 48}" y="${y - 30}" width="6" height="16" rx="2" fill="none" stroke="var(--axis)"/></g>`;
+  const cage = ([x, y]) => `<g><rect x="${x - 52}" y="${y - 34}" width="104" height="60" rx="4" fill="none" stroke="var(--axis)" stroke-width="1.6"/>${[...Array(9)].map((_, i) => `<line x1="${x - 52 + (i + 1) * 10.4}" x2="${x - 52 + (i + 1) * 10.4}" y1="${y - 34}" y2="${y + 26}" stroke="var(--axis)" stroke-width=".8" opacity=".55"/>`).join('')}<path d="M${x + 30} ${y + 24} h14 l-2 -6 h-10 z" fill="var(--axis)"/><rect x="${x - 48}" y="${y - 30}" width="6" height="16" rx="2" fill="none" stroke="var(--axis)"/></g>`;
+  // the cages fade in around rats that stay where they are
+  sv.innerHTML = `<g class="cages fade" style="opacity:0">${SL.map(cage).join('')}</g><g class="rr"></g><text class="rl" x="170" y="172" text-anchor="middle" font-size="12" fill="var(--muted)"></text>`;
   const draw = () => {
-    sv.innerHTML = (caged ? SL.map(([x, y]) => cage(x, y)).join('') : '') + RAT_WILD.map((w, i) => `<g transform="translate(${SL[i][0] + 4} ${SL[i][1]}) scale(.84)">${rat(0, 0, ratAt(w, f))}</g>`).join('')
-      + `<text x="170" y="172" text-anchor="middle" font-size="12" fill="var(--muted)">${gen === 0 ? 'rats as they come' : gen < G ? 'growing more alike' : caged ? 'an inbred strain, raised alike' : 'an inbred strain'}</text>`;
+    $('.rr', sv).innerHTML = RAT_WILD.map((w, i) => `<g transform="translate(${SL[i][0] + 4} ${SL[i][1]}) scale(.84)">${rat(0, 0, ratAt(w, f))}</g>`).join('');
+    $('.rl', sv).textContent = gen === 0 ? 'rats as they come' : gen < G ? 'growing more alike' : caged ? 'an inbred strain, raised alike' : 'an inbred strain';
     sv.setAttribute('aria-label', gen === 0 ? 'Six rats that differ in coat, size, ears and tails' : gen < G ? 'Six rats growing more alike' : 'Six nearly identical white rats' + (caged ? ' in identical cages' : ''));
   };
   const say_ = () => {
@@ -1254,35 +1329,39 @@ const tween = (ms, fn, done) => {
     if (busy || gen >= G) return; busy = true; const f0 = f, f1 = (gen + 1) / G; sync();
     tween(650, p => { f = f0 + (f1 - f0) * p; draw(); }, () => { gen++; f = f1; busy = false; draw(); sync(); });
   });
-  $('#rtCage').addEventListener('click', () => { caged = true; draw(); sync(); });
-  $('#rtReset').addEventListener('click', () => { if (busy) return; gen = 0; f = 0; caged = false; draw(); sync(); });
+  $('#rtCage').addEventListener('click', () => { caged = true; $('.cages', sv).style.opacity = 1; draw(); sync(); });
+  $('#rtReset').addEventListener('click', () => {
+    if (busy) return; busy = true; const f0 = f; gen = 0; caged = false; $('.cages', sv).style.opacity = 0; sync();
+    tween(650, p => { f = f0 * (1 - p); draw(); }, () => { f = 0; busy = false; draw(); sync(); });
+  });
   draw(); sync();
 })();
 
 /* ---------- Part 2: swap the units ---------- */
 (() => {
   const sv = $('#bnSvg'); if (!sv) return;
-  const log = $('#bnLog');
-  let unit = 'rat', done = {};
-  let grow = 1;
-  const labRat = (x, t, grew) => {
-    const o = ratAt(RAT_WILD[0], 1); o.s = grew ? 1.15 + .3 * grow : 1.15;
-    return `<g>${rat(x - 6, 70, o)}${t ? `<path d="M${x - 16} 112 h32 l-4 10 h-24 z" fill="var(--s2)"/><circle cx="${x - 6}" cy="110" r="2.4" fill="var(--s2)"/><circle cx="${x + 2}" cy="109" r="2.4" fill="var(--s2)"/>` : ''}
-      <text x="${x}" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t ? 'extra food' : 'regular food'}</text>
-      ${grew === null ? '' : `<text x="${x}" y="163" text-anchor="middle" font-size="12" fill="var(--muted)">${grew ? 'grew' : 'stayed the same'}</text>`}</g>`;
-  };
-  const voter = (x, i, res, treated, reveal) => `<g transform="translate(${x} 0)">
-    ${person('var(--ink-2)', 0, 64, i ? 1.9 : 2.3)}
-    ${treated ? envelope(30, 34, 1.1) : ''}
-    ${res === null ? '' : res ? ballot(0, 112) : house(0, 110)}
-    <text x="0" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Voter ${i + 1}${res === null ? '' : res ? ' voted' : ' stayed home'}</text>
-    ${reveal ? `<text x="0" y="163" text-anchor="middle" font-size="12" fill="var(--muted)">${i ? 'never votes' : 'votes every time'}</text>` : ''}</g>`;
-  const draw = t => {
+  const log = $('#bnLog'), XS = [90, 250];
+  // st.g: how much each rat has grown; bx: where the bowl or envelope sits; drop: how far it has fallen in; arc: lift while it moves across
+  let unit = 'rat', done = {}, t = null, run = 0, st = { g: [0, 0], bx: XS[0], drop: 0, op: 0, arc: 0 };
+  const bowl = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-16 0 h32 l-4 10 h-24 z" fill="var(--s2)"/><circle cx="-6" cy="-2" r="2.4" fill="var(--s2)"/><circle cx="2" cy="-3" r="2.4" fill="var(--s2)"/></g>`;
+  const draw = () => {
     let g = '';
-    if (unit === 'rat') g = labRat(90, t === 0, t == null ? null : t === 0) + labRat(250, t === 1, t == null ? null : t === 1);
-    else {
+    if (unit === 'rat') {
+      XS.forEach((x, i) => {
+        const o = ratAt(RAT_WILD[0], 1); o.s = 1.15 + .3 * st.g[i];
+        g += rat(x - 6, 70, o) + `<text x="${x}" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t === i ? 'extra food' : 'regular food'}</text>`
+          + (t === null ? '' : `<text x="${x}" y="163" text-anchor="middle" font-size="12" fill="var(--muted)">${t === i ? 'grew' : 'stayed the same'}</text>`);
+      });
+      if (t !== null) g += `<g opacity="${st.op}">${bowl(st.bx, 112 - 40 * (1 - st.drop) - 34 * st.arc)}</g>`;
+    } else {
       const rev = done[0] && done[1];
-      g = voter(90, 0, t == null ? null : 1, t === 0, rev) + voter(250, 1, t == null ? null : 0, t === 1, rev);
+      XS.forEach((x, i) => {
+        g += `<g transform="translate(${x} 0)">${person('var(--ink-2)', 0, 64, i ? 1.9 : 2.3)}`
+          + (t === null ? '' : `<g opacity="${st.op}">${i ? house(0, 110) : ballot(0, 112)}</g>`)
+          + `<text x="0" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Voter ${i + 1}${t === null ? '' : i ? ' stayed home' : ' voted'}</text>`
+          + (rev ? `<text x="0" y="163" text-anchor="middle" font-size="12" fill="var(--muted)">${i ? 'never votes' : 'votes every time'}</text>` : '') + '</g>';
+      });
+      if (t !== null) g += `<g opacity="${st.op}">${envelope(st.bx + 30, 34 - 30 * (1 - st.drop) - 26 * st.arc, 1.1)}</g>`;
     }
     sv.innerHTML = g;
   };
@@ -1297,9 +1376,24 @@ const tween = (ms, fn, done) => {
   const render = () => {
     log.innerHTML = [0, 1].filter(k => done[k]).map(k => `<p>${LINES[unit][k]}</p>`).join('') + (done[0] && done[1] ? VERDICT[unit] : '');
   };
-  segInit($('#bench .seg'), 'u', u => { unit = u; done = {}; draw(null); render(); });
-  $$('#bench [data-t]').forEach(b => b.addEventListener('click', () => { const t = +b.dataset.t; done[t] = 1; render(); if (unit === 'rat') tween(600, p => { grow = p; draw(t); }); else draw(t); }));
-  draw(null);
+  const treat = tt => {
+    if (t === tt) return;
+    const first = t === null, id = ++run;
+    const from = { g: [...st.g], bx: first ? XS[tt] : st.bx, drop: first ? 0 : st.drop, op: first ? 0 : st.op };
+    const to = { g: XS.map((_, i) => i === tt ? 1 : 0), bx: XS[tt], drop: 1, op: 1 };
+    t = tt; done[tt] = 1; render();
+    // the treated rat grows while the other shrinks back, and the bowl or envelope drops in or lifts across
+    tween(650, p => {
+      if (id !== run) return;
+      st.g = from.g.map((v, i) => v + (to.g[i] - v) * p);
+      st.bx = from.bx + (to.bx - from.bx) * p; st.drop = from.drop + (to.drop - from.drop) * p; st.op = from.op + (to.op - from.op) * p;
+      st.arc = first ? 0 : Math.sin(Math.PI * p);
+      draw();
+    });
+  };
+  segInit($('#bench .seg'), 'u', u => { unit = u; done = {}; t = null; run++; st = { g: [0, 0], bx: XS[0], drop: 0, op: 0, arc: 0 }; draw(); render(); });
+  $$('#bench [data-t]').forEach(b => b.addEventListener('click', () => treat(+b.dataset.t)));
+  draw();
 })();
 
 /* ---------- Part 2: people stay varied ---------- */
@@ -1309,6 +1403,9 @@ const tween = (ms, fn, done) => {
   const SC = [1.05, 1.3, .9, 1.18, .96, 1.36, 1.1];
   sv.innerHTML = SH.map((c, i) => { const x = 28 + i * 47, k = SC[i] * 1.5;
     return `<g transform="translate(${x} 84) scale(${k})"><circle cx="0" cy="-22" r="6" fill="var(--ink-2)"/><path d="M-10 0 Q-10 -14 0 -14 Q10 -14 10 0 Z" fill="${c}"/></g>`; }).join('');
+  // the locked button can't be used, but it shakes when tapped so the tap isn't ignored
+  const lk = $('#ppLock');
+  if (lk) lk.addEventListener('click', () => { lk.classList.remove('shake'); void lk.offsetWidth; lk.classList.add('shake'); });
 })();
 
 /* ---------- Part 2: twins grow up ---------- */
@@ -1391,74 +1488,107 @@ const tween = (ms, fn, done) => {
 /* ---------- Part 3: the shape sorter ---------- */
 (() => {
   const sv = $('#soSvg'); if (!sv) return;
+  const NS = 'http://www.w3.org/2000/svg';
   const mk = (spec) => { const out = []; spec.forEach(([c, s, y, n]) => { for (let i = 0; i < n; i++) out.push({ c, s, y }); }); return out; };
   // [color, shape, said yes, how many]. World 1 and World 3 share the same voters on purpose.
   const W1 = mk([['o', 'sq', 1, 10], ['o', 'sq', 0, 2], ['b', 'sq', 1, 5], ['b', 'sq', 0, 1], ['o', 'ci', 1, 1], ['o', 'ci', 0, 5], ['b', 'ci', 1, 2], ['b', 'ci', 0, 10]]);
   const W2 = mk([['o', 'sq', 1, 7], ['o', 'sq', 0, 2], ['b', 'sq', 1, 3], ['b', 'sq', 0, 6], ['o', 'ci', 1, 6], ['o', 'ci', 0, 3], ['b', 'ci', 1, 2], ['b', 'ci', 0, 7]]);
   const WORLDS = { rival: W1, real: W2, step: W1 };
-  let sc = 'rival', split = false, toks = [];
-  const BX = [8, 174], BW = 158, P = 19, PER = 8, TOP = 22;
+  let sc = 'rival', split = false, toks = [], geo = null, gid = 0;
+  const BX = [8, 174], BW = 158, P = 19, PER = 8, TOP = 22, KEYS = ['sq0', 'sq1', 'ci0', 'ci1'];
   const order = (a, b) => (a.c === b.c ? (a.s === b.s ? 0 : a.s === 'sq' ? -1 : 1) : a.c === 'o' ? -1 : 1);
+  // where every token and every bin goes. With the groups together, the square and circle bins of a column sit on top of each other as one bin.
   const layout = () => {
-    const groups = split ? [['Squares only', t => t.s === 'sq'], ['Circles only', t => t.s === 'ci']] : [[null, () => true]];
-    let y = TOP, bins = '', labs = '';
-    groups.forEach(([name, f]) => {
-      if (name) { labs += `<text x="8" y="${y + 12}" font-size="12.5" font-weight="700" fill="var(--ink)">${name}</text>`; y += 18; }
-      let rows = 1;
-      [0, 1].forEach(ans => {
-        const ts = toks.filter(t => f(t) && t.y === ans).sort(order);
-        ts.forEach((t, i) => { t.x = BX[ans] + 10 + (i % PER) * P; t.yy = y + 10 + Math.floor(i / PER) * P; });
-        rows = Math.max(rows, Math.ceil(ts.length / PER));
+    const g = { b: {}, ly: [TOP + 12, TOP + 12], lo: [0, 0], h: 0 };
+    const place = (f, y) => { let rows = 1; [0, 1].forEach(ans => { const ts = toks.filter(t => f(t) && t.y === ans).sort(order); ts.forEach((t, i) => { t.x = BX[ans] + 10 + (i % PER) * P; t.yy = y + 10 + Math.floor(i / PER) * P; }); rows = Math.max(rows, Math.ceil(ts.length / PER)); }); return rows * P + 10; };
+    if (!split) {
+      const h = place(() => true, TOP);
+      KEYS.forEach(k => { g.b[k] = [TOP, h]; });
+      g.h = TOP + h + 12;
+    } else {
+      let y = TOP;
+      ['sq', 'ci'].forEach((s, si) => {
+        g.ly[si] = y + 12; g.lo[si] = 1; y += 18;
+        const h = place(t => t.s === s, y);
+        g.b[s + '0'] = [y, h]; g.b[s + '1'] = [y, h];
+        y += h + 12;
       });
-      const h = rows * P + 10;
-      [0, 1].forEach(ans => bins += `<rect class="fade" x="${BX[ans]}" y="${y}" width="${BW}" height="${h}" rx="8" fill="var(--page)" stroke="var(--line)"/>`);
-      y += h + 12;
-    });
-    return { h: y, bins, labs };
+      g.h = y;
+    }
+    return g;
+  };
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const lerpGeo = (A, B, p) => ({ b: Object.fromEntries(KEYS.map(k => [k, [lerp(A.b[k][0], B.b[k][0], p), lerp(A.b[k][1], B.b[k][1], p)]])), ly: [0, 1].map(i => lerp(A.ly[i], B.ly[i], p)), lo: [0, 1].map(i => lerp(A.lo[i], B.lo[i], p)), h: lerp(A.h, B.h, p) });
+  sv.innerHTML = `<g class="bg"><text x="${BX[0] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)">No to higher tax</text><text x="${BX[1] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)">Yes to higher tax</text>`
+    + KEYS.map(k => `<rect data-b="${k}" x="${BX[+k[2]]}" width="${BW}" rx="8" fill="var(--page)" stroke="var(--line)"/>`).join('')
+    + '<text class="sl" x="8" font-size="12.5" font-weight="700" fill="var(--ink)">Squares only</text><text class="sl" x="8" font-size="12.5" font-weight="700" fill="var(--ink)">Circles only</text></g><g class="tk"></g>';
+  const applyGeo = g => {
+    KEYS.forEach(k => { const r = $(`[data-b="${k}"]`, sv); r.setAttribute('y', g.b[k][0].toFixed(1)); r.setAttribute('height', g.b[k][1].toFixed(1)); });
+    $$('.sl', sv).forEach((s, i) => { s.setAttribute('y', g.ly[i].toFixed(1)); s.style.opacity = g.lo[i]; });
+    sv.setAttribute('viewBox', `0 0 340 ${g.h.toFixed(1)}`);
   };
   const tokSvg = t => t.s === 'sq' ? `<rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>` : `<circle r="7.4" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>`;
-  const draw = (fresh) => {
-    const L = layout();
-    sv.setAttribute('viewBox', `0 0 340 ${L.h}`);
-    const head = `<text x="${BX[0] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)">No to higher tax</text><text x="${BX[1] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)">Yes to higher tax</text>`;
-    if (fresh) {
-      sv.innerHTML = `<g class="bg">${head}${L.bins}${L.labs}</g><g class="tk">${toks.map((t, i) => `<g class="mv" data-i="${i}" style="transform:translate(${t.x}px,${t.yy}px)">${tokSvg(t)}</g>`).join('')}</g>`;
-    } else {
-      $('.bg', sv).innerHTML = head + L.bins + L.labs;
-      $$('.tk g', sv).forEach(g => { const t = toks[+g.dataset.i]; g.style.transform = `translate(${t.x}px,${t.yy}px)`; });
-    }
+  const mkTok = t => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mv'); g.innerHTML = tokSvg(t); $('.tk', sv).appendChild(g); t.el = g; t.fresh = true; };
+  // tokens and bins move together; only the bins' size and the new section labels change, never a redraw
+  const relayout = () => {
+    const ng = layout(), og = geo || ng, id = ++gid; geo = ng;
+    toks.forEach(t => {
+      if (t.fresh) { t.el.style.transition = 'none'; t.el.style.opacity = 0; t.el.style.transform = `translate(${t.x}px,${t.yy}px)`; t.el.getBoundingClientRect(); t.el.style.transition = ''; }
+      else t.el.style.transform = `translate(${t.x}px,${t.yy}px)`;
+    });
+    later(() => toks.forEach(t => { if (t.fresh) { t.el.style.opacity = 1; t.fresh = false; } }));
+    tween(650, p => { if (id === gid) applyGeo(lerpGeo(og, ng, p)); });
     sv.setAttribute('aria-label', split ? 'Voters sorted by their answer, with squares and circles shown separately' : 'Voters sorted by their answer on higher taxes');
     bars();
   };
+  // a new world reuses every token it can, so tokens that are the same in both worlds stay still
+  const setWorld = v => {
+    const pool = toks.slice(), next = WORLDS[v].map(t => ({ ...t }));
+    next.forEach(n => {
+      let j = pool.findIndex(o => o.c === n.c && o.s === n.s && o.y === n.y);
+      if (j < 0) j = pool.findIndex(o => o.c === n.c && o.s === n.s);
+      if (j >= 0) { n.el = pool[j].el; pool.splice(j, 1); }
+    });
+    pool.forEach(o => { o.el.style.opacity = 0; setTimeout(() => o.el.remove(), RM.matches ? 0 : 450); });
+    sc = v; toks = next;
+    toks.forEach(t => { if (!t.el) mkTok(t); });
+    relayout();
+  };
+  // share bars: when the groups split, the one pair of bars becomes two pairs, each starting from the all-voters length
   const share = (f) => { const ts = toks.filter(f); return ts.length ? ts.filter(t => t.y).length / ts.length : 0; };
+  const barRows = g => ['o', 'b'].map(c => `<div class="shr"><span>${c === 'o' ? 'Orange voters' : 'Blue voters'}</span><span class="tr" role="img" aria-label="${c === 'o' ? 'Orange' : 'Blue'} voters saying yes"><span class="fl ${c}" data-g="${g}"></span></span></div>`).join('');
+  $('#soBars').innerHTML = `<div class="shg"><p class="lab2 ga">All voters</p>${barRows('a')}</div><div class="shcol"><div><div class="shg"><p class="lab2">Circles only</p>${barRows('b')}</div></div></div><p class="shn">Each bar fills with the share of that color who said yes.</p>`;
   const bars = () => {
-    const gs = split ? [['Squares only', t => t.s === 'sq'], ['Circles only', t => t.s === 'ci']] : [['All voters', () => true]];
     const el = $('#soBars');
-    const html = gs.map(([n, f]) => `<div class="shg" data-g="${n}"><p class="lab2">${n}</p>` + ['o', 'b'].map(c => `<div class="shr"><span>${c === 'o' ? 'Orange voters' : 'Blue voters'}</span><span class="tr" role="img" aria-label="${c === 'o' ? 'Orange' : 'Blue'} voters saying yes"><span class="fl ${c}" style="width:0%"></span></span></div>`).join('') + '</div>').join('')
-      + '<p class="shn">Each bar fills with the share of that color who said yes.</p>';
-    el.innerHTML = html;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      gs.forEach(([n, f], gi) => { const g = $$('.shg', el)[gi]; ['o', 'b'].forEach((c, k) => { $$('.fl', g)[k].style.width = (share(t => f(t) && t.c === c) * 100) + '%'; }); });
-    }));
+    const A = split ? (t => t.s === 'sq') : () => true, B = split ? (t => t.s === 'ci') : () => true;
+    $('.ga', el).textContent = split ? 'Squares only' : 'All voters';
+    $$('.fl', el).forEach(f => { const g = f.dataset.g === 'a' ? A : B, c = f.classList.contains('o') ? 'o' : 'b'; f.style.width = (share(t => g(t) && t.c === c) * 100) + '%'; });
+    $('.shcol', el).classList.toggle('open', split);
+    $('.shcol', el).setAttribute('aria-hidden', !split);
   };
   const DIAG = {
     rival: { arrows: [['S', 'C'], ['S', 'V']], txt: 'In World 1, shape came first and shaped both color and the vote. Squares were more often orange and more often said yes, so color only looked related to the vote. The original relationship was spurious, and controlling for shape exposed it.' },
     real: { arrows: [['C', 'V'], ['S', 'V']], txt: 'In World 2, color affects the vote directly and shape has its own separate effect. Holding shape constant leaves the color relationship standing, which is what we expect to see when color is a cause.' },
     step: { arrows: [['C', 'S'], ['S', 'V']], txt: 'World 3 has exactly the same voters as World 1, but here color came first. Being orange makes a voter more likely to become a square, and being a square makes a voter more likely to say yes. Color really is a cause that works through shape, so the vanishing relationship doesn\'t mean color doesn\'t matter. Shape is the step in between, and only the order of events, not the data, can tell World 3 from World 1.' } };
   const NODES = { C: [60, 86, 'Color'], S: [170, 22, 'Shape'], V: [280, 86, 'Tax vote'] };
+  const node = k => { const [x, y, t] = NODES[k]; return `<g><rect x="${x - 50}" y="${y - 15}" width="100" height="30" rx="15" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.6"/>${k === 'C' ? `<circle cx="${x - 37}" cy="${y}" r="5" fill="var(--s2)"/><circle cx="${x - 26}" cy="${y}" r="5" fill="var(--s1)"/>` : ''}${k === 'S' ? `<rect x="${x - 42}" y="${y - 5}" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="${x - 25}" cy="${y}" r="5" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>` : ''}<text x="${x + (k === 'V' ? 0 : 12)}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t}</text></g>`; };
+  // an arrow draws itself from cause to effect; its head appears as the line arrives
+  const arrow = (key, cls) => {
+    const [a, b] = key.split('>'), [x1, y1] = NODES[a], [x2, y2] = NODES[b];
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, pad = Math.abs(uy) > .3 ? 26 : 54;
+    const sx = x1 + ux * pad, sy = y1 + uy * pad, tx = x2 - ux * pad, ty = y2 - uy * pad, bx = tx - ux * 10, by = ty - uy * 10;
+    const head = `M${tx.toFixed(1)} ${ty.toFixed(1)} L${(bx - uy * 5.5).toFixed(1)} ${(by + ux * 5.5).toFixed(1)} L${(bx + uy * 5.5).toFixed(1)} ${(by - ux * 5.5).toFixed(1)} Z`;
+    const ln = `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" pathLength="1" stroke="var(--ink)" stroke-width="2.2"${cls === 'grow' ? ' class="an-draw"' : ''}/>`;
+    const hd = `<path d="${head}" fill="var(--ink)"${cls === 'grow' ? ' class="an-fade" style="animation-delay:.45s"' : ''}/>`;
+    return cls === 'gone' ? `<g class="an-gone">${ln}${hd}</g>` : ln + hd;
+  };
+  let shown = null;
   const diag = () => {
-    const d = DIAG[sc];
-    const node = k => { const [x, y, t] = NODES[k]; return `<g><rect x="${x - 50}" y="${y - 15}" width="100" height="30" rx="15" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.6"/>${k === 'C' ? `<circle cx="${x - 37}" cy="${y}" r="5" fill="var(--s2)"/><circle cx="${x - 26}" cy="${y}" r="5" fill="var(--s1)"/>` : ''}${k === 'S' ? `<rect x="${x - 42}" y="${y - 5}" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="${x - 25}" cy="${y}" r="5" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>` : ''}<text x="${x + (k === 'V' ? 0 : 12)}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t}</text></g>`; };
-    const arrow = ([a, b]) => {
-      const [x1, y1] = NODES[a], [x2, y2] = NODES[b];
-      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-      const pad = (ny) => Math.abs(uy) > .3 ? 26 : 54;
-      const sx = x1 + ux * pad(), sy = y1 + uy * pad(), ex = x2 - ux * (pad() + 4), ey = y2 - uy * (pad() + 4);
-      return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#soAr)"/>`;
-    };
-    $('#soDg').innerHTML = '<defs><marker id="soAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>' + d.arrows.map(arrow).join('') + ['C', 'S', 'V'].map(node).join('');
-    $('#soDg').setAttribute('aria-label', 'Causal diagram: ' + d.arrows.map(([a, b]) => `${NODES[a][2]} affects ${NODES[b][2]}`).join(', '));
-    $('#soDgTxt').textContent = d.txt;
+    const keys = DIAG[sc].arrows.map(([a, b]) => a + '>' + b), prev = shown || [];
+    $('#soDg').innerHTML = prev.filter(k => !keys.includes(k)).map(k => arrow(k, 'gone')).join('') + keys.map(k => arrow(k, prev.includes(k) ? '' : 'grow')).join('') + ['C', 'S', 'V'].map(node).join('');
+    shown = keys;
+    $('#soDg').setAttribute('aria-label', 'Causal diagram: ' + DIAG[sc].arrows.map(([a, b]) => `${NODES[a][2]} affects ${NODES[b][2]}`).join(', '));
+    $('#soDgTxt').textContent = DIAG[sc].txt;
   };
   const verdict = () => {
     const el = $('#soSay');
@@ -1467,10 +1597,11 @@ const tween = (ms, fn, done) => {
     say(el, '<p>Among the squares, orange and blue voters said yes at the same rate, and the same is true among the circles. <b>The relationship between color and the vote disappeared once we held shape constant.</b> What that means depends on how the world was built.</p>', 'bad');
   };
   const btn = $('#soCtl');
-  const sync = () => { btn.textContent = split ? 'Put the groups back together' : 'Control for shape'; $('#soDiag').hidden = !split; verdict(); if (split) diag(); };
-  segInit($('#sorter .seg'), 'sc', v => { sc = v; split = false; toks = WORLDS[sc].map(t => ({ ...t })); draw(true); sync(); });
-  btn.addEventListener('click', () => { split = !split; draw(false); sync(); });
-  toks = WORLDS[sc].map(t => ({ ...t })); draw(true); sync();
+  const sync = () => { btn.textContent = split ? 'Put the groups back together' : 'Control for shape'; $('#soDiag').hidden = !split; verdict(); if (split) diag(); else shown = null; };
+  // switching worlds keeps the groups as they are, so in World 1 and World 3 only an arrow changes
+  segInit($('#sorter .seg'), 'sc', v => { setWorld(v); sync(); });
+  btn.addEventListener('click', () => { split = !split; relayout(); sync(); });
+  setWorld('rival'); sync();
 })();
 
 /* ---------- Part 4: you against the coin ---------- */
@@ -1487,33 +1618,35 @@ const COIN = (() => {
     ppl.forEach((p, i) => { const g = grp[i]; const k = c[g]++; out[i] = [27 + (k % 10) * 32, (g ? 50 : 152) + Math.floor(k / 10) * 42]; });
     return out;
   };
-  const glyph = (p, i) => {
-    const fill = !grp ? 'var(--muted)' : grp[i] ? 'var(--s2)' : 'var(--s1)';
-    return `<circle cx="0" cy="-9" r="5.2" fill="${fill}"/><path d="M-8.5 8 Q-8.5 -2 0 -2 Q8.5 -2 8.5 8 Z" fill="${fill}"/>`
-      + (p.d ? '<rect x="-4" y="11" width="8" height="10" rx="1.5" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/><circle cx="2" cy="16.5" r="1" fill="var(--ink-2)"/>' : '')
-      + `<path class="fade" d="M9 -22 l2.4 5 5.4 .6 -4 3.7 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.7 5.4 -.6z" fill="var(--cgold)" opacity="${show && p.h ? 1 : 0}"/>`;
-  };
-  const draw = (fresh) => {
+  // every person is built once; later only their place, their color and their star change
+  const P0 = pos();
+  sv.innerHTML = '<g class="lb"></g><g class="pp">' + ppl.map((p, i) => `<g class="mv" data-i="${i}" style="transform:translate(${P0[i][0]}px,${P0[i][1]}px)"><g class="pb" style="fill:var(--muted)"><circle cx="0" cy="-9" r="5.2"/><path d="M-8.5 8 Q-8.5 -2 0 -2 Q8.5 -2 8.5 8 Z"/></g>`
+    + (p.d ? '<rect x="-4" y="11" width="8" height="10" rx="1.5" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/><circle cx="2" cy="16.5" r="1" fill="var(--ink-2)"/>' : '')
+    + '<path class="stx" d="M9 -22 l2.4 5 5.4 .6 -4 3.7 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.7 5.4 -.6z" fill="var(--cgold)" style="opacity:0"/></g>').join('') + '</g>';
+  const balEl = $('#cnBal');
+  balEl.innerHTML = '<p class="lab2">Share who vote in every election</p>' + [['Gets the mailer', 'o'], ['No mailer', 'b']].map(([n, c]) => `<div class="shr"><span>${n}</span><span class="tr" role="img"><span class="fl ${c}"></span></span></div>`).join('');
+  const draw = () => {
     const P = pos();
-    const labs = !grp ? '<text x="170" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">Twenty people before the split</text>'
+    $('.lb', sv).innerHTML = !grp ? '<text x="170" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">Twenty people before the split</text>'
       : '<text x="8" y="16" font-size="13" font-weight="700" fill="var(--s2-ink)">Gets the mailer</text><line x1="8" x2="332" y1="114" y2="114" stroke="var(--line)"/><text x="8" y="130" font-size="13" font-weight="700" fill="var(--s1-ink)">No mailer</text>';
-    if (fresh || !$('.pp', sv)) {
-      sv.innerHTML = `<g class="lb">${labs}</g><g class="pp">${ppl.map((p, i) => `<g class="mv" data-i="${i}" style="transform:translate(${P[i][0]}px,${P[i][1]}px)">${glyph(p, i)}</g>`).join('')}</g>`;
-    } else {
-      $('.lb', sv).innerHTML = labs;
-      $$('.pp > g', sv).forEach(g => { const i = +g.dataset.i; g.style.transform = `translate(${P[i][0]}px,${P[i][1]}px)`; g.innerHTML = glyph(ppl[i], i); });
-    }
+    $$('.pp > g', sv).forEach(g => {
+      const i = +g.dataset.i;
+      g.style.transform = `translate(${P[i][0]}px,${P[i][1]}px)`;
+      $('.pb', g).style.fill = !grp ? 'var(--muted)' : grp[i] ? 'var(--s2)' : 'var(--s1)';
+      $('.stx', g).style.opacity = show && ppl[i].h ? 1 : 0;
+    });
     balance();
   };
   const shares = (g) => { const t = ppl.filter((p, i) => g[i]), c = ppl.filter((p, i) => !g[i]); return [t.filter(p => p.h).length / t.length, c.filter(p => p.h).length / c.length]; };
   const coinSplit = () => { let g; do { g = ppl.map(() => Math.random() < .5 ? 1 : 0); } while (g.filter(x => x).length < 3 || g.filter(x => !x).length < 3); return g; };
   const balance = () => {
-    const el = $('#cnBal'), s = $('#cnSay');
-    if (!grp) { el.hidden = true; return; }
-    if (!show) { el.hidden = true; return say(s, '<p>The groups are set. Now <b>show the hidden trait</b> to see whether the split was fair.</p>'); }
+    const s = $('#cnSay');
+    if (!grp) { balEl.hidden = true; return; }
+    if (!show) { balEl.hidden = true; return say(s, '<p>The groups are set. Now <b>show the hidden trait</b> to see whether the split was fair.</p>'); }
     const [a, b] = shares(grp);
-    el.hidden = false;
-    el.innerHTML = '<p class="lab2">Share who vote in every election</p>' + [['Gets the mailer', 'o', a], ['No mailer', 'b', b]].map(([n, c, v]) => `<div class="shr"><span>${n}</span><span class="tr" role="img" aria-label="${n}: ${v > .66 ? 'most' : v > .4 ? 'about half' : 'few'} vote in every election"><span class="fl ${c}" style="width:${v * 100}%"></span></span></div>`).join('');
+    balEl.hidden = false;
+    // the bars keep their place and slide to each new split
+    [a, b].forEach((v, k) => { const f = $$('.fl', balEl)[k]; f.style.width = (v * 100) + '%'; f.parentNode.setAttribute('aria-label', `${k ? 'No mailer' : 'Gets the mailer'}: ${v > .66 ? 'most' : v > .4 ? 'about half' : 'few'} vote in every election`); });
     const d = a - b;
     if (kind === 'hand') say(s, '<p>People who answer the door turn out to be, more often than not, the people who vote in every election. <b>Choosing by hand loaded the mailer group with habitual voters</b>, so any gap in turnout would mix the mailer\'s effect with that habit, and no one would have noticed without seeing the hidden trait.</p>', 'bad');
     else if (Math.abs(d) <= .17) say(s, '<p><b>The coin split the habitual voters about evenly</b>, and it did so without anyone measuring the trait. The same goes for every other hidden trait, on average, so a later gap in turnout can\'t be blamed on them.</p>', 'good');
@@ -1523,48 +1656,54 @@ const COIN = (() => {
   $('#cnCoin').addEventListener('click', () => { grp = coinSplit(); kind = 'coin'; draw(); });
   const sb = $('#cnShow');
   sb.addEventListener('click', () => { show = !show; sb.setAttribute('aria-pressed', show); sb.textContent = show ? 'Hide the hidden trait' : 'Show the hidden trait'; draw(); });
-  draw(true);
+  draw();
   return { split: coinSplit, shares, hand: () => { const g = ppl.map(p => p.d ? 1 : 0); const [a, b] = shares(g); return a - b; } };
 })();
 
 /* ---------- Part 4: many experiments ---------- */
 (() => {
   const sv = $('#mnSvg'); if (!sv || !COIN) return;
-  let runs = [], busy = false;
-  const X0 = 20, X1 = 320, AX = 128, R = 3.1;
+  const NS = 'http://www.w3.org/2000/svg';
+  // fixed scale: each dot falls onto its stack, three across, and the pile never squeezes
+  const X0 = 20, X1 = 320, AX = 158, PX = 6.2, PY = 4.4, R = 2.3, CAP = 400;
+  let runs = [], cnt = {}, busy = false;
   const xmap = d => X0 + (d + .75) / 1.5 * (X1 - X0);
-  const handD = COIN.hand();
-  const frame = () => {
-    const cnt = {}; let mx = 1;
-    runs.forEach(d => { const k = Math.round(d * 20); cnt[k] = (cnt[k] || 0) + 1; mx = Math.max(mx, cnt[k]); });
-    const pitch = Math.min(6.4, (AX - 14) / mx);
-    const seen = {}; let dots = '';
-    runs.forEach(d => { const k = Math.round(d * 20); const n = seen[k] = (seen[k] || 0) + 1; dots += `<circle cx="${xmap(k / 20).toFixed(1)}" cy="${(AX - 4 - (n - 1) * pitch).toFixed(1)}" r="${Math.min(R, pitch / 2 + .3).toFixed(2)}" fill="var(--ink-2)"/>`; });
-    const hx = xmap(handD);
-    sv.innerHTML = `<line x1="${X0}" x2="${X1}" y1="${AX}" y2="${AX}" stroke="var(--axis)" stroke-width="1.5"/>
-      <line x1="${xmap(0)}" x2="${xmap(0)}" y1="${AX}" y2="${AX + 7}" stroke="var(--axis)" stroke-width="1.5"/>
-      <text x="${xmap(0)}" y="${AX + 21}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-2)">even</text>
-      <text x="${X0}" y="${AX + 21}" font-size="11.5" fill="var(--s1-ink)">← no-mailer group</text>
-      <text x="${X1}" y="${AX + 21}" text-anchor="end" font-size="11.5" fill="var(--s2-ink)">mailer group →</text>
-      <text x="170" y="${AX + 37}" text-anchor="middle" font-size="11.5" fill="var(--muted)">which group got more of the habitual voters</text>
-      <line x1="${hx}" x2="${hx}" y1="10" y2="${AX}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
-      <text x="${hx - 4}" y="12" text-anchor="end" font-size="12" font-weight="600" fill="var(--bad)">canvasser's pick</text>${dots}`;
+  const handD = COIN.hand(), hx = xmap(handD);
+  sv.innerHTML = `<line x1="${X0}" x2="${X1}" y1="${AX}" y2="${AX}" stroke="var(--axis)" stroke-width="1.5"/>
+    <line x1="${xmap(0)}" x2="${xmap(0)}" y1="${AX}" y2="${AX + 7}" stroke="var(--axis)" stroke-width="1.5"/>
+    <text x="${xmap(0)}" y="${AX + 21}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-2)">even</text>
+    <text x="${X0}" y="${AX + 21}" font-size="11.5" fill="var(--s1-ink)">← no-mailer group</text>
+    <text x="${X1}" y="${AX + 21}" text-anchor="end" font-size="11.5" fill="var(--s2-ink)">mailer group →</text>
+    <text x="170" y="${AX + 37}" text-anchor="middle" font-size="11.5" fill="var(--muted)">which group got more of the habitual voters</text>
+    <line x1="${hx}" x2="${hx}" y1="10" y2="${AX}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="${hx - 4}" y="12" text-anchor="end" font-size="12" font-weight="600" fill="var(--bad)">canvasser's pick</text><g class="mdots"></g>`;
+  const dotsG = $('.mdots', sv), btn = $('#mnRun');
+  const addDot = d => {
+    const k = Math.round(d * 10), n = cnt[k] = (cnt[k] || 0) + 1, i = n - 1;
+    const x = xmap(k / 10) + (i % 3 - 1) * PX, y = AX - 3.5 - Math.floor(i / 3) * PY;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', R); c.setAttribute('fill', 'var(--ink-2)');
+    if (!RM.matches) { c.style.transform = `translateY(${(14 - y).toFixed(1)}px)`; c.style.opacity = 0; }
+    dotsG.appendChild(c); runs.push(d);
+    return c;
   };
+  const drop = cs => later(() => cs.forEach(c => { c.style.transition = 'transform .5s cubic-bezier(.55,0,1,.45), opacity .15s'; c.style.transform = ''; c.style.opacity = ''; }));
+  const syncBtn = () => { btn.disabled = busy || runs.length >= CAP; btn.textContent = runs.length >= CAP ? 'The pile is full' : 'Run the coin many times'; };
   const run = () => {
-    if (busy) return; busy = true;
+    if (busy || runs.length >= CAP) return; busy = true; syncBtn();
     const batch = []; for (let i = 0; i < 200; i++) { const [a, b] = COIN.shares(COIN.split()); batch.push(a - b); }
     const fin = () => {
-      busy = false;
+      busy = false; syncBtn();
       const far = runs.filter(d => d >= handD - 1e-9).length;
       say($('#mnSay'), `<p>The pile is centered on even, so <b>the coin favors neither group on average</b>. Single runs still land off center, which is the luck of one draw, but ${far ? 'only a very few' : 'none'} of them landed as far out as the canvasser's pick.</p>`, 'good');
     };
-    if (RM.matches) { runs = runs.concat(batch); frame(); return fin(); }
-    let i = 0; const step = () => { const n = Math.min(batch.length, i + 8); runs = runs.concat(batch.slice(i, n)); i = n; frame(); if (i < batch.length) requestAnimationFrame(step); else fin(); };
+    if (RM.matches) { batch.forEach(addDot); return fin(); }
+    let i = 0; const step = () => { const n = Math.min(batch.length, i + 8); drop(batch.slice(i, n).map(addDot)); i = n; if (i < batch.length) requestAnimationFrame(step); else setTimeout(fin, 500); };
     requestAnimationFrame(step);
   };
-  $('#mnRun').addEventListener('click', run);
-  $('#mnClr').addEventListener('click', () => { if (busy) return; runs = []; frame(); say($('#mnSay'), '<p>The canvasser\'s split is marked on the scale for comparison.</p>'); });
-  frame();
+  btn.addEventListener('click', run);
+  $('#mnClr').addEventListener('click', () => { if (busy) return; runs = []; cnt = {}; dotsG.innerHTML = ''; syncBtn(); say($('#mnSay'), '<p>The canvasser\'s split is marked on the scale for comparison.</p>'); });
+  syncBtn();
 })();
 
 /* ---------- Part 4: the steps of an experiment ---------- */
@@ -1582,15 +1721,24 @@ const COIN = (() => {
     'Both groups start out at about the same level, which is what random assignment promises.',
     'Only the experimental group gets the mailer, so the mailer is the single difference between the groups.',
     'Turnout rose in both groups, partly because the campaign heated up for everyone, mailer or not.',
-    'The dashed line shows where the experimental group would be if it had changed only as much as the control group did.',
+    'The control group\'s rise is carried over to the experimental group. The dashed line shows where the experimental group would be if it had changed only as much as the control group did.',
     'The rise beyond the dashed line is the effect we attribute to the mailer, since the mailer is the only thing the experimental group got that the control group didn\'t.'];
   $('#stList').innerHTML = STEPS.map((s, i) => `<li data-n="${i + 1}">${s}</li>`).join('');
   const V = { cb: 40, ca: 50, eb: 41, ea: 63 };      // made-up heights, never shown as numbers
   const BASE = 170, H = 1.7, BW = 46;
   const X = { cb: 22, ca: 76, eb: 150, ea: 204 };
-  let k = 0, cur = { cb: 0, ca: 0, eb: 0, ea: 0 }, settled = true;
-  const bar = (key, col) => `<rect class="bb" x="${X[key]}" y="${BASE - cur[key] * H}" width="${BW}" height="${cur[key] * H}" rx="4" fill="${col}"${key.endsWith('b') ? ' opacity=".55"' : ''}/>`;
+  const top = v => BASE - v * H, ghost = V.eb + (V.ca - V.cb);
+  // anim holds the step just entered with Next, so its new pieces play once; going Back shows them already in place
+  let k = 0, cur = { cb: 0, ca: 0, eb: 0, ea: 0 }, settled = true, anim = null;
+  const bar = (key, col) => `<rect x="${X[key]}" y="${BASE - cur[key] * H}" width="${BW}" height="${cur[key] * H}" rx="4" fill="${col}"${key.endsWith('b') ? ' opacity=".55"' : ''}/>`;
   const goal = () => ({ cb: k >= 1 ? V.cb : 0, eb: k >= 1 ? V.eb : 0, ca: k >= 3 ? V.ca : 0, ea: k >= 3 ? V.ea : 0 });
+  const curve = (x1, v1, x2, v2, cls, delay) => {
+    const ax = x1, ay = top(v1) - 6, cx = (x1 + x2) / 2, cy = top(Math.max(v1, v2)) - 26, ex = x2, ey = top(v2) - 8;
+    const ux0 = ex - cx, uy0 = ey - cy, L = Math.hypot(ux0, uy0), ux = ux0 / L, uy = uy0 / L, bx = ex - ux * 9, by = ey - uy * 9;
+    const st = cls ? ` class="an-draw" style="animation-delay:${delay}s"` : '';
+    return `<path d="M${ax} ${ay} Q${cx} ${cy} ${bx.toFixed(1)} ${by.toFixed(1)}" pathLength="1" fill="none" stroke="var(--ink-2)" stroke-width="2.2"${st}/>`
+      + `<path d="M${ex} ${ey} L${(bx - uy * 5).toFixed(1)} ${(by + ux * 5).toFixed(1)} L${(bx + uy * 5).toFixed(1)} ${(by - ux * 5).toFixed(1)} Z" fill="var(--ink-2)"${cls ? ` class="an-fade" style="animation-delay:${delay + .45}s"` : ''}/>`;
+  };
   const paint = () => {
     let g = `<line x1="20" x2="324" y1="${BASE}" y2="${BASE}" stroke="var(--axis)" stroke-width="1.5"/>
       <text x="${(X.cb + X.ca + BW) / 2}" y="${BASE + 34}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--s1-ink)">Control group</text>
@@ -1598,33 +1746,35 @@ const COIN = (() => {
     ['cb', 'ca', 'eb', 'ea'].forEach(key => { g += `<text x="${X[key] + BW / 2}" y="${BASE + 16}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${key.endsWith('b') ? 'before' : 'after'}</text>`; });
     g += bar('cb', 'var(--s1)') + bar('ca', 'var(--s1)') + bar('eb', 'var(--s2)') + bar('ea', 'var(--s2)');
     if (k === 0) g += [...Array(10)].map((_, i) => person(i % 2 ? 'var(--s2)' : 'var(--s1)', (i % 2 ? 222 : 60) + Math.floor(i / 2) * 9 - 18, 140 - (i % 3) * 4, .7)).join('');
-    if (k >= 2 && settled) g += envelope(X.ea + BW / 2, 20, 1.2) + `<line x1="${X.ea + BW / 2}" x2="${X.ea + BW / 2}" y1="31" y2="44" stroke="var(--s2)" stroke-width="2" stroke-dasharray="3 2"/>`;
-    const top = v => BASE - v * H;
+    if (k >= 2 && settled) g += `<g${anim === 2 ? ' class="an-drop"' : ''}>${envelope(X.ea + BW / 2, 20, 1.2)}<line x1="${X.ea + BW / 2}" x2="${X.ea + BW / 2}" y1="31" y2="44" stroke="var(--s2)" stroke-width="2" stroke-dasharray="3 2"/></g>`;
     if (k >= 4 && settled) {
-      const arr = (x1, v1, x2, v2, c) => `<path d="M${x1} ${top(v1) - 6} Q${(x1 + x2) / 2} ${top(Math.max(v1, v2)) - 26} ${x2} ${top(v2) - 8}" fill="none" stroke="${c}" stroke-width="2.2" marker-end="url(#stAr)"/>`;
-      g += '<defs><marker id="stAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="var(--ink-2)"/></marker></defs>';
-      g += arr(X.cb + BW / 2, V.cb, X.ca + BW / 2, V.ca, 'var(--ink-2)') + arr(X.eb + BW / 2, V.eb, X.ea + BW / 2, V.ea, 'var(--ink-2)');
-      const ghost = V.eb + (V.ca - V.cb);
-      g += `<line x1="${X.ea - 6}" x2="${X.ea + BW + 6}" y1="${top(ghost)}" y2="${top(ghost)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"/>`;
+      const a = anim === 4;
+      g += curve(X.cb + BW / 2, V.cb, X.ca + BW / 2, V.ca, a, 0) + curve(X.eb + BW / 2, V.eb, X.ea + BW / 2, V.ea, a, .15);
+      // the control group's rise lifts off its bar and lands on top of the experimental group's before bar
+      const rh = (V.ca - V.cb) * H, dx = X.eb - X.ca, dy = top(ghost) - top(V.ca);
+      g += `<rect x="${X.ca}" y="${top(V.ca)}" width="${BW}" height="${rh}" rx="3" fill="var(--s1)" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3" style="--dx:${dx}px;--dy:${dy}px;transform:translate(${dx}px,${dy}px)"${a ? ' class="an-carry"' : ''}/>`;
+      g += `<line x1="${X.eb}" x2="${X.ea + BW + 6}" y1="${top(ghost)}" y2="${top(ghost)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"${a ? ' class="an-fade" style="animation-delay:2s"' : ''}/>`;
       if (k >= 5) {
-        const bx = X.ea + BW + 12;
-        g += `<path d="M${bx} ${top(V.ea)} h6 V${top(ghost)} h-6" fill="none" stroke="var(--good)" stroke-width="2.4"/><text x="${bx + 10}" y="${(top(V.ea) + top(ghost)) / 2 - 2}" font-size="12" font-weight="700" fill="var(--good)">effect of</text><text x="${bx + 10}" y="${(top(V.ea) + top(ghost)) / 2 + 12}" font-size="12" font-weight="700" fill="var(--good)">the mailer</text>`;
+        const b = anim === 5, bx = X.ea + BW + 12, my = (top(V.ea) + top(ghost)) / 2;
+        g += `<path d="M${bx} ${top(V.ea)} h6 V${top(ghost)} h-6" pathLength="1" fill="none" stroke="var(--good)" stroke-width="2.4"${b ? ' class="an-draw"' : ''}/>`
+          + `<g${b ? ' class="an-fade" style="animation-delay:.4s"' : ''}><text x="${bx + 10}" y="${my - 2}" font-size="12" font-weight="700" fill="var(--good)">effect of</text><text x="${bx + 10}" y="${my + 12}" font-size="12" font-weight="700" fill="var(--good)">the mailer</text></g>`;
       }
     }
     sv.innerHTML = g;
   };
+  let gid = 0;
   const draw = () => {
-    const from = { ...cur }, to = goal();
+    const from = { ...cur }, to = goal(), id = ++gid;
     settled = false;
-    tween(550, p => { for (const q in to) cur[q] = from[q] + (to[q] - from[q]) * p; settled = p >= 1; paint(); });
+    tween(550, p => { if (id !== gid) return; for (const q in to) cur[q] = from[q] + (to[q] - from[q]) * p; settled = p >= 1; paint(); });
     $$('#stList li').forEach((li, i) => li.className = i < k ? 'done' : i === k ? 'now' : '');
     $('#stBack').disabled = k === 0; $('#stNext').disabled = k === STEPS.length - 1;
     $('#stNext').textContent = k === STEPS.length - 1 ? 'Done' : 'Next step →';
     say($('#stSay'), `<p><b>Step ${k + 1}.</b> ${SAY[k]}</p>`, k === 5 ? 'good' : '');
     sv.setAttribute('aria-label', `Step ${k + 1}: ${STEPS[k]}`);
   };
-  $('#stBack').addEventListener('click', () => { if (k > 0) { k--; draw(); } });
-  $('#stNext').addEventListener('click', () => { if (k < STEPS.length - 1) { k++; draw(); } });
+  $('#stBack').addEventListener('click', () => { if (k > 0) { k--; anim = null; draw(); } });
+  $('#stNext').addEventListener('click', () => { if (k < STEPS.length - 1) { k++; anim = k; draw(); } });
   draw();
 })();
 
