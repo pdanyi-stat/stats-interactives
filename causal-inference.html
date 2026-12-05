@@ -631,7 +631,7 @@ svg text{font-family:var(--font-body);fill:var(--ink-2)}
 .trk .tl .gap.big{color:var(--bad);font-weight:600}
 .trk .bar{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 4%,transparent),color-mix(in srgb,var(--ink) 12%,transparent));border:1px solid var(--line)}
 .trk .bar .span{position:absolute;top:8px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
-.trk.big .bar .span{background:color-mix(in srgb,var(--bad) 55%,transparent)}
+.trk.far .bar .span{background:color-mix(in srgb,var(--bad) 55%,transparent)}
 .trk .bar .m{position:absolute;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--surface)}
 .trk .bar .m.a{background:var(--s2)}.trk .bar .m.b{background:var(--s1-line)}
 .trk .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
@@ -679,6 +679,19 @@ svg text{font-family:var(--font-body);fill:var(--ink-2)}
 .pk .fb{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .pk .fb:empty{display:none}
 .shares,.bal{max-width:560px}.bnlog{max-width:78ch}.tracks,.twhead{max-width:640px}
+/* Part 2: rats, people, twins */
+.rats,.crowd2,.twfig{max-width:520px}
+button.locked{display:inline-flex;align-items:center;gap:7px;opacity:.6}
+button.locked .lock{width:14px;height:14px}
+.age{display:grid;gap:4px;max-width:520px;font-size:13.5px;color:var(--ink-2)}
+.age > span:first-child{font-weight:600;color:var(--ink)}
+.age input{width:100%;accent-color:var(--s2);min-height:30px}
+.age .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.units{display:flex;flex-wrap:wrap;gap:8px}
+.un{display:grid;grid-template-columns:18px auto;column-gap:6px;align-items:center;padding:7px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--page);font-size:14px;color:var(--ink)}
+.un svg{width:16px;height:16px;grid-row:span 2}
+.un small{font-size:11.5px;color:var(--muted)}
+.un.y{border-color:var(--good);background:var(--goodbg)}
 </style>
 <style id="polish">
 /* polish: shared section bands, data bars and axis titles */
@@ -942,20 +955,50 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
 
   <!-- PART 2 -->
   <section class="part" id="p2"><p class="kick">Part 2</p><h2>When the units are identical</h2>
-    <p class="lede">There is one situation where the problem goes away. If two units are identical in every way that matters, which is called unit homogeneity, then one unit can stand in for the other unit's missing world. Engineers and chemists can often assume this, because two light bulbs from the same box or two samples from the same beaker really are alike. In political science we almost never can.</p></section>
+    <p class="lede">There is one situation where the problem goes away. If two units are identical in every way that matters, which is called unit homogeneity, then one unit can stand in for the other unit's missing world. Laboratory scientists come close to this with animals that have been bred and raised to be alike. In political science we almost never can.</p></section>
+
+  <section class="dcard" id="rats">
+    <h3>From wild rats to a lab strain</h3>
+    <p class="p">Rats as they come in nature differ in their coats, their size, their ears and their tails, and in many ways we can't see. Laboratories breed closely related rats for many generations until the strain is nearly identical in its genes, which is called an inbred strain. Breed a few generations and watch the rats become alike.</p>
+    <svg class="rats" id="rtSvg" viewBox="0 0 340 176" role="img" aria-label="Six rats"></svg>
+    <div class="btnrow"><button type="button" id="rtBreed" class="primary">Breed the next generation</button><button type="button" id="rtCage" disabled>Same cage, same food, same light</button><button type="button" id="rtReset">Start over</button></div>
+    <div class="ci-call" id="rtSay" aria-live="polite"></div>
+  </section>
 
   <section class="dcard" id="bench">
     <h3>Swap the units</h3>
     <p class="p">Put two units side by side and treat only one of them. Then run the test again with the other one treated instead. If the units are identical, the comparison comes out the same whichever unit you treat, and if they are not, the answer depends on which one you happened to pick.</p>
-    <div class="seg" role="group" aria-label="Which units"><button type="button" aria-pressed="true" data-u="bulb">Two light bulbs</button><button type="button" aria-pressed="false" data-u="voter">Two voters</button></div>
+    <div class="seg" role="group" aria-label="Which units"><button type="button" aria-pressed="true" data-u="rat">Two lab rats</button><button type="button" aria-pressed="false" data-u="voter">Two voters</button></div>
     <svg class="bench" id="bnSvg" viewBox="0 0 340 170" role="img" aria-label="Two units side by side"></svg>
     <div class="btnrow"><button type="button" data-t="0">Treat the left one</button><button type="button" data-t="1">Treat the right one</button></div>
     <div class="bnlog" id="bnLog" aria-live="polite"></div>
   </section>
 
+  <section class="dcard" id="people">
+    <h3>Could we do this with people?</h3>
+    <p class="p">We can't, because breeding people for research, or raising them in identical rooms on identical food, is out of the question. People stay as varied as they come, so the button stays locked.</p>
+    <svg class="crowd2" id="ppSvg" viewBox="0 0 340 96" role="img" aria-label="Seven people who all differ from one another"></svg>
+    <div class="btnrow"><button type="button" class="locked" disabled aria-disabled="true"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5 7 V5 a3 3 0 0 1 6 0 V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Breed the next generation</button></div>
+  </section>
+
+  <section class="dcard" id="twins">
+    <h3>Twins come closest</h3>
+    <p class="p">Nature does make one kind of near copy, which is identical twins. They share their genes, and at birth they share almost everything else too. Move the slider to watch the twins grow up, with one mark for each twin on every track.</p>
+    <svg class="twfig" id="tnSvg" viewBox="0 0 340 92" role="img" aria-label="Two identical twins"></svg>
+    <label class="age"><span>Age</span><input type="range" id="tnAge" min="0" max="100" value="0" aria-label="Age of the twins, from birth to adulthood"><span class="ends"><span>birth</span><span>adulthood</span></span></label>
+    <div class="tracks" id="tnT"></div>
+    <div class="ci-call" id="tnSay" aria-live="polite"></div>
+  </section>
+
+  <section class="dcard" id="twinlim">
+    <h3>What twins can and can't tell us</h3>
+    <p class="p">Studies of twins help political scientists ask how much traits such as ideology or the habit of voting run in families, because those are questions about individuals. Counties, states, countries, parties and elections don't come in twins, so most of our questions are out of reach. Even for individuals, no one assigns one twin a treatment and withholds it from the other, so twin studies still compare worlds that happened on their own.</p>
+    <div class="units" id="unRow"></div>
+  </section>
+
   <section class="dcard" id="twin">
     <h3>Find this county's twin</h3>
-    <p class="p">If we wanted to borrow a missing world from another unit, we would need a twin. Each county below is matched with the county in the data that comes closest to it on five traits, which are its population, median household income, the share of adults with a college degree, its median age and its 2024 presidential vote. Each track runs from the lowest county in the country on the left to the highest on the right, and the two marks show where the county and its closest match fall.</p>
+    <p class="p">People sometimes have twins, but counties never do. Still, if we wanted to borrow a missing world from another county, the best we could do is its closest match. Each county below is matched with the county in the data that comes closest to it on five traits, which are its population, median household income, the share of adults with a college degree, its median age and its 2024 presidential vote. Each track runs from the lowest county in the country on the left to the highest on the right, and the two marks show where the county and its closest match fall.</p>
     <div class="twhead"><p class="twn"><i class="mk a"></i><b id="twA"></b></p><p class="twn"><i class="mk b"></i><b id="twB"></b></p></div>
     <div class="tracks" id="twT"></div>
     <div class="btnrow"><button type="button" id="twNext" class="primary">Draw another county</button></div>
@@ -1059,7 +1102,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
       <li>Holland, Paul W. 1986. "Statistics and Causal Inference." <i>Journal of the American Statistical Association</i> 81 (396): 945–960.</li>
       <li>King, Gary, Robert O. Keohane, and Sidney Verba. 1994. <i>Designing Social Inquiry: Scientific Inference in Qualitative Research</i>. Princeton, NJ: Princeton University Press.</li>
       <li>Counties: the 2026 county turnout and news-desert data built for this course, with population, income, education and age from the American Community Survey, 2019–2023, and the 2024 presidential vote. The tracks show each county's rank among all counties in the data.</li>
-      <li>The voters, tokens, light bulbs and mailer experiment on this page are made up for illustration.</li>
+      <li>The rats, twins, voters, tokens and mailer experiment on this page are made up for illustration.</li>
     </ol></div>
   </details>
 
@@ -1068,7 +1111,8 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   <section class="dcard wwl">
     <ul>
       <li>We can never observe the same unit with and without a cause at the same time, so every causal claim compares a world we saw with one we didn't.</li>
-      <li>If units were identical, one could stand in for another, but people, counties and countries never are, so political science needs a workaround.</li>
+      <li>If units were identical, one could stand in for another, which laboratories approximate with inbred animals raised alike.</li>
+      <li>Identical twins come closest for people, but they still differ in experience, and counties, states and countries never have twins, so political science needs a workaround.</li>
       <li>The statistical workaround divides cases on measured rivals and asks whether the relationship survives inside each group, which works only for the rivals we thought of and measured.</li>
       <li>The experimental workaround assigns the treatment at random, which balances the groups on average even on traits nobody measured.</li>
       <li>A relationship that fades under a control may reflect a rival cause or a step in between, and only the order of events can tell them apart.</li>
@@ -1153,18 +1197,77 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
   draw('real');
 })();
 
+/* ---------- Part 2: rats ---------- */
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, f) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * f).toString(16).padStart(2, '0')).join('');
+const WHITE = '#F3EFE6', RED = '#C2413A';
+// a rat seen from the side, facing right. o: coat, hood (dark head and back), spot, ear, tail, eye, size
+const rat = (x, y, o) => {
+  const k = o.s;
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M-24 4 Q${-34 - o.tail * .5} ${12 + o.tail * .12} ${-24 - o.tail} 6" fill="none" stroke="#D49A94" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="25" ry="13.5" fill="${o.coat}" stroke="var(--ink-2)" stroke-width="1.1"/>
+    ${o.hood > .01 ? `<path d="M-8 -12.5 Q8 -15 22 -6 L22 6 Q8 -4 -10 -6 Z" fill="${o.hoodc}" opacity="${o.hood}"/>` : ''}
+    ${o.spot > .01 ? `<ellipse cx="-10" cy="-2" rx="7" ry="5" fill="${o.spotc}" opacity="${o.spot}"/><ellipse cx="6" cy="5" rx="5" ry="4" fill="${o.spotc}" opacity="${o.spot}"/>` : ''}
+    <path d="M14 -10 Q31 -9 41 2 Q31 9 14 10 Z" fill="${o.head}" stroke="var(--ink-2)" stroke-width="1.1"/>
+    <circle cx="22" cy="-11" r="${o.ear}" fill="${o.head}" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="22" cy="-11" r="${o.ear * .55}" fill="#E7B8B2"/>
+    <circle cx="31" cy="-2" r="1.9" fill="${o.eye}"/><circle cx="41" cy="2" r="1.6" fill="#D98C88"/>
+    <path d="M-12 12 v4 M10 12 v4" stroke="#D49A94" stroke-width="2.2" stroke-linecap="round"/></g>`;
+};
+const RAT_WILD = [
+  { coat: '#8A6A4A', hood: 0, spot: 0, ear: 6.5, tail: 30, s: 1.12, eye: '#1E1A17' },
+  { coat: WHITE, hoodc: '#3D3A38', hood: 1, spot: 0, ear: 4.5, tail: 34, s: .9, eye: '#1E1A17' },
+  { coat: '#3A3634', hood: 0, spot: 0, ear: 5.5, tail: 22, s: 1.02, eye: '#1E1A17' },
+  { coat: '#9C7B55', hood: 0, spot: 0, ear: 7.5, tail: 26, s: 1.2, eye: '#1E1A17' },
+  { coat: WHITE, spotc: '#7A5A3C', hood: 0, spot: 1, ear: 4, tail: 36, s: .86, eye: '#1E1A17' },
+  { coat: '#8D8D8D', hood: 0, spot: 0, ear: 6, tail: 24, s: .98, eye: '#1E1A17' }];
+const RAT_LAB = { coat: WHITE, ear: 5.5, tail: 28, s: 1, eye: RED };
+const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat, RAT_LAB.coat, f), hoodc: w.hoodc, hood: (w.hood || 0) * (1 - f), spotc: w.spotc, spot: (w.spot || 0) * (1 - f),
+  ear: w.ear + (RAT_LAB.ear - w.ear) * f, tail: w.tail + (RAT_LAB.tail - w.tail) * f, s: w.s + (RAT_LAB.s - w.s) * f, eye: f > .6 ? RED : w.eye });
+const tween = (ms, fn, done) => {
+  if (RM.matches) { fn(1); return done && done(); }
+  const t0 = performance.now();
+  const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); fn(p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); if (p < 1) requestAnimationFrame(step); else done && done(); };
+  requestAnimationFrame(step);
+};
+(() => {
+  const sv = $('#rtSvg'); if (!sv) return;
+  const G = 5, SL = [[60, 50], [170, 50], [280, 50], [60, 126], [170, 126], [280, 126]];
+  let gen = 0, f = 0, caged = false, busy = false;
+  const cage = (x, y) => `<g class="cg"><rect x="${x - 52}" y="${y - 34}" width="104" height="60" rx="4" fill="none" stroke="var(--axis)" stroke-width="1.6"/>${[...Array(9)].map((_, i) => `<line x1="${x - 52 + (i + 1) * 10.4}" x2="${x - 52 + (i + 1) * 10.4}" y1="${y - 34}" y2="${y + 26}" stroke="var(--axis)" stroke-width=".8" opacity=".55"/>`).join('')}<path d="M${x + 30} ${y + 24} h14 l-2 -6 h-10 z" fill="var(--axis)"/><rect x="${x - 48}" y="${y - 30}" width="6" height="16" rx="2" fill="none" stroke="var(--axis)"/></g>`;
+  const draw = () => {
+    sv.innerHTML = (caged ? SL.map(([x, y]) => cage(x, y)).join('') : '') + RAT_WILD.map((w, i) => `<g transform="translate(${SL[i][0] + 4} ${SL[i][1]}) scale(.84)">${rat(0, 0, ratAt(w, f))}</g>`).join('')
+      + `<text x="170" y="172" text-anchor="middle" font-size="12" fill="var(--muted)">${gen === 0 ? 'rats as they come' : gen < G ? 'growing more alike' : caged ? 'an inbred strain, raised alike' : 'an inbred strain'}</text>`;
+    sv.setAttribute('aria-label', gen === 0 ? 'Six rats that differ in coat, size, ears and tails' : gen < G ? 'Six rats growing more alike' : 'Six nearly identical white rats' + (caged ? ' in identical cages' : ''));
+  };
+  const say_ = () => {
+    const el = $('#rtSay');
+    if (gen === 0) return say(el, '<p>These six rats differ in their coats, their size, their ears and their tails, so one rat can\'t stand in for another.</p>');
+    if (gen < G) return say(el, '<p>Each generation comes from closely related parents, so the rats drift toward one another. <b>Keep breeding.</b></p>');
+    if (!caged) return say(el, '<p>After many generations the strain is nearly identical in its genes. <b>Genes are only half of it</b>, though, since rats raised in different ways would still turn out differently.</p>');
+    say(el, '<p>Raised in the same cages, on the same food and under the same light, these rats come close to the assumption of unit homogeneity. <b>One rat can stand in for another\'s missing world</b>, so treating one and leaving the other alone tells us what the treatment did.</p>', 'good');
+  };
+  const sync = () => { $('#rtBreed').disabled = busy || gen >= G; $('#rtCage').disabled = busy || gen < G || caged; $('#rtBreed').textContent = gen >= G ? 'The strain is set' : 'Breed the next generation'; say_(); };
+  $('#rtBreed').addEventListener('click', () => {
+    if (busy || gen >= G) return; busy = true; const f0 = f, f1 = (gen + 1) / G; sync();
+    tween(650, p => { f = f0 + (f1 - f0) * p; draw(); }, () => { gen++; f = f1; busy = false; draw(); sync(); });
+  });
+  $('#rtCage').addEventListener('click', () => { caged = true; draw(); sync(); });
+  $('#rtReset').addEventListener('click', () => { if (busy) return; gen = 0; f = 0; caged = false; draw(); sync(); });
+  draw(); sync();
+})();
+
 /* ---------- Part 2: swap the units ---------- */
 (() => {
   const sv = $('#bnSvg'); if (!sv) return;
   const log = $('#bnLog');
-  let unit = 'bulb', done = {};
-  const bulb = (x, lit, treated) => `<g transform="translate(${x} 0)">
-    ${lit ? '<circle cx="0" cy="62" r="40" fill="var(--cgold)" opacity=".18"/>' : ''}
-    <path d="M-20 60 a20 20 0 1 1 40 0 c0 9 -7 13 -8 22 h-24 c-1 -9 -8 -13 -8 -22z" fill="${lit ? 'var(--cgold)' : 'var(--surface)'}" stroke="var(--ink-2)" stroke-width="2"/>
-    <rect x="-11" y="84" width="22" height="12" rx="2" fill="var(--axis)"/>
-    <rect x="-26" y="112" width="52" height="22" rx="11" fill="var(--page)" stroke="var(--axis)" stroke-width="1.5"/>
-    <circle cx="${treated ? 13 : -13}" cy="123" r="8" fill="${treated ? 'var(--s2)' : 'var(--axis)'}"/>
-    <text x="0" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${treated ? 'switched on' : 'left off'}</text></g>`;
+  let unit = 'rat', done = {};
+  const labRat = (x, t, grew) => {
+    const o = ratAt(RAT_WILD[0], 1); o.s = grew ? 1.45 : 1.15;
+    return `<g>${rat(x - 6, 70, o)}${t ? `<path d="M${x - 16} 112 h32 l-4 10 h-24 z" fill="var(--s2)"/><circle cx="${x - 6}" cy="110" r="2.4" fill="var(--s2)"/><circle cx="${x + 2}" cy="109" r="2.4" fill="var(--s2)"/>` : ''}
+      <text x="${x}" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t ? 'extra food' : 'regular food'}</text>
+      ${grew === null ? '' : `<text x="${x}" y="163" text-anchor="middle" font-size="12" fill="var(--muted)">${grew ? 'grew' : 'stayed the same'}</text>`}</g>`;
+  };
   const voter = (x, i, res, treated, reveal) => `<g transform="translate(${x} 0)">
     ${person('var(--ink-2)', 0, 64, i ? 1.9 : 2.3)}
     ${treated ? envelope(30, 34, 1.1) : ''}
@@ -1173,7 +1276,7 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
     ${reveal ? `<text x="0" y="163" text-anchor="middle" font-size="12" fill="var(--muted)">${i ? 'never votes' : 'votes every time'}</text>` : ''}</g>`;
   const draw = t => {
     let g = '';
-    if (unit === 'bulb') g = bulb(90, t === 0, t === 0) + bulb(250, t === 1, t === 1);
+    if (unit === 'rat') g = labRat(90, t === 0, t == null ? null : t === 0) + labRat(250, t === 1, t == null ? null : t === 1);
     else {
       const rev = done[0] && done[1];
       g = voter(90, 0, t == null ? null : 1, t === 0, rev) + voter(250, 1, t == null ? null : 0, t === 1, rev);
@@ -1181,12 +1284,12 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
     sv.innerHTML = g;
   };
   const LINES = {
-    bulb: ['<b>Left switched on.</b> The left bulb lit and the right one stayed dark, so the switch seems to work.',
-           '<b>Right switched on.</b> The right bulb lit and the left one stayed dark, so the switch seems to work.'],
+    rat: ['<b>Extra food to the left rat.</b> The left rat grew and the right one stayed the same, so the food seems to work.',
+          '<b>Extra food to the right rat.</b> The right rat grew and the left one stayed the same, so the food seems to work.'],
     voter: ['<b>Mailer to Voter 1.</b> Voter 1 voted and Voter 2 stayed home, so the mailer seems to work.',
             '<b>Mailer to Voter 2.</b> Voter 2 stayed home and Voter 1 voted anyway, so the mailer seems to backfire.'] };
   const VERDICT = {
-    bulb: '<p class="ok"><b>The two tests agree.</b> Bulbs from the same box are interchangeable, so either bulb can stand in for the other\'s missing world. That is unit homogeneity.</p>',
+    rat: '<p class="ok"><b>The two tests agree.</b> Rats from the same inbred strain, raised alike, are interchangeable, so either rat can stand in for the other\'s missing world. That is unit homogeneity.</p>',
     voter: '<p class="ok"><b>The same mailer got two opposite verdicts.</b> Voter 1 votes in every election and Voter 2 never does, so whichever one we treat decides the answer. The voters were never interchangeable, and no swap can fix that.</p>' };
   const render = () => {
     log.innerHTML = [0, 1].filter(k => done[k]).map(k => `<p>${LINES[unit][k]}</p>`).join('') + (done[0] && done[1] ? VERDICT[unit] : '');
@@ -1194,6 +1297,52 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
   segInit($('#bench .seg'), 'u', u => { unit = u; done = {}; draw(null); render(); });
   $$('#bench [data-t]').forEach(b => b.addEventListener('click', () => { const t = +b.dataset.t; done[t] = 1; draw(t); render(); }));
   draw(null);
+})();
+
+/* ---------- Part 2: people stay varied ---------- */
+(() => {
+  const sv = $('#ppSvg'); if (!sv) return;
+  const SH = ['#7A8B99', '#9A7B5B', '#6E8F6A', '#A5677A', '#C2A14E', '#5F6F8F', '#8A8A8A'];
+  const SC = [1.05, 1.3, .9, 1.18, .96, 1.36, 1.1];
+  sv.innerHTML = SH.map((c, i) => { const x = 28 + i * 47, k = SC[i] * 1.5;
+    return `<g transform="translate(${x} 84) scale(${k})"><circle cx="0" cy="-22" r="6" fill="var(--ink-2)"/><path d="M-10 0 Q-10 -14 0 -14 Q10 -14 10 0 Z" fill="${c}"/></g>`; }).join('');
+})();
+
+/* ---------- Part 2: twins grow up ---------- */
+(() => {
+  const el = $('#tnT'); if (!el) return;
+  const TR = [['Genes', 0, 50], ['Friends', 24, 46], ['Schooling', 14, 58], ['Work', 30, 40], ['Where they live', 26, 52], ['News they follow', 20, 62]];
+  el.innerHTML = TR.map(([t], k) => `<div class="trk" data-k="${k}"><div class="tl"><b>${t}</b><span class="gap"></span></div><div class="bar"><span class="span"></span><span class="m b"></span><span class="m a"></span></div></div>`).join('');
+  const sv = $('#tnSvg'), inp = $('#tnAge');
+  const draw = () => {
+    const t = inp.value / 100;
+    const sep = 22 + t * 70, k = 1.4 + t * .55;
+    const tw = x => `<g transform="translate(${x} 84) scale(${k})"><circle cx="0" cy="-22" r="6" fill="var(--ink-2)"/><path d="M-10 0 Q-10 -14 0 -14 Q10 -14 10 0 Z" fill="var(--ink-2)"/></g>`;
+    sv.innerHTML = `<g>${tw(170 - sep)}<circle cx="${170 - sep}" cy="88" r="3.4" fill="var(--s2)"/></g><g>${tw(170 + sep)}<circle cx="${170 + sep}" cy="88" r="3.4" fill="var(--s1-line)"/></g>`;
+    let far = 0;
+    $$('.trk', el).forEach((r, i) => {
+      const [name, d, p] = TR[i], a = p - d * t, b = p + d * t, g = b - a;
+      if (d) far = Math.max(far, g);
+      $('.m.a', r).style.left = a + '%'; $('.m.b', r).style.left = b + '%';
+      const s = $('.span', r); s.style.left = a + '%'; s.style.width = g + '%';
+      const w = g <= 8 ? (i ? 'close' : 'identical') : g <= 24 ? 'apart' : 'far apart';
+      const gp = $('.gap', r); gp.textContent = w; gp.className = 'gap' + (g > 24 ? ' big' : ''); r.classList.toggle('far', g > 24);
+      r.setAttribute('aria-label', `${name}: ${w}`);
+    });
+    const say_ = $('#tnSay');
+    if (t < .15) say(say_, '<p>At birth, identical twins match on their genes and on almost everything else, which is as close to unit homogeneity as people get.</p>');
+    else if (t < .85) say(say_, '<p>As the twins grow up, their friends, schools and choices pull them in different directions, <b>even though their genes never change</b>.</p>');
+    else say(say_, '<p>By adulthood the twins still share their genes, but their lives have drifted apart on everything else. <b>Even twins only come close to unit homogeneity</b>, and the gap grows with every year they live.</p>');
+  };
+  inp.addEventListener('input', draw);
+  draw();
+})();
+
+/* ---------- Part 2: which units have twins ---------- */
+(() => {
+  const el = $('#unRow'); if (!el) return;
+  const U = [['A person', 1], ['A county', 0], ['A state', 0], ['A country', 0], ['A party', 0], ['An election', 0]];
+  el.innerHTML = U.map(([t, ok]) => `<span class="un ${ok ? 'y' : 'n'}">${ok ? check : cross}<span>${t}</span><small>${ok ? 'can have a twin' : 'has no twin'}</small></span>`).join('');
 })();
 
 /* ---------- Part 2: county twins ---------- */
@@ -1225,7 +1374,7 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
       $('.m.a', r).style.left = x + '%'; $('.m.b', r).style.left = y + '%';
       const sp = $('.span', r); sp.style.left = Math.min(x, y) + '%'; sp.style.width = d + '%';
       const g = $('.gap', r); g.textContent = gapWord(d); g.className = 'gap' + (d > 12 ? ' big' : '');
-      r.classList.toggle('big', d > 12);
+      r.classList.toggle('far', d > 12);
       r.setAttribute('aria-label', `${TR[k]}: ${lab(A)} and ${lab(B)} are ${gapWord(d)}`);
     });
     const tw = $('#twSay');
