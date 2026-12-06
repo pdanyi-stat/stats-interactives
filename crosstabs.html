@@ -998,9 +998,9 @@ html.presenting .sn{display:none}
   --rs-teal-ink:#6FCFCB; --rs-plum:#C58ABB; --rs-mustard-ink:#D9B24A; --rs-charcoal:#A9B0B8; --rs-navy:#7C9BE0; --rs-sky-ink:#8CC6E8; --rs-rust:#C8794A; --rs-try:color-mix(in srgb,var(--mc,#2F353B) 42%,#10151A); --rs-kick:color-mix(in srgb,var(--mc,#9AA3AD) 62%,#fff); --rs-srclink:color-mix(in srgb,var(--mc,#9AA3AD) 50%,#fff) } }
 :root.rs.rs[data-theme="dark"]{ --rs-page:#161B21; --rs-panel:#1E252C; --rs-edge:rgba(255,255,255,.17); --rs-muted:#A3ACB5; --rs-msg:#262E36; --rs-btn:#262E36; --rs-ui:#3FA9A6; --rs-ui-text:#0B0D10;
   --rs-teal-ink:#6FCFCB; --rs-plum:#C58ABB; --rs-mustard-ink:#D9B24A; --rs-charcoal:#A9B0B8; --rs-navy:#7C9BE0; --rs-sky-ink:#8CC6E8; --rs-rust:#C8794A; --rs-try:color-mix(in srgb,var(--mc,#2F353B) 42%,#10151A); --rs-kick:color-mix(in srgb,var(--mc,#9AA3AD) 62%,#fff); --rs-srclink:color-mix(in srgb,var(--mc,#9AA3AD) 50%,#fff) }
-:root.rs{ --rs-chamfer:polygon(var(--rs-cut) 0,calc(100% - var(--rs-cut)) 0,100% var(--rs-cut),100% calc(100% - var(--rs-cut)),calc(100% - var(--rs-cut)) 100%,var(--rs-cut) 100%,0 calc(100% - var(--rs-cut)),0 var(--rs-cut));
-  --rs-chamfer-in:polygon(var(--rs-cut-in) 0,calc(100% - var(--rs-cut-in)) 0,100% var(--rs-cut-in),100% calc(100% - var(--rs-cut-in)),calc(100% - var(--rs-cut-in)) 100%,var(--rs-cut-in) 100%,0 calc(100% - var(--rs-cut-in)),0 var(--rs-cut-in));
-  --rs-chamfer-sm:polygon(var(--rs-cut-sm) 0,calc(100% - var(--rs-cut-sm)) 0,100% var(--rs-cut-sm),100% calc(100% - var(--rs-cut-sm)),calc(100% - var(--rs-cut-sm)) 100%,var(--rs-cut-sm) 100%,0 calc(100% - var(--rs-cut-sm)),0 var(--rs-cut-sm)) }
+:root.rs{ --rs-chamfer:polygon(var(--rs-cut) 0,100% 0,100% calc(100% - var(--rs-cut)),calc(100% - var(--rs-cut)) 100%,0 100%,0 var(--rs-cut));
+  --rs-chamfer-in:polygon(var(--rs-cut-in) 0,100% 0,100% calc(100% - var(--rs-cut-in)),calc(100% - var(--rs-cut-in)) 100%,0 100%,0 var(--rs-cut-in));
+  --rs-chamfer-sm:polygon(var(--rs-cut-sm) 0,100% 0,100% calc(100% - var(--rs-cut-sm)),calc(100% - var(--rs-cut-sm)) 100%,0 100%,0 var(--rs-cut-sm)) }
 
 /* ===== 1. page ===== */
 html.rs body{background:var(--rs-page)}
@@ -1032,13 +1032,11 @@ html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox){border:0!import
 html.rs .stata-wrap pre.stata{border-radius:0}
 html.rs section.amberbox > .tag{position:static!important;display:inline-block;margin:0 0 8px;transform:none!important}
 
-/* ===== 4. chamfered corners: 6px on controls, with the edge redrawn across each cut (scripted colour), and an inset focus ring ===== */
+/* ===== 4. chamfered corners, top-left and bottom-right only: 6px on controls, with the edge redrawn across each cut (scripted colour), and an inset focus ring ===== */
 html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm){border-radius:0!important;clip-path:var(--rs-chamfer-sm)}
 html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm).rs-cn{background-image:linear-gradient(to bottom right,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0),
-  linear-gradient(to bottom left,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0),
-  linear-gradient(to top left,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0),
-  linear-gradient(to top right,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0)!important;
-  background-position:0 0,100% 0,100% 100%,0 100%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+  linear-gradient(to top left,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0)!important;
+  background-position:0 0,100% 100%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
 html.rs .seg label,html.rs .seg span{border-radius:0!important}
 html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm):focus-visible,html.rs .seg:focus-within{outline:2px solid currentColor!important;outline-offset:-4px!important}
 html.rs .seg input:focus-visible + label{outline:2px solid currentColor!important;outline-offset:-4px!important}
@@ -1054,8 +1052,6 @@ html.rs .rs-cb svg{width:18px;height:18px;display:block}
 html.rs .rs-cb[aria-pressed="true"]{border-color:var(--ink);background:var(--rs-btn)}
 html.rs .rs-cb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 
-/* ===== 6 and leftovers: nothing pulses on its own ===== */
-html.rs :is(.swipehint,.amberpill,button.tapterm,.pager a.nx,button.sn-pulse){animation:none!important}
 
 /* ===== 7. labels in the body font, normal case, no letter spacing ===== */
 html.rs :is(.topnav.rv,.topnav.rv .pill,.topnav.rv .pv-top,.mast .mhd:not(.sh),.sitestrip .tab,.chips span,.sn .snc,.pager .k,.hypbox .k,.fighead .step,.compabout dt,.toc a span,.sp-badge){font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:normal!important}
