@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="rs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -419,7 +419,7 @@ function pSent(p,what,h0){
   const pr=p<0.0005?p:Math.round(p*1000)/1000; // word the p that is printed
   let s=`Sig. = ${shown}${p<0.0005?', which is rounded: read it as p &lt; .001 (fewer than 1 in 1,000)':''}. H₀: ${h0}. If H₀ were true, ${what} would turn up ${pq(pr)}. `;
   s+=p<0.05?'That is below .05, so we <b>reject H₀</b>.':'That is not below .05, so we <b>fail to reject H₀</b>. That is not evidence of no effect, only a sign that there is not enough evidence of one.';
-  return s+' Sig. is not the probability that H₀ is true. <a href="8-difference-in-means.html#pvalue">Reading p-values →</a>';
+  return s+' Sig. is not the probability that H₀ is true. <a href="8-difference-in-means.html#pvalue">Reading p-values</a>';
 }
 const fe=v=>Math.abs(v)<0.01&&v!==0?lead(v.toPrecision(3)):F(v,3); // more digits for tiny values in explanations
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -1058,13 +1058,105 @@ html.presenting .sn{display:none}
 .sn .snl{min-height:1.45em}
 @media (max-width:640px){.sn .snl{min-height:2.9em}}
 </style>
-<style id="eyebrows">.kick.kick.kick,.kicker.kicker.kicker,span[class="tag"].tag.tag,p.dz.dz.dz,p.mk.mk.mk,.eyeb.eyeb.eyeb{text-transform:none!important;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important}</style></head>
+<style id="eyebrows">.kick.kick.kick,.kicker.kicker.kicker,span[class="tag"].tag.tag,p.dz.dz.dz,p.mk.mk.mk,.eyeb.eyeb.eyeb{text-transform:none!important;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important}</style><style id="restylecss">
+/* ===== shared values: change the restyle here ===== */
+:root.rs{
+  --rs-page:#D8DEE5; --rs-panel:#FFFFFF; --rs-edge:rgba(22,25,28,.22); --rs-pad:14px 16px; --rs-cut:12px; --rs-cut-in:11.6px; --rs-cut-sm:6px;
+  --rs-muted:#555A60; --rs-msg:#EEF1F4; --rs-btn:#EEF1F4; --rs-ui:#1D6B68; --rs-ui-text:#FFFFFF; --rs-try:var(--mci,#2F353B); --rs-gap:28px;
+  --rs-teal:#3FA9A6; --rs-teal-ink:#1D6B68; --rs-plum:#6B3463; --rs-mustard:#B8901E; --rs-mustard-ink:#7A5F12; --rs-charcoal:#2F353B;
+  --rs-navy:#234684; --rs-sky:#5DA9D6; --rs-sky-ink:#2C6F98; --rs-rust:#7A3B10;
+  --rs-on-s1:#0B0D10; --rs-on-s2:#FFFFFF; --rs-on-mc:var(--surface);
+  --rs-cbdot1:#3FA9A6; --rs-cbdot2:#B8901E; --rs-kick:color-mix(in srgb,var(--mci,#2F353B) 72%,#000); --rs-srclink:var(--rs-kick);
+  --page:var(--rs-page); --surface:var(--rs-panel); --muted:var(--rs-muted);
+  --s1:var(--rs-teal); --s1-line:var(--rs-teal); --s1-ink:var(--rs-teal-ink); --s1-edge:transparent; --s2:var(--rs-plum); --s2-ink:var(--rs-plum);
+  --c1:var(--s1); --c2:var(--s2); --c3:var(--rs-mustard); --c3-ink:var(--rs-mustard-ink); --c4:var(--rs-charcoal);
+}
+/* color-blind setting: navy and mustard, then sky and rust */
+:root.rs.rs[data-cb="1"]{ --rs-on-s1:#FFFFFF; --rs-on-s2:#0B0D10; --s1:var(--rs-navy); --s1-line:var(--rs-navy); --s1-ink:var(--rs-navy); --s2:var(--rs-mustard); --s2-ink:var(--rs-mustard-ink);
+  --c3:var(--rs-sky); --c3-ink:var(--rs-sky-ink); --c4:var(--rs-rust) }
+/* dark slate. The two-series and four-series colors keep their hues, lightened where the dark page needs it. */
+@media (prefers-color-scheme:dark){ :root.rs.rs:not([data-theme="light"]){
+  --rs-page:#161B21; --rs-panel:#1E252C; --rs-edge:rgba(255,255,255,.17); --rs-muted:#A3ACB5; --rs-msg:#262E36; --rs-btn:#262E36; --rs-ui:#3FA9A6; --rs-ui-text:#0B0D10;
+  --rs-teal-ink:#6FCFCB; --rs-plum:#C58ABB; --rs-mustard-ink:#D9B24A; --rs-charcoal:#A9B0B8; --rs-navy:#7C9BE0; --rs-sky-ink:#8CC6E8; --rs-rust:#C8794A; --rs-try:color-mix(in srgb,var(--mc,#2F353B) 30%,#10151A); --rs-kick:color-mix(in srgb,var(--mc,#9AA3AD) 62%,#fff); --rs-srclink:color-mix(in srgb,var(--mc,#9AA3AD) 50%,#fff); --rs-on-s1:#0B0D10; --rs-on-s2:#0B0D10; --rs-on-mc:#0B0D10 } }
+:root.rs.rs[data-theme="dark"]{ --rs-page:#161B21; --rs-panel:#1E252C; --rs-edge:rgba(255,255,255,.17); --rs-muted:#A3ACB5; --rs-msg:#262E36; --rs-btn:#262E36; --rs-ui:#3FA9A6; --rs-ui-text:#0B0D10;
+  --rs-teal-ink:#6FCFCB; --rs-plum:#C58ABB; --rs-mustard-ink:#D9B24A; --rs-charcoal:#A9B0B8; --rs-navy:#7C9BE0; --rs-sky-ink:#8CC6E8; --rs-rust:#C8794A; --rs-try:color-mix(in srgb,var(--mc,#2F353B) 30%,#10151A); --rs-kick:color-mix(in srgb,var(--mc,#9AA3AD) 62%,#fff); --rs-srclink:color-mix(in srgb,var(--mc,#9AA3AD) 50%,#fff); --rs-on-s1:#0B0D10; --rs-on-s2:#0B0D10; --rs-on-mc:#0B0D10 }
+:root.rs{ --rs-chamfer:polygon(var(--rs-cut) 0,100% 0,100% calc(100% - var(--rs-cut)),calc(100% - var(--rs-cut)) 100%,0 100%,0 var(--rs-cut));
+  --rs-chamfer-in:polygon(var(--rs-cut-in) 0,100% 0,100% calc(100% - var(--rs-cut-in)),calc(100% - var(--rs-cut-in)) 100%,0 100%,0 var(--rs-cut-in));
+  --rs-chamfer-sm:polygon(var(--rs-cut-sm) 0,100% 0,100% calc(100% - var(--rs-cut-sm)),calc(100% - var(--rs-cut-sm)) 100%,0 100%,0 var(--rs-cut-sm)) }
+
+/* the shape sorter: a voter's color is the variable itself, so it stays orange and blue in every setting */
+html.rs #sorter{--s1:#004C97;--s1-line:#004C97;--s1-ink:#004C97;--s1-edge:transparent;--s2:#C25E00;--s2-ink:#9A4A00}
+@media (prefers-color-scheme:dark){html.rs:not([data-theme="light"]) #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}}
+html.rs[data-theme="dark"] #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}
+
+/* ===== 1. page ===== */
+html.rs body{background:var(--rs-page)}
+
+/* ===== 2. header: body font, normal case, one button style, solid ===== */
+html.rs .topnav.rv{background:var(--rs-page)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.rs .topnav.rv .brand .dot{display:none!important}
+html.rs .topnav.rv :is(.pill,.pv-top),html.rs .topnav.rv .pill.f{background:transparent!important;color:var(--ink)!important;border:1px solid var(--rs-edge)!important;
+  font:500 14px/1 var(--font-body)!important;letter-spacing:normal!important;text-transform:none!important;min-height:36px;padding:0 13px!important}
+html.rs .topnav.rv :is(.pill,.pv-top):hover{background:var(--rs-btn)!important}
+
+/* ===== 3. boxes ===== */
+html.rs :is(.rs-p),html.rs :is(.rs-t){position:relative;isolation:isolate;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:var(--rs-pad)!important}
+html.rs :is(.rs-p)::before,html.rs :is(.rs-t)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rs-edge);clip-path:var(--rs-chamfer);pointer-events:none}
+html.rs :is(.rs-p)::after,html.rs :is(.rs-t)::after{content:"";position:absolute;inset:1px;z-index:-1;background:var(--rs-panel);clip-path:var(--rs-chamfer-in);pointer-events:none}
+/* Try this: the page's book color, dark shade, white text. What sits inside reads as it would in dark mode. */
+html.rs :is(.rs-t)::before,html.rs :is(.rs-t)::after{background:var(--rs-try)}
+html.rs :is(.rs-t){color:#fff;--ink:#FFFFFF;--ink-2:#E9EDF0;--muted:#D3DAE0;--accent:#CFE4FF;--accent-ink:#CFE4FF;--line:rgba(255,255,255,.28);--grid:rgba(255,255,255,.16);--axis:rgba(255,255,255,.45);
+  --surface:color-mix(in srgb,var(--rs-try) 80%,#000);--rs-panel:transparent;--rs-msg:rgba(255,255,255,.1);--rs-btn:rgba(255,255,255,.12);--rs-edge:rgba(255,255,255,.4);--code-bg:rgba(255,255,255,.12)}
+html.rs :is(.rs-t) :is(h2,h3,h4,li,p,summary,strong,b,label,span:not(.tag)){color:inherit}
+html.rs :is(.rs-t) :is(a,button.linkish){color:#fff!important}
+html.rs :is(p.kicker,p.kick,p.kick span:not(.lpmflag)){color:var(--rs-kick)!important}
+html.rs footer.src a{color:var(--rs-srclink)}
+html.rs :is(details.rvd .in,.jumpto,.tapnote) a{color:var(--rs-kick)}
+html.rs :is(.rs-n,section.part,section.dcard.wwl,div.box,div.compabout,div.ecall,.hypbox > div,details#lpmd,details.tryit,details.whynull,details.spss,details.stata-wrap,details.zflap,details.znest,details.ring,details#whatline,details.flx,details.more,div.agewrap,#tally > div,.errstats > div,.dshift > div,div.pzchart,div.pzstat,blockquote,.pzex,dl.codes,div.eq,div.filled,div.dgwrap,div.ex,div.mean,div.med,div.steady,div.sc3c,#gwalk div.d,.stat > div,.counts > div,.idea > div,div.howto,div.votesnote,p.byhand,p.qwd,p.claim,p.op,p.pnote,div.card,div.calc,div.claim,div.ci-call.amber,div.ci-call:not([id]),.wrap > p:not([class]),p.draft,p.rsdraft,p.support,section[id^="sec-lambda-with"],section[id^="sec-gamma-with"],section[id^="sec-with-real"]){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+html.rs :is(.rs-n,section.part,section.dcard.wwl,div.box,div.compabout,div.ecall,.hypbox > div,details#lpmd,details.tryit,details.whynull,details.spss,details.stata-wrap,details.zflap,details.znest,details.ring,details#whatline,details.flx,details.more,div.agewrap,#tally > div,.errstats > div,.dshift > div,div.pzchart,div.pzstat,blockquote,.pzex,dl.codes,div.eq,div.filled,div.dgwrap,div.ex,div.mean,div.med,div.steady,div.sc3c,#gwalk div.d,.stat > div,.counts > div,.idea > div,div.howto,div.votesnote,p.byhand,p.qwd,p.claim,p.op,p.pnote,div.card,div.calc,div.claim,div.ci-call.amber,div.ci-call:not([id]),.wrap > p:not([class]),p.draft,p.rsdraft,p.support,section[id^="sec-lambda-with"],section[id^="sec-gamma-with"],section[id^="sec-with-real"]){padding-left:0!important;padding-right:0!important}
+html.rs :is(.rs-p,.rs-t) :is(div.box,div.eq,div.filled,div.ex,div.dgwrap,dl.codes,div.claim,div.card,.idea > div,.stat > div,.counts > div){padding:0!important}
+/* inside a panel, set-aside blocks are separated by one thin divider instead of a frame */
+html.rs :is(.rs-p) :is(details.spss,details.stata-wrap,details.whynull,div.box + div.box,section.card){border-top:1px solid var(--rs-edge)!important;padding-top:10px!important;margin-top:10px}
+html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox),html.rs :is(p.say2,p.verdict,p.flag,p.sp-exp,div.fbk,div.ci-call[id]:not(.amber),p.say.dverdict,div.gapnote,div.cbnote,p.jbback,div.trk,#ceSay,div.cocard,div.bhout,div.oout,div.overd,div.jbcall){border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 12px!important}
+html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox):not(:is(.good,.bad,.ok,.no,.wrong,.right,.warn,.amber)){background:var(--rs-msg)!important}
+html.rs .stata-wrap pre.stata{border-radius:0}
+html.rs section.amberbox > .tag{position:static!important;display:inline-block;margin:0 0 8px;transform:none!important}
+
+/* ===== 4. chamfered corners, top-left and bottom-right only: 6px on controls, with the edge redrawn across each cut (scripted colour), and an inset focus ring ===== */
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard){border-radius:0!important;clip-path:var(--rs-chamfer-sm)}
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard).rs-cn{background-image:linear-gradient(to bottom right,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0),
+  linear-gradient(to top left,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0)!important;
+  background-position:0 0,100% 100%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+html.rs .seg label,html.rs .seg span{border-radius:0!important}
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard):focus-visible,html.rs .seg:focus-within{outline:2px solid currentColor!important;outline-offset:-4px!important}
+html.rs .seg input:focus-visible + label{outline:2px solid currentColor!important;outline-offset:-4px!important}
+html.rs :is(button,select,.seg):not(.skwrap *):not(.drawer *){--page:var(--rs-btn)}
+/* pressed and primary controls use the interface teal, not the chart color, so white text stays readable */
+:root.rs.rs :is(button.primary,button[aria-pressed="true"]:not(.dsbtn):not(.rs-cb),[role="radio"][aria-checked="true"],.seg input[type=radio]:checked+label,[role="radiogroup"] input[type=radio]:checked+label,.xt .cards button[aria-pressed="true"]):not(.skwrap *){
+  background:var(--rs-ui)!important;color:var(--rs-ui-text)!important;border-color:var(--rs-ui)!important;box-shadow:none!important}
+
+/* ===== 5. color-blind switch: the same 24px icon button on every chart panel ===== */
+html.rs .rs-cb{position:absolute;top:-12px;right:18px;z-index:2;width:24px;height:24px;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;
+  border:1px solid var(--rs-edge);background:var(--rs-panel);color:var(--ink);clip-path:var(--rs-chamfer-sm)}
+html.rs .rs-cb svg{width:18px;height:18px;display:block}
+html.rs .rs-cb[aria-pressed="true"]{border-color:var(--ink);background:var(--rs-btn)}
+html.rs .rs-cb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+
+
+/* ===== 7. labels in the body font, normal case, no letter spacing ===== */
+html.rs :is(.topnav.rv,.topnav.rv .pill,.topnav.rv .pv-top,.mast .mhd:not(.sh),.sitestrip .tab,.chips span,.sn .snc,.pager .k,.hypbox .k,.fighead .step,.compabout dt,.toc a span,.sp-badge,p.lab2,p.phk,th.axc,.axr span,[role=columnheader],p.src1,p.hist-means,p.mk){font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:normal!important}
+html.rs .pager .k{font-size:13px!important}
+html.rs .sitestrip .tab[aria-current]{font-size:12px}
+html.rs .fighead .step{color:var(--rs-on-mc)}
+html.rs .mast .mhd:not(.sh){font-size:13px}
+@media (prefers-reduced-motion:reduce){html.rs .rs-cb{transition:none}}
+</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script></head>
 <body>
 <nav class="topnav rv" aria-label="Site navigation"><a class="brand" href="index.html"><span class="dot"></span><span class="long">Intro to Political Science Research Methods</span><span class="short">Research methods</span></a><a class="pill ghost" href="index.html">← All modules</a><a class="pill f" href="visualizing-data.html" aria-label="Next: Visualizing data">Next →</a></nav>
-<header class="mast rv"><div class="wrap"><div class="mhd"><a href="index.html">All modules</a><span>Module 11 of 11</span></div><nav class="sitestrip" aria-label="All modules"><a class="tab" href="hypotheses-and-variables.html" style="--c:#e5cfa1;--k:#1b1813" title="Hypotheses and variables"><span>Start</span></a><a class="tab" href="1-problems-of-causation.html" style="--c:#cd717d;--k:#1b1813" title="Problems of causation"><span>1</span></a><a class="tab" href="2-levels-and-central-tendency.html" style="--c:#cdaf47;--k:#1b1813" title="Levels of measurement and central tendency"><span>2</span></a><a class="tab" href="3-skew-and-kurtosis.html" style="--c:#c66933;--k:#1b1813" title="Skew and kurtosis"><span>3</span></a><a class="tab" href="4-dispersion.html" style="--c:#4e976f;--k:#1b1813" title="Measures of dispersion"><span>4</span></a><a class="tab" href="crosstabs.html" style="--c:#67c0b9;--k:#1b1813" title="Crosstabs"><span>4b</span></a><a class="tab" href="5-pre-measures.html" style="--c:#6587b1;--k:#1b1813" title="PRE measures: lambda, gamma, r²"><span>5</span></a><a class="tab" href="6-sampling-distributions.html" style="--c:#b34e43;--k:#f8f5ec" title="Sampling distributions"><span>6</span></a><a class="tab" href="7-confidence-intervals.html" style="--c:#9875a6;--k:#1b1813" title="Confidence intervals"><span>7</span></a><a class="tab" href="8-difference-in-means.html" style="--c:#149a9f;--k:#1b1813" title="Difference in means"><span>8</span></a><a class="tab" href="9-bivariate-regression.html" style="--c:#c593a7;--k:#1b1813" title="Bivariate regression"><span>9</span></a><a class="tab" href="9b-partisans-and-the-first-lady.html" style="--c:#beac93;--k:#1b1813" title="Partisans and the First Lady"><span>9b</span></a><a class="tab" href="10-multiple-regression.html" style="--c:#234684;--k:#f8f5ec" title="Multiple regression"><span>10</span></a><a class="tab" href="causal-inference.html" style="--c:#802b26;--k:#f8f5ec" title="The fundamental problem of causal inference"><span>10b</span></a><a class="tab" href="11-dummy-variables.html" style="--c:#808f3e;--k:#1b1813" title="Dummy variables" aria-current="page"><span>11 · Dummy variables</span></a><a class="tab" href="visualizing-data.html" style="--c:#704759;--k:#f8f5ec" title="Visualizing data"><span>Viz</span></a><a class="tab" href="practice-direction.html" style="--c:#936251;--k:#f8f5ec" title="Which way does it run?"><span>P1</span></a><a class="tab" href="practice-airports.html" style="--c:#183951;--k:#f8f5ec" title="Don&#x27;t Get Left Behind: Who Got America&#x27;s First Airports?"><span>P2</span></a><a class="tab" href="practice-titanic.html" style="--c:#577076;--k:#f8f5ec" title="Who survived the Titanic?"><span>P3</span></a><a class="tab" href="practice-waiting.html" style="--c:#6b7145;--k:#f8f5ec" title="Who waited in line to vote?"><span>P4</span></a><a class="tab" href="practice-services.html" style="--c:#654e24;--k:#f8f5ec" title="Who wants the government to do more?"><span>P5</span></a><a class="tab" href="practice-leaners.html" style="--c:#b4bea8;--k:#1b1813" title="Are leaners partisans?"><span>P6</span></a><a class="tab" href="practice-news-deserts.html" style="--c:#a2472b;--k:#f8f5ec" title="Do news deserts vote less?"><span>P7</span></a><a class="tab" href="practice-published-tables.html" style="--c:#938652;--k:#1b1813" title="What would it look like published?"><span>P8</span></a><a class="tab gild" href="exam-prep.html" style="--c:#C9A245;--k:#2a1c05" title="Exam prep"><span>Exam</span></a><a class="tab" href="case-selection.html" style="--c:#835a5e;--k:#f8f5ec" title="Choosing cases to compare"><span>Cases</span></a><a class="tab" href="research-questions.html" style="--c:#163431;--k:#f8f5ec" title="Asking research questions"><span>Ask</span></a><a class="tab" href="lit-search.html" style="--c:#38484f;--k:#f8f5ec" title="Finding the scholarly debate"><span>Find</span></a><a class="tab" href="lit-review.html" style="--c:#2a3527;--k:#f8f5ec" title="Organizing a literature review"><span>Review</span></a><a class="tab" href="paper-structure.html" style="--c:#091737;--k:#f8f5ec" title="Anatomy of a research paper"><span>Paper</span></a></nav><div class="mtitle"><div><p class="kicker">Module 11</p><h1>Dummy <span class="uw">variables<svg class="uln" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.00,4.48L5.14,4.05L7.27,3.87L9.41,3.74L11.55,3.64L13.68,3.56L15.82,3.50L17.95,3.45L20.09,3.42L22.23,3.41L24.36,3.41L26.50,3.42L28.64,3.44L30.77,3.48L32.91,3.53L35.05,3.59L37.18,3.66L39.32,3.74L41.45,3.83L43.59,3.94L45.73,4.04L47.86,4.16L50.00,4.28L52.14,4.41L54.27,4.54L56.41,4.68L58.55,4.82L60.68,4.96L62.82,5.10L64.95,5.25L67.09,5.39L69.23,5.53L71.36,5.67L73.50,5.80L75.64,5.93L77.77,6.06L79.91,6.18L82.05,6.29L84.18,6.40L86.32,6.51L88.45,6.60L90.59,6.70L92.73,6.78L94.86,6.87L97.00,6.97L97.00,7.97L94.86,8.03L92.73,8.06L90.59,8.09L88.45,8.10L86.32,8.10L84.18,8.09L82.05,8.07L79.91,8.04L77.77,8.00L75.64,7.96L73.50,7.91L71.36,7.85L69.23,7.79L67.09,7.72L64.95,7.65L62.82,7.57L60.68,7.49L58.55,7.41L56.41,7.33L54.27,7.25L52.14,7.16L50.00,7.08L47.86,7.00L45.73,6.92L43.59,6.85L41.45,6.78L39.32,6.71L37.18,6.65L35.05,6.59L32.91,6.53L30.77,6.48L28.64,6.43L26.50,6.39L24.36,6.34L22.23,6.31L20.09,6.27L17.95,6.23L15.82,6.19L13.68,6.15L11.55,6.11L9.41,6.05L7.27,5.97L5.14,5.85L3.00,5.48Z" stroke-linejoin="round" stroke-width="1.1"/></svg></span></h1></div><p class="dek">Regression needs numbers, but region, party and gender are categories. A dummy variable turns a category into a 0/1 switch. Its coefficient is a difference between groups, and in a regression with other IVs it shifts the line up or down.</p></div><div class="mhd sh"><span class="rt"><span class="cnt">9 sections</span><button type="button" class="shnav prev" aria-label="Scroll the shelf left" hidden>←</button><button type="button" class="shnav swipehint next" aria-label="Scroll the shelf right"><span class="tch">Swipe</span><span class="msm">Scroll</span> →</button></span></div><nav class="shelf2" aria-label="Sections on this page"><div class="gbox" style="min-width:92px"><p class="gl">Already met</p><div class="gbooks"><a class="bk cloth" style="--c:#f2eac5;--k:#1b1813;--band:#d3b93d;--h:96%;--w:80px;--fs:13px" href="#met" aria-label="Part 1: Dummies you have met"><span class="bands t"></span><span class="plate">1</span><span class="ti">Dummies you have met<br><small>a look back</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:284px"><p class="gl">One dummy</p><div class="gbooks"><a class="bk face" style="--c:#534584;--k:#f8f5ec;--ink:#f8f5ec;--h:100%;flex-basis:196px" href="#sec-a-dummy-is-a-0-1-switch" aria-label="Part 2: One dummy"><span class="fn">PART 2</span><span class="ft">One dummy</span><span class="fs2">0/1 switch</span><svg class="cov" viewBox="0 0 170 124" aria-hidden="true"><g fill="var(--ink)" opacity=".88"><rect x="30" y="38" width="110" height="46" rx="23" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="117.0" cy="61.0" r="17"/><circle cx="46.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="55.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="64.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="73.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="82.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="91.0" cy="61.0" r="2.2" opacity=".45"/><text x="30" y="108" text-anchor="middle" font-family="RvMono,ui-monospace,monospace" font-size="13" letter-spacing=".06em" fill="var(--ink)">0</text><text x="140" y="108" text-anchor="middle" font-family="RvMono,ui-monospace,monospace" font-size="13" letter-spacing=".06em" fill="var(--ink)">1</text><text x="85" y="24" text-anchor="middle" font-family="RvMono,ui-monospace,monospace" font-size="9.5" letter-spacing=".06em" fill="var(--ink)" opacity=".8">OFF → ON</text></g></svg><span class="mk">P.D.D</span></a><a class="bk cloth din" style="--c:#808f3e;--k:#1b1813;--band:#4f5926;--h:93%;--w:80px;--fs:15px" href="#sec-a-dummy-shifts-the-line" aria-label="Part 3: Dummy plus an IV"><span class="bands t"></span><span class="plate">3</span><span class="ti">Dummy plus an IV<br><small>parallel lines</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#f2eac5;--k:#1b1813;--band:#d3b93d;--h:100%;--w:76px;--fs:13px" href="#firstlady" aria-label="Part Ex: First Lady and gender"><span class="bands t"></span><span class="plate">Ex</span><span class="ti">First Lady and gender<br><small>worked example</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:123px"><p class="gl">Several dummies</p><div class="gbooks"><a class="bk cloth dout" style="--c:#34454c;--k:#f8f5ec;--band:#8ea7b1;--h:100%;--w:84px;--fs:12px" href="#sec-more-than-two-categories-nee" aria-label="Part 4: More than two categories"><span class="bands t"></span><span class="plate">4</span><span class="ti">More than two categories</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:138px"><p class="gl">Practice</p><div class="gbooks"><a class="bk cloth" style="--c:#8a9a43;--k:#1b1813;--band:#565f2a;--h:96%;--w:84px;--fs:17px" href="#sec-try-this" aria-label="Try this"><span class="bands t"></span><span class="plate">Try</span><span class="ti">Try this</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth lean-l" style="--c:#7e8d3d;--k:#1b1813;--band:#4e5726;--h:96%;--w:80px;--fs:17px;--rot:-5.5deg;margin-left:calc(var(--bh) * 0.0922 - 2px);--pfs:8.5px" href="#sec-check-yourself" aria-label="Check yourself"><span class="bands t"></span><span class="plate">Check</span><span class="ti">Check yourself</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:61px"><p class="gl">Wrap-up</p><div class="gbooks"><a class="bk cloth" style="--c:#34454c;--k:#f8f5ec;--band:#8ea7b1;--h:96%;--w:72px;--fs:17px" href="#wwl" aria-label="Part ✓: What we learned"><span class="bands t"></span><span class="plate">✓</span><span class="ti">What we learned<br><small>the main ideas</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:61px"><p class="gl">In SPSS</p><div class="gbooks"><a class="bk cloth" style="--c:#dcb246;--k:#1b1813;--band:#97751d;--h:96%;--w:72px;--fs:17px;--pfs:8.5px" href="#spss" aria-label="Run it in SPSS"><span class="bands t"></span><span class="plate">SPSS</span><span class="ti">Run it in SPSS<br><small>practice the clicks</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div></nav><div class="board" aria-hidden="true"></div></div></header>
+<header class="mast rv"><div class="wrap"><div class="mhd"><a href="index.html">All modules</a><span>Module 11 of 11</span></div><nav class="sitestrip" aria-label="All modules"><a class="tab" href="hypotheses-and-variables.html" style="--c:#e5cfa1;--k:#1b1813" title="Hypotheses and variables"><span>Start</span></a><a class="tab" href="1-problems-of-causation.html" style="--c:#cd717d;--k:#1b1813" title="Problems of causation"><span>1</span></a><a class="tab" href="2-levels-and-central-tendency.html" style="--c:#cdaf47;--k:#1b1813" title="Levels of measurement and central tendency"><span>2</span></a><a class="tab" href="3-skew-and-kurtosis.html" style="--c:#c66933;--k:#1b1813" title="Skew and kurtosis"><span>3</span></a><a class="tab" href="4-dispersion.html" style="--c:#4e976f;--k:#1b1813" title="Measures of dispersion"><span>4</span></a><a class="tab" href="crosstabs.html" style="--c:#67c0b9;--k:#1b1813" title="Crosstabs"><span>4b</span></a><a class="tab" href="5-pre-measures.html" style="--c:#6587b1;--k:#1b1813" title="PRE measures: lambda, gamma, r²"><span>5</span></a><a class="tab" href="6-sampling-distributions.html" style="--c:#b34e43;--k:#f8f5ec" title="Sampling distributions"><span>6</span></a><a class="tab" href="7-confidence-intervals.html" style="--c:#9875a6;--k:#1b1813" title="Confidence intervals"><span>7</span></a><a class="tab" href="8-difference-in-means.html" style="--c:#149a9f;--k:#1b1813" title="Difference in means"><span>8</span></a><a class="tab" href="9-bivariate-regression.html" style="--c:#c593a7;--k:#1b1813" title="Bivariate regression"><span>9</span></a><a class="tab" href="9b-partisans-and-the-first-lady.html" style="--c:#beac93;--k:#1b1813" title="Partisans and the First Lady"><span>9b</span></a><a class="tab" href="10-multiple-regression.html" style="--c:#234684;--k:#f8f5ec" title="Multiple regression"><span>10</span></a><a class="tab" href="causal-inference.html" style="--c:#802b26;--k:#f8f5ec" title="The fundamental problem of causal inference"><span>10b</span></a><a class="tab" href="11-dummy-variables.html" style="--c:#808f3e;--k:#1b1813" title="Dummy variables" aria-current="page"><span>11. Dummy variables</span></a><a class="tab" href="visualizing-data.html" style="--c:#704759;--k:#f8f5ec" title="Visualizing data"><span>Viz</span></a><a class="tab" href="practice-direction.html" style="--c:#936251;--k:#f8f5ec" title="Which way does it run?"><span>P1</span></a><a class="tab" href="practice-airports.html" style="--c:#183951;--k:#f8f5ec" title="Don&#x27;t Get Left Behind: Who Got America&#x27;s First Airports?"><span>P2</span></a><a class="tab" href="practice-titanic.html" style="--c:#577076;--k:#f8f5ec" title="Who survived the Titanic?"><span>P3</span></a><a class="tab" href="practice-waiting.html" style="--c:#6b7145;--k:#f8f5ec" title="Who waited in line to vote?"><span>P4</span></a><a class="tab" href="practice-services.html" style="--c:#654e24;--k:#f8f5ec" title="Who wants the government to do more?"><span>P5</span></a><a class="tab" href="practice-leaners.html" style="--c:#b4bea8;--k:#1b1813" title="Are leaners partisans?"><span>P6</span></a><a class="tab" href="practice-news-deserts.html" style="--c:#a2472b;--k:#f8f5ec" title="Do news deserts vote less?"><span>P7</span></a><a class="tab" href="practice-published-tables.html" style="--c:#938652;--k:#1b1813" title="What would it look like published?"><span>P8</span></a><a class="tab gild" href="exam-prep.html" style="--c:#C9A245;--k:#2a1c05" title="Exam prep"><span>Exam</span></a><a class="tab" href="case-selection.html" style="--c:#835a5e;--k:#f8f5ec" title="Choosing cases to compare"><span>Cases</span></a><a class="tab" href="research-questions.html" style="--c:#163431;--k:#f8f5ec" title="Asking research questions"><span>Ask</span></a><a class="tab" href="lit-search.html" style="--c:#38484f;--k:#f8f5ec" title="Finding the scholarly debate"><span>Find</span></a><a class="tab" href="lit-review.html" style="--c:#2a3527;--k:#f8f5ec" title="Organizing a literature review"><span>Review</span></a><a class="tab" href="paper-structure.html" style="--c:#091737;--k:#f8f5ec" title="Anatomy of a research paper"><span>Paper</span></a></nav><div class="mtitle"><div><p class="kicker">Module 11</p><h1>Dummy <span class="uw">variables<svg class="uln" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.00,4.48L5.14,4.05L7.27,3.87L9.41,3.74L11.55,3.64L13.68,3.56L15.82,3.50L17.95,3.45L20.09,3.42L22.23,3.41L24.36,3.41L26.50,3.42L28.64,3.44L30.77,3.48L32.91,3.53L35.05,3.59L37.18,3.66L39.32,3.74L41.45,3.83L43.59,3.94L45.73,4.04L47.86,4.16L50.00,4.28L52.14,4.41L54.27,4.54L56.41,4.68L58.55,4.82L60.68,4.96L62.82,5.10L64.95,5.25L67.09,5.39L69.23,5.53L71.36,5.67L73.50,5.80L75.64,5.93L77.77,6.06L79.91,6.18L82.05,6.29L84.18,6.40L86.32,6.51L88.45,6.60L90.59,6.70L92.73,6.78L94.86,6.87L97.00,6.97L97.00,7.97L94.86,8.03L92.73,8.06L90.59,8.09L88.45,8.10L86.32,8.10L84.18,8.09L82.05,8.07L79.91,8.04L77.77,8.00L75.64,7.96L73.50,7.91L71.36,7.85L69.23,7.79L67.09,7.72L64.95,7.65L62.82,7.57L60.68,7.49L58.55,7.41L56.41,7.33L54.27,7.25L52.14,7.16L50.00,7.08L47.86,7.00L45.73,6.92L43.59,6.85L41.45,6.78L39.32,6.71L37.18,6.65L35.05,6.59L32.91,6.53L30.77,6.48L28.64,6.43L26.50,6.39L24.36,6.34L22.23,6.31L20.09,6.27L17.95,6.23L15.82,6.19L13.68,6.15L11.55,6.11L9.41,6.05L7.27,5.97L5.14,5.85L3.00,5.48Z" stroke-linejoin="round" stroke-width="1.1"/></svg></span></h1></div><p class="dek">Regression needs numbers, but region, party and gender are categories. A dummy variable turns a category into a 0/1 switch. Its coefficient is a difference between groups, and in a regression with other IVs it shifts the line up or down.</p></div><div class="mhd sh"><span class="rt"><span class="cnt">9 sections</span><button type="button" class="shnav prev" aria-label="Scroll the shelf left" hidden>←</button><button type="button" class="shnav swipehint next" aria-label="Scroll the shelf right"><span class="tch">Swipe</span><span class="msm">Scroll</span></button></span></div><nav class="shelf2" aria-label="Sections on this page"><div class="gbox" style="min-width:92px"><p class="gl">Already met</p><div class="gbooks"><a class="bk cloth" style="--c:#f2eac5;--k:#1b1813;--band:#d3b93d;--h:96%;--w:80px;--fs:13px" href="#met" aria-label="Part 1: Dummies you have met"><span class="bands t"></span><span class="plate">1</span><span class="ti">Dummies you have met<br><small>a look back</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:284px"><p class="gl">One dummy</p><div class="gbooks"><a class="bk face" style="--c:#534584;--k:#f8f5ec;--ink:#f8f5ec;--h:100%;flex-basis:196px" href="#sec-a-dummy-is-a-0-1-switch" aria-label="Part 2: One dummy"><span class="fn">PART 2</span><span class="ft">One dummy</span><span class="fs2">0/1 switch</span><svg class="cov" viewBox="0 0 170 124" aria-hidden="true"><g fill="var(--ink)" opacity=".88"><rect x="30" y="38" width="110" height="46" rx="23" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="117.0" cy="61.0" r="17"/><circle cx="46.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="55.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="64.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="73.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="82.0" cy="61.0" r="2.2" opacity=".45"/><circle cx="91.0" cy="61.0" r="2.2" opacity=".45"/><text x="30" y="108" text-anchor="middle" font-family="RvMono,ui-monospace,monospace" font-size="13" letter-spacing=".06em" fill="var(--ink)">0</text><text x="140" y="108" text-anchor="middle" font-family="RvMono,ui-monospace,monospace" font-size="13" letter-spacing=".06em" fill="var(--ink)">1</text><text x="85" y="24" text-anchor="middle" font-family="RvMono,ui-monospace,monospace" font-size="9.5" letter-spacing=".06em" fill="var(--ink)" opacity=".8">OFF → ON</text></g></svg><span class="mk">P.D.D</span></a><a class="bk cloth din" style="--c:#808f3e;--k:#1b1813;--band:#4f5926;--h:93%;--w:80px;--fs:15px" href="#sec-a-dummy-shifts-the-line" aria-label="Part 3: Dummy plus an IV"><span class="bands t"></span><span class="plate">3</span><span class="ti">Dummy plus an IV<br><small>parallel lines</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#f2eac5;--k:#1b1813;--band:#d3b93d;--h:100%;--w:76px;--fs:13px" href="#firstlady" aria-label="Part Ex: First Lady and gender"><span class="bands t"></span><span class="plate">Ex</span><span class="ti">First Lady and gender<br><small>worked example</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:123px"><p class="gl">Several dummies</p><div class="gbooks"><a class="bk cloth dout" style="--c:#34454c;--k:#f8f5ec;--band:#8ea7b1;--h:100%;--w:84px;--fs:12px" href="#sec-more-than-two-categories-nee" aria-label="Part 4: More than two categories"><span class="bands t"></span><span class="plate">4</span><span class="ti">More than two categories</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:138px"><p class="gl">Practice</p><div class="gbooks"><a class="bk cloth" style="--c:#8a9a43;--k:#1b1813;--band:#565f2a;--h:96%;--w:84px;--fs:17px" href="#sec-try-this" aria-label="Try this"><span class="bands t"></span><span class="plate">Try</span><span class="ti">Try this</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth lean-l" style="--c:#7e8d3d;--k:#1b1813;--band:#4e5726;--h:96%;--w:80px;--fs:17px;--rot:-5.5deg;margin-left:calc(var(--bh) * 0.0922 - 2px);--pfs:8.5px" href="#sec-check-yourself" aria-label="Check yourself"><span class="bands t"></span><span class="plate">Check</span><span class="ti">Check yourself</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:61px"><p class="gl">Wrap-up</p><div class="gbooks"><a class="bk cloth" style="--c:#34454c;--k:#f8f5ec;--band:#8ea7b1;--h:96%;--w:72px;--fs:17px" href="#wwl" aria-label="Part ✓: What we learned"><span class="bands t"></span><span class="plate">✓</span><span class="ti">What we learned<br><small>the main ideas</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:61px"><p class="gl">In SPSS</p><div class="gbooks"><a class="bk cloth" style="--c:#dcb246;--k:#1b1813;--band:#97751d;--h:96%;--w:72px;--fs:17px;--pfs:8.5px" href="#spss" aria-label="Run it in SPSS"><span class="bands t"></span><span class="plate">SPSS</span><span class="ti">Run it in SPSS<br><small>practice the clicks</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div></nav><div class="board" aria-hidden="true"></div></div></header>
 
 <main class="wrap">
-  <section class="controls" aria-label="Data">
+  <section class="rs-p controls" aria-label="Data">
     <div class="ctl" style="flex:1 1 300px"><label class="lab" for="dataset">Data</label><select id="dataset" style="width:100%"></select></div>
     <p style="margin:0;font-size:14.5px;color:var(--ink-2);flex:1 1 360px" data-ds="house">With the House data, the DV (Y) is <b style="color:var(--ink)">the Democratic candidate's share of the two-party vote</b> in the 417 U.S. House races of 2026 with both a Democrat and a Republican on the ballot. The dummy is <b style="color:var(--ink)">rinc</b>, coded 1 when a Republican incumbent ran. Regions follow the Census Bureau.</p>
     <p style="margin:0;font-size:14.5px;color:var(--ink-2);flex:1 1 360px" data-ds="states" hidden>With the state data, the DV (Y) is <b style="color:var(--ink)">Trump's share of the 2016 presidential vote</b> in the 50 states and D.C. Regions follow the Census Bureau, which counts D.C. as Southern.</p>
@@ -1080,24 +1172,24 @@ html.presenting .sn{display:none}
     <p class="lede">A dummy variable is any variable with two categories coded 0 and 1, such as survived (1) or died (0), or woman (1) or man (0). The name is new in this module, but the idea is not, since two-category variables have run through the site from the start. Here are a few of the places they showed up, so you can see that the regressions below rest on things you already know.</p>
     <style>.metg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 4px}.metg .card{margin:0;display:flex;flex-direction:column;gap:6px}.metg .mk{margin:0;font:600 11px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.metg h3{margin:0}.metg .mn{margin:2px 0;font:700 22px/1.2 var(--font-mono);color:var(--s1-ink);overflow-wrap:anywhere}.metg .say{margin:0;font-size:14.5px}.metg .mlink{margin-top:auto;padding-top:4px;font-size:14px;font-weight:600;color:var(--s1-ink);text-decoration:underline;text-underline-offset:3px}</style>
     <div class="metg">
-      <section class="card"><p class="mk">Module 2 · Central tendency</p><h3>The mean of a dummy is a share</h3><p class="mn">.382</p>
+      <section class="rs-n card"><p class="mk">Module 2<br>Central tendency</p><h3>The mean of a dummy is a share</h3><p class="mn">.382</p>
         <p class="say">Code each Titanic passenger 1 if they survived and 0 if they died. The mean of that variable is 500 / 1,309 = .382, which is the share of passengers who survived. That is why a 0/1 variable is the one case where the mode, the median and the mean all work.</p>
         <a class="mlink" href="2-levels-and-central-tendency.html#sec-which-measure-fits-which-lev">Back to Module 2 →</a></section>
-      <section class="card"><p class="mk">Module 4b · Crosstabs</p><h3>A crosstab of two dummies</h3><p class="mn">73% vs. 19%</p>
+      <section class="rs-n card"><p class="mk">Module 4b<br>Crosstabs</p><h3>A crosstab of two dummies</h3><p class="mn">73% vs. 19%</p>
         <p class="say">Sex and survival are both dummies, so the Titanic crosstab is a 2 × 2 table. The column percentage for survived is the mean of the survived dummy within each column, so 73% of the 466 women survived and 19% of the 843 men did.</p>
         <a class="mlink" href="crosstabs.html#p2">Back to Module 4b →</a></section>
-      <section class="card"><p class="mk">Module 5 · Lambda</p><h3>Lambda with a two-column IV</h3><p class="mn">λ = 0</p>
+      <section class="rs-n card"><p class="mk">Module 5<br>Lambda</p><h3>Lambda with a two-column IV</h3><p class="mn">λ = 0</p>
         <p class="say">Gender is a nominal dummy, so lambda fits the 2024 presidential vote by gender. Harris won 60% of the women and 51% of the men in that table, yet λ = 0 because Harris is the best guess in both columns.</p>
         <a class="mlink" href="5-pre-measures.html#lambda">Back to Module 5 →</a></section>
-      <section class="card"><p class="mk">Module 5 · Gamma</p><h3>Gamma, where the coding sets the sign</h3><p class="mn">γ = +.837 or −.837</p>
+      <section class="rs-n card"><p class="mk">Module 5<br>Gamma</p><h3>Gamma, where the coding sets the sign</h3><p class="mn">γ = +.837 or −.837</p>
         <p class="say">Two categories can always be put in order, so gamma works with a dummy too. Code female = 1 and survived = 1, and the Titanic table gives γ = +.837. Code male = 1 instead, and the same table gives −.837, so the strength stays the same while the sign follows the coding.</p>
-        <a class="mlink" href="5-pre-measures.html#gamma">Back to Module 5 →</a> <a class="mlink" href="practice-direction.html" style="margin-top:0;padding-top:0">Practice flipping the coding →</a></section>
-      <section class="card"><p class="mk">Module 8 · Difference in means</p><h3>Every t test splits the data with a dummy</h3><p class="mn">50.7 vs. 47.9</p>
+        <a class="mlink" href="5-pre-measures.html#gamma">Back to Module 5 →</a> <a class="mlink" href="practice-direction.html" style="margin-top:0;padding-top:0">Practice flipping the coding</a></section>
+      <section class="rs-n card"><p class="mk">Module 8<br>Difference in means</p><h3>Every t test splits the data with a dummy</h3><p class="mn">50.7 vs. 47.9</p>
         <p class="say">A difference in means needs two groups, and a dummy defines them. In the 2026 elections, counties with two or more local news outlets turned out 50.7% of their citizens of voting age, and counties with one outlet turned out 47.9%, which is a gap of 2.9 points. Part 2 shows that a regression on a dummy returns that kind of gap as its slope.</p>
         <a class="mlink" href="8-difference-in-means.html#hyp">Back to Module 8 →</a></section>
-      <section class="card"><p class="mk">Practice · Are leaners partisans?</p><h3>One gap, two ways, in a practice set</h3><p class="mn">+32.2</p>
+      <section class="rs-n card"><p class="mk">Practice<br>Are leaners partisans?</p><h3>One gap, two ways, in a practice set</h3><p class="mn">+32.2</p>
         <p class="say">In the 2024 ANES, strong partisans rate the two parties 32.2 points farther apart than everyone else. That number comes out of the Step 5 t test and again as the Step 6 slope on the strong dummy, and Step 8 then uses three party-strength dummies at once, which is where Part 4 of this module ends up.</p>
-        <a class="mlink" href="practice-leaners.html#s6">Open the practice set →</a></section>
+        <a class="mlink" href="practice-leaners.html#s6">Open the practice set</a></section>
     </div>
   </section>
 
@@ -1107,7 +1199,7 @@ html.presenting .sn{display:none}
     <p class="lede"><span data-ds="house">Code races with a Republican incumbent = 1 and every other race = 0, and then run an ordinary regression.</span><span data-ds="states" hidden>Code South = 1 and every other state = 0, and then run an ordinary regression.</span> With only two possible x values, the least-squares line passes through the two group means. The constant is the mean of the 0 group, the slope is the gap between the groups, and the run is always exactly 1.</p>
   </section>
   <div style="display:grid;gap:16px">
-    <figure>
+    <figure class="rs-p">
       <div class="row" style="justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--ink-2)">Which group is coded 0 (the reference)?</span><div class="seg" role="radiogroup" aria-label="Reference group" id="refA"></div></div>
       <div class="chips" id="aChips"></div>
       <div class="chart" id="aChart"></div>
@@ -1115,7 +1207,7 @@ html.presenting .sn{display:none}
       <p class="say" id="aSay"></p>
     </figure>
     <div>
-      <section class="card"><h3>A regression on one dummy matches the t test</h3>
+      <section class="rs-p card"><h3>A regression on one dummy matches the t test</h3>
         <p class="say" style="margin:0 0 8px;font-size:13.5px">The highlighted numbers are the same in both outputs, because a regression on one dummy <i>is</i> the equal-variance t test from Module 8.</p>
         <pre class="stata" id="aReg"></pre>
         <pre class="stata" id="aTt" style="margin-top:10px"></pre>
@@ -1130,7 +1222,7 @@ html.presenting .sn{display:none}
     <p class="lede" data-ds="house">Add the district's Cook PVI as a second IV. Plug in rinc = 0 and you get the line for other seats, and plug in rinc = 1 and the same line moves up or down by the rinc coefficient. The lines share a slope but have different intercepts. The model assumes the incumbent gap is the same at every PVI, which is why the two lines are parallel.</p>
     <p class="lede" data-ds="states" hidden>Add metro share as a second IV. Plug in south = 0 and you get the non-South line, and plug in south = 1 and the same line moves up or down by the South coefficient. The lines share a slope but have different intercepts. The model assumes the regional gap is the same at every metro share, which is why the two lines are parallel.</p>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="row" style="justify-content:flex-end;margin-bottom:4px"><button class="linkish fxbtn" data-open-formulas><i>Σ</i> Formulas</button></div>
     <div class="terms" id="bTerms"></div>
     <div class="grid2" style="margin-top:8px">
@@ -1155,11 +1247,11 @@ html.presenting .sn{display:none}
         </div>
       </div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="bStata"></pre></section>
-    <p class="publink" style="margin-top:10px"><a href="practice-published-tables.html#t7">See this as a published table →</a></p>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="bStata"></pre></section>
+    <p class="publink" style="margin-top:10px"><a href="practice-published-tables.html#t7">See this as a published table</a></p>
   </figure>
 
-  <section class="amberbox" id="firstlady" aria-labelledby="flH">
+  <section class="rs-p amberbox" id="firstlady" aria-labelledby="flH">
     <span class="tag">Worked example, extended</span>
     <h2 id="flH">The First Lady, controlling for gender</h2>
     <p>Might gender matter? A First Lady holds a gendered public role, and women and men differ in their partisanship, since women have leaned more Democratic than men since the 1980s, and they still do.<sup>1</sup> <span id="flShare"></span> So we redo the worked example, step by step, with one added dummy, <b>female</b> (1 = woman, 0 = man). The data and steps are otherwise identical to the worked example.</p>
@@ -1180,8 +1272,8 @@ html.presenting .sn{display:none}
           </div>
           <div class="box" id="flPanel"></div>
         </div>
-        <section class="card"><h3>Output</h3><pre class="stata" id="flStata"></pre></section>
-        <p class="publink"><a href="practice-published-tables.html#t5">See these models as published tables →</a></p>
+        <section class="rs-n card"><h3>Output</h3><pre class="stata" id="flStata"></pre></section>
+        <p class="publink"><a href="practice-published-tables.html#t5">See these models as published tables</a></p>
       </div>
     </details>
     <p class="fn" style="margin:10px 0 0"><sup>1</sup> Center for American Women and Politics, “Gender Gaps in Vote Choice and Party Identification,” <a href="https://cawp.rutgers.edu/data-voters">cawp.rutgers.edu/data-voters</a>; Pew Research Center, “Changing Partisan Coalitions in a Politically Divided Nation,” April 9, 2024 (among registered voters, 52% of men identify with or lean toward the Republican Party, 46% toward the Democratic Party).</p>
@@ -1193,7 +1285,7 @@ html.presenting .sn{display:none}
     <h2 id="ch">More than two categories need one dummy per region except the reference</h2>
     <p class="lede">A variable with k categories gets k − 1 dummies. The category left out is the reference, so the constant is its mean and every coefficient is a gap from it. Change the reference and the coefficients change, but the predictions don't.</p>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="row" style="gap:16px;margin-bottom:6px">
       <div class="row"><span style="font-size:13px;color:var(--ink-2)">Reference region</span><div class="seg" role="radiogroup" aria-label="Reference region" id="refC"></div></div>
       <div class="toggles"><label><input type="checkbox" id="ctrlC"> Hold <span data-t="xshort">metro share</span> constant</label><label><input type="checkbox" id="trapC"> Try all four dummies</label></div>
@@ -1207,15 +1299,15 @@ html.presenting .sn{display:none}
         <div class="box"><h4>Reading the coefficients</h4><table class="ct" id="cTab"></table><p class="say" id="cSay" style="font-size:13.5px"></p></div>
       </div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="cStata"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="cStata"></pre></section>
   </figure>
 
 
 
-  <p class="pnote"><b>Reading p for a coefficient.</b> H₀ says the coefficient is 0, and p is how often a coefficient at least this far from 0 would turn up by chance if H₀ were true. So p = .03 means about 3 times in 100, and Stata's 0.000 (SPSS prints .000) means p &lt; .001, or fewer than 1 time in 1,000. If p &lt; .05 we reject H₀, and otherwise we fail to reject it. The .05 cutoff is a convention we choose, and it sets our risk of a Type I error (a false positive). <a href="8-difference-in-means.html#pvalue">Reading p-values →</a> · <a href="8-difference-in-means.html#errors">Type I and II errors →</a></p>
+  <p class="pnote"><b>Reading p for a coefficient.</b> H₀ says the coefficient is 0, and p is how often a coefficient at least this far from 0 would turn up by chance if H₀ were true. So p = .03 means about 3 times in 100, and Stata's 0.000 (SPSS prints .000) means p &lt; .001, or fewer than 1 time in 1,000. If p &lt; .05 we reject H₀, and otherwise we fail to reject it. The .05 cutoff is a convention we choose, and it sets our risk of a Type I error (a false positive). <a href="8-difference-in-means.html#pvalue">Reading p-values</a> · <a href="8-difference-in-means.html#errors">Type I and II errors</a></p>
 
   <div class="learn">
-    <section id="sec-try-this">
+    <section class="rs-t" id="sec-try-this">
       <h2>Try this</h2>
 <!-- pz:m11 -->
 <details class="tryit" id="pzDum">
@@ -1236,12 +1328,12 @@ html.presenting .sn{display:none}
       <h4>What just happened</h4>
       <p class="pzlock" id="dmLock">Solve the puzzle, or press Show me, to open the explanation.</p>
       <div class="pzbody" id="dmBody" aria-hidden="true">
-        <p class="st">1 · A coefficient is a gap, not a level</p>
+        <p class="st">1. A coefficient is a gap, not a level</p>
         <p>With the Northeast as the reference, the constant is the Northeast's average, which is <b id="dmR"></b>% in your version, and each coefficient is how far a region's average sits above or below it. Your Midwest averages <b id="dmM"></b>% and your West averages <b id="dmW"></b>%, so their coefficients are 0 and +5 even though neither region's own average is anywhere near 0 or 5.</p>
         <p><button type="button" class="linkish" id="dmLv">Label each region's own average</button></p>
-        <p class="st">2 · Two ways to reach the goal</p>
+        <p class="st">2. Two ways to reach the goal</p>
         <p>Moving the Midwest or the West changes only that region's coefficient. Moving the Northeast moves the baseline itself, so it changes every coefficient at once while the other regions' averages stay put. <span id="dmHow"></span></p>
-        <p class="st">3 · Back to the lesson</p>
+        <p class="st">3. Back to the lesson</p>
         <p>When you read a dummy coefficient in output, say what it is a gap from. A Midwest coefficient of 0 means Midwestern races average the same Democratic share as Northeastern ones, and it doesn't mean Democrats drew no votes in the Midwest.</p>
         <p class="pzfoot">The starting averages come from the 417 House races in Part 4's default data, which use AP results that are unofficial as of Nov. 25, 2026. An average you move becomes your own version and is no longer real data.</p>
       </div>
@@ -1261,7 +1353,7 @@ html.presenting .sn{display:none}
         <li>In Part 4, tick <b>Try all four dummies</b>. Stata drops one, because the four dummies always add up to 1, which duplicates the constant.</li>
       </ol>
     </section>
-    <section id="sec-check-yourself">
+    <section class="rs-p" id="sec-check-yourself">
       <h2>Check yourself</h2>
       <details data-ds="house">
         <summary>The constant in ŷ = −21.36·rinc + 65.49 is 65.49. What is it?</summary>
@@ -1300,7 +1392,7 @@ html.presenting .sn{display:none}
 
   <!-- WHAT WE LEARNED -->
   <section class="part" id="wwl"><h2>What we learned</h2></section>
-  <section class="dcard wwl">
+  <section class="rs-n dcard wwl">
     <ul>
       <li>A dummy variable is coded 0 or 1, and its slope is the difference in the mean of Y between the two groups.</li>
       <li>Adding a dummy to a model with an interval IV shifts the line up or down for one group, which gives two parallel lines.</li>
@@ -1310,9 +1402,9 @@ html.presenting .sn{display:none}
   </section>
 
   <section class="part" id="spss"><p class="kick">Lab practice</p><h2>Run it in SPSS</h2></section>
-<section class="dcard skwrap">
+<section class="rs-n dcard skwrap">
 <p>Practice the clicks before lab. This works like the SPSS dialog, with real results from the 2026 county file.</p>
-<details class="rvd skdrawer"><summary>Open the SPSS practice: a dummy variable</summary><div class="skin">
+<details class="rs-p rvd skdrawer"><summary>Open the SPSS practice: a dummy variable</summary><div class="skin">
 <p class="sktask"><b>Task:</b> Using the 2026 county data, regress 2026 turnout on the news-desert dummy. Run it the way you would in SPSS.</p>
 <div class="skr" id="skr"><div class="sktb" id="sktb" role="menubar" aria-label="SPSS menu bar"></div><div class="skstage" id="skstage"></div></div>
 <div id="skfb" class="skfb" aria-live="polite">Start where you would in SPSS: the menu bar.</div>
@@ -1609,7 +1701,7 @@ function cap(s){s=s.replace(/^the /,'The ');return s[0].toUpperCase()+s.slice(1)
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
     Data: 2026 U.S. House results for the 417 races with both a Democrat and a Republican on the ballot (<a href="data/house2026.sav">house2026.sav</a>), built for this course from AP results as published by NBC News, which are <b>unofficial counts as of Nov. 25, 2026</b>, with each district's Cook PVI as compiled on Wikipedia and incumbency from the candidate lists. State data: Trump's 2016 vote share and the share of each state's population in metro areas, from FiveThirtyEight's <i>hate_crimes</i> data via the <i>fivethirtyeight</i> R package and <a href="https://github.com/vincentarelbundock/Rdatasets">Rdatasets</a>. Census Bureau regions: Northeast (9), Midwest (12), South (16 states plus D.C.), West (13). The look-back at difference in means uses the 2026 county turnout and news-desert data built for this course (<a href="data/newsdeserts_turnout2026.sav">newsdeserts_turnout2026.sav</a>), with outlet counts from the Medill State of Local News Project and AP county results via NBC News that are unofficial as of Nov. 25, 2026.
   </div></details></footer>
-<nav class="pager" aria-label="Previous and next"><a href="causal-inference.html"><span class="k">← Previous · Module 10b</span><span class="t">The fundamental problem of causal inference</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="visualizing-data.html"><span class="k">Next · Final module →</span><span class="t">Visualizing data</span></a></nav>
+<nav class="pager" aria-label="Previous and next"><a href="causal-inference.html"><span class="k">← Previous<br>Module 10b</span><span class="t">The fundamental problem of causal inference</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="visualizing-data.html"><span class="k">Next<br>Final module →</span><span class="t">Visualizing data</span></a></nav>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -2415,5 +2507,44 @@ window.GROW.sync=sel=>document.querySelectorAll(sel).forEach(h=>(h.tagName==='sv
 
 GROW(["#aChart", "#bChart", "#cChart"],{});
 COUNT(["#aChips"]);</script>
+<script id="restylejs">
+(function(){
+const H=document.documentElement;
+const PANEL='.rs-p,.rs-t', CTRL='button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard', CAND='main figure,main section.dcard,main section.card,main section.controls,main section.amberbox,main section.wexbox,main section.hcard,#readint,.learn > section,main details.skdrawer,main section:not([class]),main div.act,main div.ord,main .out > div,main section.fljumpbox', ACTS='button,input,select,textarea,canvas,table,details.spss,details.tryit,details.stata-wrap,[draggable],.card-v,.tile,.otile,.dk-card,.door';
+/* the edge across each cut corner takes the control's own border colour and width */
+const edge=el=>{const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,img=cs.backgroundImage;
+  if(img!=='none'&&!el.classList.contains('rs-cn'))return;
+  el.style.setProperty('--rs-ce',bw>0?cs.borderTopColor:'transparent');el.style.setProperty('--rs-bw',(bw||1)+'px');el.classList.add('rs-cn')};
+const edges=()=>document.querySelectorAll(CTRL).forEach(edge);
+let et=0;const later=()=>{cancelAnimationFrame(et);et=requestAnimationFrame(edges)};
+/* palettes for the color-blind switch, so charts already drawn with literal colours change in place */
+const mode=()=>{const t=H.getAttribute('data-theme');return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'d':'l'};
+const PAL={l:{n:['#3FA9A6','#1D6B68','#6B3463','#B8901E','#7A5F12','#2F353B'],c:['#234684','#234684','#B8901E','#5DA9D6','#2C6F98','#7A3B10']},
+           d:{n:['#3FA9A6','#6FCFCB','#C58ABB','#B8901E','#D9B24A','#A9B0B8'],c:['#7C9BE0','#7C9BE0','#B8901E','#5DA9D6','#8CC6E8','#C8794A']}};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',');
+const swap=on=>{const p=PAL[mode()],from=on?p.n:p.c,to=on?p.c:p.n,hx={},rg={};
+  from.forEach((c,i)=>{if(hx[c.toLowerCase()])return;hx[c.toLowerCase()]=to[i];rg[rgb(c)]=rgb(to[i])});
+  const fix=v=>v&&v.replace(/#[0-9a-fA-F]{6}\b/g,m=>hx[m.toLowerCase()]||m).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,(m,a,b,c)=>{const k=a+','+b+','+c;return rg[k]?m.replace(k,rg[k]).replace(/\s/g,''):m});
+  document.querySelectorAll('main svg:not(.rs-cb svg) *').forEach(e=>{['fill','stroke','stop-color'].forEach(a=>{const v=e.getAttribute(a);if(v&&/#|rgb/.test(v)){const w=fix(v);if(w!==v)e.setAttribute(a,w)}});
+    const st=e.getAttribute('style');if(st&&/#|rgb/.test(st)){const w=fix(st);if(w!==st)e.setAttribute('style',w)}})};
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="var(--rs-cbdot1)"/><circle cx="15" cy="12" r="6" fill="var(--rs-cbdot2)" fill-opacity=".92"/></svg>';
+const isChart=p=>!p.matches('#sorter')&&[...p.querySelectorAll('svg,canvas')].some(s=>!s.closest('.rs-cb,button,.sp-badge,summary')&&s.getBoundingClientRect().width>=120);
+const set=on=>{const was=H.getAttribute('data-cb')==='1';if(on===was)return;swap(on);if(on)H.setAttribute('data-cb','1');else H.removeAttribute('data-cb');
+  try{localStorage.setItem('rs-cb',on?'1':'0')}catch(e){}
+  document.querySelectorAll('.rs-cb').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));
+  /* charts that read their colours when the theme changes redraw now, keeping their state */
+  const t=H.getAttribute('data-theme');H.setAttribute('data-theme',t||'auto');if(!t)H.removeAttribute('data-theme');later()};
+const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector(':scope > .rs-cb')||!isChart(p))return;
+  const b=document.createElement('button');b.type='button';b.className='rs-cb';b.setAttribute('aria-label','Color-blind-safe colors');b.title='Color-blind-safe colors';
+  b.setAttribute('aria-pressed',H.getAttribute('data-cb')==='1'?'true':'false');b.innerHTML=ICON;b.addEventListener('click',()=>set(H.getAttribute('data-cb')!=='1'));p.prepend(b)})};
+/* containers that page scripts build after load are tagged the same way as the ones in the page itself */
+const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
+  const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
+const go=()=>{tagLate();add();edges();new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+  document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges()},600)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});
+})();
+</script>
 </body>
 </html>
