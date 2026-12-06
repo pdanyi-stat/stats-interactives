@@ -1126,8 +1126,8 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     </div>
     <p class="p sonote" id="soNote"></p>
     <div id="soTok">
-      <svg class="sorter" id="soSvg" viewBox="0 0 340 200" role="img" aria-label="Voters sorted by their answer on higher taxes"></svg>
-      <p class="legend"><span><i class="tk o"></i>orange</span><span><i class="tk b"></i>blue</span><span><i class="tk sq"></i>square</span><span><i class="tk ci"></i>circle</span></p>
+      <svg class="sorter" id="soSvg" viewBox="0 0 340 200" role="img" aria-label="Voters sorted by their answer"></svg>
+      <p class="legend" id="soLeg"></p>
     </div>
     <div class="shares" id="soBars"></div>
     <div class="btnrow"><button type="button" id="soCtl" class="primary">Control for shape</button></div>
@@ -1571,14 +1571,23 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   // [color, shape, said yes, how many]. World 1 and World 3 share the same voters on purpose.
   const W1 = mk([['o', 'sq', 1, 10], ['o', 'sq', 0, 2], ['b', 'sq', 1, 5], ['b', 'sq', 0, 1], ['o', 'ci', 1, 1], ['o', 'ci', 0, 5], ['b', 'ci', 1, 2], ['b', 'ci', 0, 10]]);
   const W2 = mk([['o', 'sq', 1, 7], ['o', 'sq', 0, 2], ['b', 'sq', 1, 3], ['b', 'sq', 0, 6], ['o', 'ci', 1, 6], ['o', 'ci', 0, 3], ['b', 'ci', 1, 2], ['b', 'ci', 0, 7]]);
-  const WORLDS = { rival: W1, real: W2, step: W1 };
+  // The real cards sort every case too, as small dots. [class or degree, group, outcome, how many], counted from the course files
+  // (Titanic, first and third class; ANES 2024 voters, where one dot stands for four voters).
+  const TI = mk([['o', 'sq', 1, 139], ['o', 'sq', 0, 5], ['b', 'sq', 1, 106], ['b', 'sq', 0, 110], ['o', 'ci', 1, 61], ['o', 'ci', 0, 118], ['b', 'ci', 1, 75], ['b', 'ci', 0, 418]]);
+  const AN = mk([[941, 'o', 'sq', 1], [346, 'o', 'sq', 0], [502, 'b', 'sq', 1], [348, 'b', 'sq', 0], [345, 'o', 'ci', 1], [329, 'o', 'ci', 0], [338, 'b', 'ci', 1], [665, 'b', 'ci', 0]].map(([n, c, g, y]) => [c, g, y, Math.round(n / 4)]));
+  const WORLDS = { rival: W1, real: W2, step: W1, titanic: TI, anes: AN };
+  const DENSE = { titanic: 1, anes: 1 };
   let sc = 'rival', split = false, toks = [], geo = null, gid = 0;
-  const BX = [8, 174], BW = 158, P = 19, PER = 8, TOP = 22, KEYS = ['sq0', 'sq1', 'ci0', 'ci1'];
+  const BX = [8, 174], BW = 158, TOP = 22, KEYS = ['sq0', 'sq1', 'ci0', 'ci1'];
+  // token spacing: shapes for the made-up worlds, small dots for the real cards
+  const GRID = { big: { P: 19, PER: 8, pad: 10, end: 19 }, dot: { P: 5.2, PER: 29, pad: 5.5, end: 7.5 } };
+  const gr = () => GRID[DENSE[sc] ? 'dot' : 'big'];
   const order = (a, b) => (a.c === b.c ? (a.s === b.s ? 0 : a.s === 'sq' ? -1 : 1) : a.c === 'o' ? -1 : 1);
   // where every token and every bin goes. With the groups together, the square and circle bins of a column sit on top of each other as one bin.
   const layout = () => {
     const g = { b: {}, ly: [TOP + 12, TOP + 12], lo: [0, 0], h: 0 };
-    const place = (f, y) => { let rows = 1; [0, 1].forEach(ans => { const ts = toks.filter(t => f(t) && t.y === ans).sort(order); ts.forEach((t, i) => { t.x = BX[ans] + 10 + (i % PER) * P; t.yy = y + 10 + Math.floor(i / PER) * P; }); rows = Math.max(rows, Math.ceil(ts.length / PER)); }); return rows * P + 10; };
+    const { P, PER, pad, end } = gr();
+    const place = (f, y) => { let rows = 1; [0, 1].forEach(ans => { const ts = toks.filter(t => f(t) && t.y === ans).sort(order); ts.forEach((t, i) => { t.x = BX[ans] + pad + (i % PER) * P; t.yy = y + pad + Math.floor(i / PER) * P; }); rows = Math.max(rows, Math.ceil(ts.length / PER)); }); return (rows - 1) * P + pad + end; };
     if (!split) {
       const h = place(() => true, TOP);
       KEYS.forEach(k => { g.b[k] = [TOP, h]; });
@@ -1597,7 +1606,7 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   };
   const lerp = (a, b, p) => a + (b - a) * p;
   const lerpGeo = (A, B, p) => ({ b: Object.fromEntries(KEYS.map(k => [k, [lerp(A.b[k][0], B.b[k][0], p), lerp(A.b[k][1], B.b[k][1], p)]])), ly: [0, 1].map(i => lerp(A.ly[i], B.ly[i], p)), lo: [0, 1].map(i => lerp(A.lo[i], B.lo[i], p)), h: lerp(A.h, B.h, p) });
-  sv.innerHTML = `<g class="bg"><text x="${BX[0] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)">No to higher tax</text><text x="${BX[1] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)">Yes to higher tax</text>`
+  sv.innerHTML = `<g class="bg"><text class="bh" x="${BX[0] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)"></text><text class="bh" x="${BX[1] + BW / 2}" y="14" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-2)"></text>`
     + KEYS.map(k => `<rect data-b="${k}" x="${BX[+k[2]]}" width="${BW}" rx="8" fill="var(--page)" stroke="var(--line)"/>`).join('')
     + '<text class="sl" x="8" font-size="12.5" font-weight="700" fill="var(--ink)">Squares only</text><text class="sl" x="8" font-size="12.5" font-weight="700" fill="var(--ink)">Circles only</text></g><g class="tk"></g>';
   const applyGeo = g => {
@@ -1605,7 +1614,7 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
     $$('.sl', sv).forEach((s, i) => { s.setAttribute('y', g.ly[i].toFixed(1)); s.style.opacity = g.lo[i]; });
     sv.setAttribute('viewBox', `0 0 340 ${g.h.toFixed(1)}`);
   };
-  const tokSvg = t => t.s === 'sq' ? `<rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>` : `<circle r="7.4" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>`;
+  const tokSvg = t => t.d ? `<circle r="2.15" style="fill:var(--${t.c === 'o' ? 's2' : 's1-line'})"/>` : t.s === 'sq' ? `<rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>` : `<circle r="7.4" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>`;
   const mkTok = t => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mv'); g.innerHTML = tokSvg(t); $('.tk', sv).appendChild(g); t.el = g; t.fresh = true; };
   // tokens and bins move together; only the bins' size and the new section labels change, never a redraw
   const relayout = () => {
@@ -1616,12 +1625,14 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
     });
     later(() => toks.forEach(t => { if (t.fresh) { t.el.style.opacity = 1; t.fresh = false; } }));
     tween(650, p => { if (id === gid) applyGeo(lerpGeo(og, ng, p)); });
-    sv.setAttribute('aria-label', split ? 'Voters sorted by their answer, with squares and circles shown separately' : 'Voters sorted by their answer on higher taxes');
+    const C = card();
+    sv.setAttribute('aria-label', `${C.who} sorted into ${C.bins[0].toLowerCase()} and ${C.bins[1].toLowerCase()}` + (split ? `, with ${C.groups[0].toLowerCase()} and ${C.groups[1].toLowerCase()} shown separately` : ''));
     bars();
   };
   // a new world reuses every token it can, so tokens that are the same in both worlds stay still
   const setWorld = v => {
-    const pool = toks.slice(), next = WORLDS[v].map(t => ({ ...t }));
+    const d = !!DENSE[v], pool = toks.filter(o => !!o.d === d), gone = toks.filter(o => !!o.d !== d), next = WORLDS[v].map(t => ({ ...t, d }));
+    gone.forEach(o => { o.el.style.opacity = 0; setTimeout(() => o.el.remove(), RM.matches ? 0 : 450); });
     next.forEach(n => {
       let j = pool.findIndex(o => o.c === n.c && o.s === n.s && o.y === n.y);
       if (j < 0) j = pool.findIndex(o => o.c === n.c && o.s === n.s);
@@ -1630,6 +1641,10 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
     pool.forEach(o => { o.el.style.opacity = 0; setTimeout(() => o.el.remove(), RM.matches ? 0 : 450); });
     sc = v; toks = next;
     toks.forEach(t => { if (!t.el) mkTok(t); });
+    const C = card();
+    $$('.bh', sv).forEach((h, i) => { h.textContent = C.bins[i]; });
+    $$('.sl', sv).forEach((h, i) => { h.textContent = C.groups[i]; });
+    $('#soLeg').innerHTML = C.legend;
     relayout();
   };
   // share bars: when the groups split, the one pair of bars becomes two pairs, each starting from the all-voters length
@@ -1638,14 +1653,14 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   const REAL = {
     titanic: { all: [.6192, .2553], A: [.9653, .4907], B: [.3408, .1521] },
     anes: { all: [.6558, .4533], A: [.7312, .5906], B: [.5119, .337] } };
-  const WORLD_CARD = { names: ['Orange voters', 'Blue voters'], groups: ['Squares only', 'Circles only'], all: 'All voters', ctl: 'Control for shape', shn: 'Each bar fills with the share of that color who said yes.',
+  const WORLD_CARD = { who: 'Voters', bins: ['No to higher tax', 'Yes to higher tax'], legend: '<span><i class="tk o"></i>orange</span><span><i class="tk b"></i>blue</span><span><i class="tk sq"></i>square</span><span><i class="tk ci"></i>circle</span>', names: ['Orange voters', 'Blue voters'], groups: ['Squares only', 'Circles only'], all: 'All voters', ctl: 'Control for shape', shn: 'Each bar fills with the share of that color who said yes.',
     note: 'Each token is a voter who was asked about a proposal for higher taxes. Its color is the independent variable (the potential cause), so orange and blue are the two groups we compare. Its place in the bins is the dependent variable (the outcome), which is whether the voter said no or yes to higher taxes. Its shape, circle or square, is a possible rival explanation. Look at the overall pattern, and then control for shape.' };
   const CARDS = {
-    titanic: { names: ['First class', 'Third class'], groups: ['Women only', 'Men only'], all: 'All passengers', ctl: 'Control for sex', shn: 'Each bar fills with the share of that class who survived.',
+    titanic: { who: 'Passengers', bins: ['Died', 'Survived'], legend: '<span><i class="tk o"></i>first class</span><span><i class="tk b"></i>third class</span><span>Each dot is one passenger.</span>', names: ['First class', 'Third class'], groups: ['Women only', 'Men only'], all: 'All passengers', ctl: 'Control for sex', shn: 'Each bar fills with the share of that class who survived.',
       note: 'Here the cases are passengers on the Titanic. Class is the possible cause, with first class in orange and third class in blue, and second class left out so there are two groups. The outcome is whether the passenger survived. Sex is a possible rival explanation, because first class carried a larger share of women than third class did, and women survived far more often than men.',
       say0: '<p>First-class passengers survived far more often than third-class passengers. Since first class also carried more women, <b>control for sex</b> to see whether class still matters among women alone and among men alone.</p>',
       say1: '<p>Among women, first-class passengers still survived far more often than third-class passengers, and the same is true among men, though the gap is smaller for men. <b>The class relationship survives the control for sex.</b></p>' },
-    anes: { names: ['College degree', 'No degree'], groups: ['City or suburb', 'Small town or country'], all: 'All voters', ctl: 'Control for place', shn: 'Each bar fills with the share of that group who voted for Harris rather than Trump.',
+    anes: { who: 'Voters', bins: ['Voted for Trump', 'Voted for Harris'], legend: '<span><i class="tk o"></i>college degree</span><span><i class="tk b"></i>no degree</span><span>Each dot stands for four voters.</span>', names: ['College degree', 'No degree'], groups: ['City or suburb', 'Small town or country'], all: 'All voters', ctl: 'Control for place', shn: 'Each bar fills with the share of that group who voted for Harris rather than Trump.',
       note: 'Here the cases are 2024 voters in the American National Election Studies. A college degree is the possible cause, with graduates in orange and everyone else in blue. The outcome is a vote for Harris rather than Trump. Place is a possible rival explanation, because graduates more often think of themselves as city or suburban people, and city and suburban people voted for Harris more often than small-town and country people did.',
       say0: '<p>Voters with a college degree voted for Harris more often than voters without one. Since graduates also lean toward cities and suburbs, <b>control for place</b> to see whether education still matters within each kind of place.</p>',
       say1: '<p>Among city and suburban people, graduates still voted for Harris more often than voters without a degree, and the same is true among small-town and country people. <b>The education relationship survives the control for place.</b></p>' } };
@@ -1706,11 +1721,9 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   tabs.forEach(b => b.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     split = false; const v = b.dataset.sc;
-    if (v in CARDS) { sc = v; $('#soTok').hidden = true; bars(); }
-    else { $('#soTok').hidden = false; setWorld(v); }
-    sync();
+    setWorld(v); sync();
   }));
-  btn.addEventListener('click', () => { split = !split; if (isReal()) bars(); else relayout(); sync(); });
+  btn.addEventListener('click', () => { split = !split; relayout(); sync(); });
   setWorld('rival'); sync();
 })();
 
