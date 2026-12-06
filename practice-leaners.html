@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="rs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -471,7 +471,7 @@ function pSent(p,what,h0){
   const pr=p<0.0005?p:Math.round(p*1000)/1000; // word the p that is printed
   let s=`Sig. = ${shown}${p<0.0005?', which is rounded: read it as p &lt; .001 (fewer than 1 in 1,000)':''}. H₀: ${h0}. If H₀ were true, ${what} would turn up ${pq(pr)}. `;
   s+=p<0.05?'That is below .05, so we <b>reject H₀</b>.':'That is not below .05, so we <b>fail to reject H₀</b>. That is not evidence of no effect, only a sign that there is not enough evidence of one.';
-  return s+' Sig. is not the probability that H₀ is true. <a href="8-difference-in-means.html#pvalue">Reading p-values →</a>';
+  return s+' Sig. is not the probability that H₀ is true. <a href="8-difference-in-means.html#pvalue">Reading p-values</a>';
 }
 const fe=v=>Math.abs(v)<0.01&&v!==0?lead(v.toPrecision(3)):F(v,3); // more digits for tiny values in explanations
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -987,13 +987,109 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
 .tapnote{display:block;margin:8px 0 0;padding:10px 12px;border-radius:8px;border:1px solid #E8B64A;background:color-mix(in srgb,#FBE3A6 35%,var(--surface));color:var(--ink);font-size:15px;line-height:1.5}
 .tapnote a{color:var(--mci);font-weight:600}
 </style>
-<style id="a11y">.track .val{color:var(--surface)!important;background:color-mix(in srgb,var(--ink) 84%,transparent);padding:0 6px;border-radius:3px;top:2px!important;line-height:18px!important;text-shadow:none!important}.pcard.ghost{opacity:1!important}.tapnote a{color:inherit!important}.tlrow button:not(.on){opacity:1!important;color:var(--muted)!important;border-style:dashed}.tlrow button:not(.on) b{color:var(--muted)!important}.line.dim{opacity:1!important}.line.dim,.line.dim *{color:var(--muted)!important}.guess.dem{color:#0b0d10!important}.modal .p{color:var(--ink)!important}.st.live{background:color-mix(in srgb,var(--live) 84%,#000)!important}.st.good{background:color-mix(in srgb,var(--good) 88%,#000)!important}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) :is(.steady em){color:#2c6b1f!important}}:root[data-theme=light] :is(.steady em){color:#2c6b1f!important}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) :is(.pcard .nums,.pcard .seg button:not([aria-pressed=true]),.pcard .bq){color:#4f5357!important}}:root[data-theme=light] :is(.pcard .nums,.pcard .seg button:not([aria-pressed=true]),.pcard .bq){color:#4f5357!important}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.srow.live .cell small,.srow .cell small){color:#b4b8bd!important}}:root[data-theme=dark] :is(.srow.live .cell small,.srow .cell small){color:#b4b8bd!important}.tapnote a{color:inherit;text-decoration:underline}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) main .part .kick{color:color-mix(in srgb,var(--mci,var(--accent-ink)) 78%,#fff)!important}}:root[data-theme=dark] main .part .kick{color:color-mix(in srgb,var(--mci,var(--accent-ink)) 78%,#fff)!important}</style><style id="eyebrows">.kick.kick.kick,.kicker.kicker.kicker,span[class="tag"].tag.tag,p.dz.dz.dz,p.mk.mk.mk,.eyeb.eyeb.eyeb{text-transform:none!important;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important}</style></head>
+<style id="a11y">.track .val{color:var(--surface)!important;background:color-mix(in srgb,var(--ink) 84%,transparent);padding:0 6px;border-radius:3px;top:2px!important;line-height:18px!important;text-shadow:none!important}.pcard.ghost{opacity:1!important}.tapnote a{color:inherit!important}.tlrow button:not(.on){opacity:1!important;color:var(--muted)!important;border-style:dashed}.tlrow button:not(.on) b{color:var(--muted)!important}.line.dim{opacity:1!important}.line.dim,.line.dim *{color:var(--muted)!important}.guess.dem{color:#0b0d10!important}.modal .p{color:var(--ink)!important}.st.live{background:color-mix(in srgb,var(--live) 84%,#000)!important}.st.good{background:color-mix(in srgb,var(--good) 88%,#000)!important}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) :is(.steady em){color:#2c6b1f!important}}:root[data-theme=light] :is(.steady em){color:#2c6b1f!important}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) :is(.pcard .nums,.pcard .seg button:not([aria-pressed=true]),.pcard .bq){color:#4f5357!important}}:root[data-theme=light] :is(.pcard .nums,.pcard .seg button:not([aria-pressed=true]),.pcard .bq){color:#4f5357!important}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.srow.live .cell small,.srow .cell small){color:#b4b8bd!important}}:root[data-theme=dark] :is(.srow.live .cell small,.srow .cell small){color:#b4b8bd!important}.tapnote a{color:inherit;text-decoration:underline}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) main .part .kick{color:color-mix(in srgb,var(--mci,var(--accent-ink)) 78%,#fff)!important}}:root[data-theme=dark] main .part .kick{color:color-mix(in srgb,var(--mci,var(--accent-ink)) 78%,#fff)!important}</style><style id="eyebrows">.kick.kick.kick,.kicker.kicker.kicker,span[class="tag"].tag.tag,p.dz.dz.dz,p.mk.mk.mk,.eyeb.eyeb.eyeb{text-transform:none!important;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important}</style><style id="restylecss">
+/* ===== shared values: change the restyle here ===== */
+:root.rs{
+  --rs-page:#D8DEE5; --rs-panel:#FFFFFF; --rs-edge:rgba(22,25,28,.22); --rs-pad:14px 16px; --rs-cut:12px; --rs-cut-in:11.6px; --rs-cut-sm:6px;
+  --rs-muted:#555A60; --rs-msg:#EEF1F4; --rs-btn:#EEF1F4; --rs-ui:#1D6B68; --rs-ui-text:#FFFFFF; --rs-try:color-mix(in srgb,var(--mci,#2F353B) 82%,#000); --rs-gap:28px;
+  --rs-teal:#3FA9A6; --rs-teal-ink:#1D6B68; --rs-plum:#6B3463; --rs-mustard:#B8901E; --rs-mustard-ink:#7A5F12; --rs-charcoal:#2F353B;
+  --rs-navy:#234684; --rs-sky:#5DA9D6; --rs-sky-ink:#2C6F98; --rs-rust:#7A3B10;
+  --rs-on-s1:#0B0D10; --rs-on-s2:#FFFFFF; --rs-on-mc:var(--surface);
+  --rs-c3:var(--rs-mustard); --rs-c3-ink:var(--rs-mustard-ink); --rs-c4:var(--rs-charcoal);
+  --rs-cbdot1:#3FA9A6; --rs-cbdot2:#B8901E; --rs-kick:color-mix(in srgb,var(--mci,#2F353B) 72%,#000); --rs-srclink:var(--rs-kick);
+  --page:var(--rs-page); --surface:var(--rs-panel); --muted:var(--rs-muted);
+  --s1:var(--rs-teal); --s1-line:var(--rs-teal); --s1-ink:var(--rs-teal-ink); --s1-edge:transparent; --s2:var(--rs-plum); --s2-ink:var(--rs-plum);
+}
+/* color-blind setting: navy and mustard, then sky and rust */
+:root.rs.rs[data-cb="1"]{ --rs-on-s1:#FFFFFF; --rs-on-s2:#0B0D10; --s1:var(--rs-navy); --s1-line:var(--rs-navy); --s1-ink:var(--rs-navy); --s2:var(--rs-mustard); --s2-ink:var(--rs-mustard-ink);
+  --rs-c3:var(--rs-sky); --rs-c3-ink:var(--rs-sky-ink); --rs-c4:var(--rs-rust) }
+/* dark slate. The two-series and four-series colors keep their hues, lightened where the dark page needs it. */
+@media (prefers-color-scheme:dark){ :root.rs.rs:not([data-theme="light"]){
+  --rs-page:#161B21; --rs-panel:#1E252C; --rs-edge:rgba(255,255,255,.17); --rs-muted:#A3ACB5; --rs-msg:#262E36; --rs-btn:#262E36; --rs-ui:#3FA9A6; --rs-ui-text:#0B0D10;
+  --rs-teal-ink:#6FCFCB; --rs-plum:#C58ABB; --rs-mustard-ink:#D9B24A; --rs-charcoal:#A9B0B8; --rs-navy:#7C9BE0; --rs-sky-ink:#8CC6E8; --rs-rust:#C8794A; --rs-try:color-mix(in srgb,var(--mc,#2F353B) 30%,#10151A); --rs-kick:color-mix(in srgb,var(--mc,#9AA3AD) 45%,#fff); --rs-srclink:color-mix(in srgb,var(--mc,#9AA3AD) 40%,#fff); --rs-on-s1:#0B0D10; --rs-on-s2:#0B0D10; --rs-on-mc:#0B0D10 } }
+:root.rs.rs[data-theme="dark"]{ --rs-page:#161B21; --rs-panel:#1E252C; --rs-edge:rgba(255,255,255,.17); --rs-muted:#A3ACB5; --rs-msg:#262E36; --rs-btn:#262E36; --rs-ui:#3FA9A6; --rs-ui-text:#0B0D10;
+  --rs-teal-ink:#6FCFCB; --rs-plum:#C58ABB; --rs-mustard-ink:#D9B24A; --rs-charcoal:#A9B0B8; --rs-navy:#7C9BE0; --rs-sky-ink:#8CC6E8; --rs-rust:#C8794A; --rs-try:color-mix(in srgb,var(--mc,#2F353B) 30%,#10151A); --rs-kick:color-mix(in srgb,var(--mc,#9AA3AD) 45%,#fff); --rs-srclink:color-mix(in srgb,var(--mc,#9AA3AD) 40%,#fff); --rs-on-s1:#0B0D10; --rs-on-s2:#0B0D10; --rs-on-mc:#0B0D10 }
+:root.rs{ --rs-chamfer:polygon(var(--rs-cut) 0,100% 0,100% calc(100% - var(--rs-cut)),calc(100% - var(--rs-cut)) 100%,0 100%,0 var(--rs-cut));
+  --rs-chamfer-in:polygon(var(--rs-cut-in) 0,100% 0,100% calc(100% - var(--rs-cut-in)),calc(100% - var(--rs-cut-in)) 100%,0 100%,0 var(--rs-cut-in));
+  --rs-chamfer-sm:polygon(var(--rs-cut-sm) 0,100% 0,100% calc(100% - var(--rs-cut-sm)),calc(100% - var(--rs-cut-sm)) 100%,0 100%,0 var(--rs-cut-sm)) }
+
+/* the shape sorter: a voter's color is the variable itself, so it stays orange and blue in every setting */
+html.rs #sorter{--s1:#004C97;--s1-line:#004C97;--s1-ink:#004C97;--s1-edge:transparent;--s2:#C25E00;--s2-ink:#9A4A00}
+@media (prefers-color-scheme:dark){html.rs:not([data-theme="light"]) #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}}
+html.rs[data-theme="dark"] #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}
+
+/* ===== 1. page ===== */
+html.rs body{background:var(--rs-page)}
+
+/* ===== 2. header: body font, normal case, one button style, solid ===== */
+html.rs .topnav.rv{background:var(--rs-page)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.rs .topnav.rv .brand .dot{display:none!important}
+html.rs .topnav.rv :is(.pill,.pv-top),html.rs .topnav.rv .pill.f{background:transparent!important;color:var(--ink)!important;border:1px solid var(--rs-edge)!important;
+  font:500 14px/1 var(--font-body)!important;letter-spacing:normal!important;text-transform:none!important;min-height:36px;padding:0 13px!important}
+html.rs .topnav.rv :is(.pill,.pv-top):hover{background:var(--rs-btn)!important}
+
+/* ===== 3. boxes ===== */
+html.rs :is(.rs-p),html.rs :is(.rs-t){position:relative;isolation:isolate;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:var(--rs-pad)!important}
+html.rs :is(.rs-p)::before,html.rs :is(.rs-t)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rs-edge);clip-path:var(--rs-chamfer);pointer-events:none}
+html.rs :is(.rs-p)::after,html.rs :is(.rs-t)::after{content:"";position:absolute;inset:1px;z-index:-1;background:var(--rs-panel);clip-path:var(--rs-chamfer-in);pointer-events:none}
+/* Try this: the page's book color, dark shade, white text. What sits inside reads as it would in dark mode. */
+html.rs :is(.rs-t)::before,html.rs :is(.rs-t)::after{background:var(--rs-try)}
+html.rs :is(.rs-t){color:#fff;--ink:#FFFFFF;--ink-2:#E9EDF0;--muted:#D3DAE0;--accent:#CFE4FF;--accent-ink:#CFE4FF;--line:rgba(255,255,255,.28);--grid:rgba(255,255,255,.16);--axis:rgba(255,255,255,.45);
+  --surface:color-mix(in srgb,var(--rs-try) 80%,#000);--rs-panel:transparent;--rs-msg:rgba(255,255,255,.1);--rs-btn:rgba(255,255,255,.12);--rs-edge:rgba(255,255,255,.4);--code-bg:rgba(255,255,255,.12)}
+html.rs :is(.rs-t) :is(h2,h3,h4,li,p,summary,strong,b,label,span:not(.tag)){color:inherit}
+html.rs :is(.rs-t) :is(a,button.linkish){color:#fff!important}
+html.rs :is(p.kicker,p.kick,p.kick span:not(.lpmflag)){color:var(--rs-kick)!important}
+html.rs footer.src a{color:var(--rs-srclink)}
+/* case selection's design tags keep white text on their own blue and purple */
+html.rs .dz.mds{color:#fff!important}
+@media (prefers-color-scheme:dark){html.rs:not([data-theme="light"]) .dz{color:#fff!important}}
+html.rs[data-theme="dark"] .dz{color:#fff!important}
+html.rs :is(details.rvd .in,.jumpto,.tapnote) a{color:var(--rs-kick)}
+html.rs :is(.rs-n,section.part,section.dcard.wwl,div.box,div.compabout,div.ecall,.hypbox > div,details#lpmd,details.tryit,details.whynull,details.spss,details.stata-wrap,details.zflap,details.znest,details.ring,details#whatline,details.flx,details.more,div.agewrap,#tally > div,.errstats > div,.dshift > div,div.pzchart,div.pzstat,blockquote,.pzex,dl.codes,div.eq,div.filled,div.dgwrap,div.ex,div.mean,div.med,div.steady,div.sc3c,#gwalk div.d,.stat > div,.counts > div,.idea > div,div.howto,div.votesnote,p.byhand,p.qwd,p.claim,p.op,p.pnote,div.card,div.calc,div.claim,div.ci-call.amber,div.ci-call:not([id]),div.cs-call.amber,div.cs-call:not([id]),div.outp,details.steps,p.lead,p.rec,.layouts > div,.hsdef > div,p.bkey,p.rq,div.guide,ul.reveal,.wrap > p:not([class]),p.draft,p.rsdraft,p.support,section[id^="sec-lambda-with"],section[id^="sec-gamma-with"],section[id^="sec-with-real"]){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+html.rs :is(.rs-n,section.part,section.dcard.wwl,div.box,div.compabout,div.ecall,.hypbox > div,details#lpmd,details.tryit,details.whynull,details.spss,details.stata-wrap,details.zflap,details.znest,details.ring,details#whatline,details.flx,details.more,div.agewrap,#tally > div,.errstats > div,.dshift > div,div.pzchart,div.pzstat,blockquote,.pzex,dl.codes,div.eq,div.filled,div.dgwrap,div.ex,div.mean,div.med,div.steady,div.sc3c,#gwalk div.d,.stat > div,.counts > div,.idea > div,div.howto,div.votesnote,p.byhand,p.qwd,p.claim,p.op,p.pnote,div.card,div.calc,div.claim,div.ci-call.amber,div.ci-call:not([id]),div.cs-call.amber,div.cs-call:not([id]),div.outp,details.steps,p.lead,p.rec,.layouts > div,.hsdef > div,p.bkey,p.rq,div.guide,ul.reveal,.wrap > p:not([class]),p.draft,p.rsdraft,p.support,section[id^="sec-lambda-with"],section[id^="sec-gamma-with"],section[id^="sec-with-real"]){padding-left:0!important;padding-right:0!important}
+html.rs :is(.rs-p,.rs-t) :is(div.box,div.eq,div.filled,div.ex,div.dgwrap,dl.codes,div.claim,div.card,.idea > div,.stat > div,.counts > div){padding:0!important}
+/* inside a panel, set-aside blocks are separated by one thin divider instead of a frame */
+html.rs :is(.rs-p) :is(details.spss,details.stata-wrap,details.whynull,div.box + div.box,section.card){border-top:1px solid var(--rs-edge)!important;padding-top:10px!important;margin-top:10px}
+html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox),html.rs :is(p.say2,p.verdict,p.flag,p.sp-exp,div.fbk,div.ci-call[id]:not(.amber),p.say.dverdict,div.gapnote,div.cbnote,p.jbback,div.trk,#ceSay,div.cocard,div.bhout,div.oout,div.overd,div.jbcall,div.cs-call[id]:not(.amber),p.explain,div.qstr,p.qchk){border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 12px!important}
+html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox):not(:is(.good,.bad,.ok,.no,.wrong,.right,.warn,.amber)){background:var(--rs-msg)!important}
+html.rs .stata-wrap pre.stata{border-radius:0}
+html.rs section.amberbox > .tag{position:static!important;display:inline-block;margin:0 0 8px;transform:none!important}
+
+/* ===== 4. chamfered corners, top-left and bottom-right only: 6px on controls, with the edge redrawn across each cut (scripted colour), and an inset focus ring ===== */
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard){border-radius:0!important;clip-path:var(--rs-chamfer-sm)}
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard).rs-cn{background-image:linear-gradient(to bottom right,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0),
+  linear-gradient(to top left,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0)!important;
+  background-position:0 0,100% 100%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+html.rs .seg label,html.rs .seg span{border-radius:0!important}
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard):focus-visible,html.rs .seg:focus-within{outline:2px solid currentColor!important;outline-offset:-4px!important}
+html.rs .seg input:focus-visible + label{outline:2px solid currentColor!important;outline-offset:-4px!important}
+html.rs :is(button,select,.seg):not(.skwrap *):not(.drawer *){--page:var(--rs-btn)}
+/* pressed and primary controls use the interface teal, not the chart color, so white text stays readable */
+:root.rs.rs :is(button.primary,button[aria-pressed="true"]:not(.dsbtn):not(.rs-cb),[role="radio"][aria-checked="true"],.seg input[type=radio]:checked+label,[role="radiogroup"] input[type=radio]:checked+label,.xt .cards button[aria-pressed="true"]):not(.skwrap *){
+  background:var(--rs-ui)!important;color:var(--rs-ui-text)!important;border-color:var(--rs-ui)!important;box-shadow:none!important}
+
+/* ===== 5. color-blind switch: the same 24px icon button on every chart panel ===== */
+html.rs .rs-cb{position:absolute;top:-12px;right:18px;z-index:2;width:24px;height:24px;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;
+  border:1px solid var(--rs-edge);background:var(--rs-panel);color:var(--ink);clip-path:var(--rs-chamfer-sm)}
+html.rs .rs-cb svg{width:18px;height:18px;display:block}
+html.rs .rs-cb[aria-pressed="true"]{border-color:var(--ink);background:var(--rs-btn)}
+html.rs .rs-cb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+
+
+/* ===== 7. labels in the body font, normal case, no letter spacing ===== */
+html.rs :is(.topnav.rv,.topnav.rv .pill,.topnav.rv .pv-top,.mast .mhd:not(.sh),.sitestrip .tab,.chips span,.sn .snc,.pager .k,.hypbox .k,.fighead .step,.compabout dt,.toc a span,.sp-badge,p.lab2,p.phk,th.axc,.axr span,[role=columnheader],p.src1,p.hist-means,p.mk){font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:normal!important}
+html.rs .pager .k{font-size:13px!important}
+html.rs .sitestrip .tab[aria-current]{font-size:12px}
+html.rs .mast .mhd:not(.sh){font-size:13px}
+@media (prefers-reduced-motion:reduce){html.rs .rs-cb{transition:none}}
+
+:root.rs.rs{--c1:var(--s1);--c2:var(--s2);--c3:var(--rs-c3);--c3-ink:var(--rs-c3-ink);--c4:var(--rs-c4)}</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script></head>
 <body>
 <nav class="topnav rv" aria-label="Site navigation"><a class="brand" href="index.html"><span class="dot"></span><span class="long">Intro to Political Science Research Methods</span><span class="short">Research methods</span></a><a class="pill ghost" href="index.html">← All modules</a><a class="pill f" href="practice-news-deserts.html" aria-label="Next: Do news deserts vote less?">Next →</a></nav>
-<header class="mast rv"><div class="wrap"><div class="mhd"><a href="index.html">All modules</a><span>Practice 6 of 8</span></div><nav class="sitestrip" aria-label="All modules"><a class="tab" href="hypotheses-and-variables.html" style="--c:#e5cfa1;--k:#1b1813" title="Hypotheses and variables"><span>Start</span></a><a class="tab" href="1-problems-of-causation.html" style="--c:#cd717d;--k:#1b1813" title="Problems of causation"><span>1</span></a><a class="tab" href="2-levels-and-central-tendency.html" style="--c:#cdaf47;--k:#1b1813" title="Levels of measurement and central tendency"><span>2</span></a><a class="tab" href="3-skew-and-kurtosis.html" style="--c:#c66933;--k:#1b1813" title="Skew and kurtosis"><span>3</span></a><a class="tab" href="4-dispersion.html" style="--c:#4e976f;--k:#1b1813" title="Measures of dispersion"><span>4</span></a><a class="tab" href="crosstabs.html" style="--c:#67c0b9;--k:#1b1813" title="Crosstabs"><span>4b</span></a><a class="tab" href="5-pre-measures.html" style="--c:#6587b1;--k:#1b1813" title="PRE measures: lambda, gamma, r²"><span>5</span></a><a class="tab" href="6-sampling-distributions.html" style="--c:#b34e43;--k:#f8f5ec" title="Sampling distributions"><span>6</span></a><a class="tab" href="7-confidence-intervals.html" style="--c:#9875a6;--k:#1b1813" title="Confidence intervals"><span>7</span></a><a class="tab" href="8-difference-in-means.html" style="--c:#149a9f;--k:#1b1813" title="Difference in means"><span>8</span></a><a class="tab" href="9-bivariate-regression.html" style="--c:#c593a7;--k:#1b1813" title="Bivariate regression"><span>9</span></a><a class="tab" href="9b-partisans-and-the-first-lady.html" style="--c:#beac93;--k:#1b1813" title="Partisans and the First Lady"><span>9b</span></a><a class="tab" href="10-multiple-regression.html" style="--c:#234684;--k:#f8f5ec" title="Multiple regression"><span>10</span></a><a class="tab" href="causal-inference.html" style="--c:#802b26;--k:#f8f5ec" title="The fundamental problem of causal inference"><span>10b</span></a><a class="tab" href="11-dummy-variables.html" style="--c:#808f3e;--k:#1b1813" title="Dummy variables"><span>11</span></a><a class="tab" href="visualizing-data.html" style="--c:#704759;--k:#f8f5ec" title="Visualizing data"><span>Viz</span></a><a class="tab" href="practice-direction.html" style="--c:#936251;--k:#f8f5ec" title="Which way does it run?"><span>P1</span></a><a class="tab" href="practice-airports.html" style="--c:#183951;--k:#f8f5ec" title="Don&#x27;t Get Left Behind: Who Got America&#x27;s First Airports?"><span>P2</span></a><a class="tab" href="practice-titanic.html" style="--c:#577076;--k:#f8f5ec" title="Who survived the Titanic?"><span>P3</span></a><a class="tab" href="practice-waiting.html" style="--c:#6b7145;--k:#f8f5ec" title="Who waited in line to vote?"><span>P4</span></a><a class="tab" href="practice-services.html" style="--c:#654e24;--k:#f8f5ec" title="Who wants the government to do more?"><span>P5</span></a><a class="tab" href="practice-leaners.html" style="--c:#b4bea8;--k:#1b1813" title="Are leaners partisans?" aria-current="page"><span>P6 · Closet partisans?</span></a><a class="tab" href="practice-news-deserts.html" style="--c:#a2472b;--k:#f8f5ec" title="Do news deserts vote less?"><span>P7</span></a><a class="tab" href="practice-published-tables.html" style="--c:#938652;--k:#1b1813" title="What would it look like published?"><span>P8</span></a><a class="tab gild" href="exam-prep.html" style="--c:#C9A245;--k:#2a1c05" title="Exam prep"><span>Exam</span></a><a class="tab" href="case-selection.html" style="--c:#835a5e;--k:#f8f5ec" title="Choosing cases to compare"><span>Cases</span></a><a class="tab" href="research-questions.html" style="--c:#163431;--k:#f8f5ec" title="Asking research questions"><span>Ask</span></a><a class="tab" href="lit-search.html" style="--c:#38484f;--k:#f8f5ec" title="Finding the scholarly debate"><span>Find</span></a><a class="tab" href="lit-review.html" style="--c:#2a3527;--k:#f8f5ec" title="Organizing a literature review"><span>Review</span></a><a class="tab" href="paper-structure.html" style="--c:#091737;--k:#f8f5ec" title="Anatomy of a research paper"><span>Paper</span></a></nav><div class="mtitle"><div><p class="kicker">Practice</p><h1>Are leaners <span class="uw">partisans?<svg class="uln" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.00,5.83L5.14,5.61L7.27,5.75L9.41,5.86L11.55,5.90L13.68,5.84L15.82,5.68L17.95,5.44L20.09,5.12L22.23,4.75L24.36,4.35L26.50,3.97L28.64,3.62L30.77,3.34L32.91,3.16L35.05,3.08L37.18,3.11L39.32,3.26L41.45,3.52L43.59,3.86L45.73,4.26L47.86,4.69L50.00,5.12L52.14,5.51L54.27,5.84L56.41,6.09L58.55,6.23L60.68,6.27L62.82,6.19L64.95,6.01L67.09,5.74L69.23,5.42L71.36,5.07L73.50,4.73L75.64,4.42L77.77,4.18L79.91,4.02L82.05,3.97L84.18,4.04L86.32,4.22L88.45,4.50L90.59,4.86L92.73,5.29L94.86,5.75L97.00,6.23L97.00,7.03L94.86,6.71L92.73,6.36L90.59,6.04L88.45,5.77L86.32,5.58L84.18,5.49L82.05,5.52L79.91,5.65L77.77,5.89L75.64,6.22L73.50,6.60L71.36,7.03L69.23,7.45L67.09,7.85L64.95,8.18L62.82,8.44L60.68,8.58L58.55,8.62L56.41,8.54L54.27,8.36L52.14,8.09L50.00,7.75L47.86,7.37L45.73,7.00L43.59,6.64L41.45,6.35L39.32,6.13L37.18,6.02L35.05,6.02L32.91,6.12L30.77,6.33L28.64,6.62L26.50,6.97L24.36,7.35L22.23,7.73L20.09,8.07L17.95,8.35L15.82,8.54L13.68,8.61L11.55,8.56L9.41,8.37L7.27,8.05L5.14,7.59L3.00,6.63Z" stroke-linejoin="round" stroke-width="1.1"/></svg></span></h1></div><p class="dek">About a third of Americans call themselves independents when they are first asked about their party, but most of them then say they lean toward one. This page applies every technique from Modules 2–11 to one question about those leaners, which is whether they feel about the parties like independents or like partisans. The data come from the 2024 American National Election Study, and each step links back to its full module if you need a refresher.</p></div><div class="mhd sh"><span class="rt"><span class="cnt">12 sections</span><button type="button" class="shnav prev" aria-label="Scroll the shelf left" hidden>←</button><button type="button" class="shnav swipehint next" aria-label="Scroll the shelf right"><span class="tch">Swipe</span><span class="msm">Scroll</span> →</button></span></div><nav class="shelf2" aria-label="Sections on this page"><div class="gbox" style="min-width:174px"><p class="gl">Describe</p><div class="gbooks"><a class="bk cloth" style="--c:#f2eac5;--k:#1b1813;--band:#d3b93d;--h:93%;--w:76px;--fs:17px;--pfs:8.5px" href="#dataH" aria-label="The data"><span class="bands t"></span><span class="plate">Data</span><span class="ti">The data</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#bdc6b2;--k:#1b1813;--band:#768663;--h:100%;--w:76px;--fs:12px" href="#s1" aria-label="Step 1: Describe the respondents"><span class="bands t"></span><span class="plate">1</span><span class="ti">Describe the respondents</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#b4bea8;--k:#1b1813;--band:#707f5f;--h:90%;--w:72px;--fs:15px" href="#s4" aria-label="Step 2: Lambda and gamma"><span class="bands t"></span><span class="plate">2</span><span class="ti">Lambda and gamma</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:342px"><p class="gl">Inference</p><div class="gbooks"><a class="bk cloth din" style="--c:#c7cfbf;--k:#1b1813;--band:#7b8d6a;--h:90%;--w:84px;--fs:11px" href="#s2" aria-label="Step 3: Sample the respondents"><span class="bands t"></span><span class="plate">3</span><span class="ti">Sample the respondents</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#7f8f6b;--k:#1b1813;--band:#4f5942;--h:100%;--w:80px;--fs:17px" href="#s3" aria-label="Step 4: A CI by hand"><span class="bands t"></span><span class="plate">4</span><span class="ti">A CI by hand</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#b8c1ac;--k:#1b1813;--band:#738261;--h:96%;--w:76px;--fs:15px" href="#s5" aria-label="Step 5: Difference in means"><span class="bands t"></span><span class="plate">5</span><span class="ti">Difference in means</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk face" style="--c:#e7b282;--k:#1b1813;--ink:#1b1813;--h:100%;flex-basis:196px" href="#f5b" aria-label="Step 5b: Who rates them farthest apart?"><span class="fn">STEP 5b</span><span class="ft">Who rates them farthest apart?</span><span class="fs2">mean by group</span><svg class="cov" viewBox="0 0 170 124" aria-hidden="true"><g fill="var(--ink)" opacity=".88"><circle cx="20.0" cy="100.0" r="3.2"/><circle cx="20.0" cy="90.0" r="3.2"/><circle cx="20.0" cy="80.0" r="3.2"/><circle cx="20.0" cy="70.0" r="3.2"/><circle cx="20.0" cy="60.0" r="3.2"/><circle cx="20.0" cy="50.0" r="3.2"/><circle cx="20.0" cy="40.0" r="3.2"/><circle cx="42.0" cy="100.0" r="3.2"/><circle cx="42.0" cy="90.0" r="3.2"/><circle cx="42.0" cy="80.0" r="3.2"/><circle cx="42.0" cy="70.0" r="3.2"/><circle cx="42.0" cy="60.0" r="3.2"/><circle cx="64.0" cy="100.0" r="3.2"/><circle cx="61.8" cy="90.0" r="3.2"/><circle cx="59.6" cy="80.0" r="3.2"/><circle cx="57.4" cy="70.0" r="3.2"/><circle cx="55.2" cy="60.0" r="3.2"/><circle cx="86.0" cy="100.0" r="3.2" opacity=".55"/><circle cx="86.0" cy="90.0" r="3.2" opacity=".55"/><circle cx="108.0" cy="100.0" r="3.2"/><circle cx="110.2" cy="90.0" r="3.2"/><circle cx="112.4" cy="80.0" r="3.2"/><circle cx="114.6" cy="70.0" r="3.2"/><circle cx="116.8" cy="60.0" r="3.2"/><circle cx="130.0" cy="100.0" r="3.2"/><circle cx="130.0" cy="90.0" r="3.2"/><circle cx="130.0" cy="80.0" r="3.2"/><circle cx="130.0" cy="70.0" r="3.2"/><circle cx="130.0" cy="60.0" r="3.2"/><circle cx="152.0" cy="100.0" r="3.2"/><circle cx="152.0" cy="90.0" r="3.2"/><circle cx="152.0" cy="80.0" r="3.2"/><circle cx="152.0" cy="70.0" r="3.2"/><circle cx="152.0" cy="60.0" r="3.2"/><circle cx="152.0" cy="50.0" r="3.2"/><circle cx="152.0" cy="40.0" r="3.2"/><line x1="8.0" y1="110.0" x2="162.0" y2="110.0" stroke="var(--ink)" stroke-width="1.0" stroke-dasharray="2 4" opacity="0.5"/></g></svg><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:254px"><p class="gl">Regression</p><div class="gbooks"><a class="bk cloth" style="--c:#dcb246;--k:#1b1813;--band:#97751d;--h:90%;--w:76px;--fs:13px;--pfs:8.5px" href="#lpm" aria-label="Step Read: Why the distance?"><span class="bands t"></span><span class="plate">Read</span><span class="ti">Why the distance?<br><small>read first</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#94a283;--k:#1b1813;--band:#5c684e;--h:86%;--w:84px;--fs:14px" href="#s6" aria-label="Step 6: One IV at a time"><span class="bands t"></span><span class="plate">6</span><span class="ti">One IV at a time</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#bdc6b2;--k:#1b1813;--band:#768663;--h:86%;--w:72px;--fs:11px" href="#s7" aria-label="Step 7: Leaners, holding age"><span class="bands t"></span><span class="plate">7</span><span class="ti">Leaners, holding age</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth lean-l" style="--c:#34454c;--k:#f8f5ec;--band:#8ea7b1;--h:100%;--w:84px;--fs:17px;--rot:-5.0deg;margin-left:calc(var(--bh) * 0.0755 - 2px)" href="#s8" aria-label="Step 8: Strength dummies"><span class="bands t"></span><span class="plate">8</span><span class="ti">Strength dummies</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:68px"><p class="gl">Practice</p><div class="gbooks"><a class="bk cloth dout" style="--c:#c7cfbf;--k:#1b1813;--band:#7b8d6a;--h:100%;--w:72px;--fs:17px;--pfs:8.5px" href="#sec-check-yourself" aria-label="Check yourself"><span class="bands t"></span><span class="plate">Check</span><span class="ti">Check yourself</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div></nav><div class="board" aria-hidden="true"></div></div></header>
+<header class="mast rv"><div class="wrap"><div class="mhd"><a href="index.html">All modules</a><span>Practice 6 of 8</span></div><nav class="sitestrip" aria-label="All modules"><a class="tab" href="hypotheses-and-variables.html" style="--c:#e5cfa1;--k:#1b1813" title="Hypotheses and variables"><span>Start</span></a><a class="tab" href="1-problems-of-causation.html" style="--c:#cd717d;--k:#1b1813" title="Problems of causation"><span>1</span></a><a class="tab" href="2-levels-and-central-tendency.html" style="--c:#cdaf47;--k:#1b1813" title="Levels of measurement and central tendency"><span>2</span></a><a class="tab" href="3-skew-and-kurtosis.html" style="--c:#c66933;--k:#1b1813" title="Skew and kurtosis"><span>3</span></a><a class="tab" href="4-dispersion.html" style="--c:#4e976f;--k:#1b1813" title="Measures of dispersion"><span>4</span></a><a class="tab" href="crosstabs.html" style="--c:#67c0b9;--k:#1b1813" title="Crosstabs"><span>4b</span></a><a class="tab" href="5-pre-measures.html" style="--c:#6587b1;--k:#1b1813" title="PRE measures: lambda, gamma, r²"><span>5</span></a><a class="tab" href="6-sampling-distributions.html" style="--c:#b34e43;--k:#f8f5ec" title="Sampling distributions"><span>6</span></a><a class="tab" href="7-confidence-intervals.html" style="--c:#9875a6;--k:#1b1813" title="Confidence intervals"><span>7</span></a><a class="tab" href="8-difference-in-means.html" style="--c:#149a9f;--k:#1b1813" title="Difference in means"><span>8</span></a><a class="tab" href="9-bivariate-regression.html" style="--c:#c593a7;--k:#1b1813" title="Bivariate regression"><span>9</span></a><a class="tab" href="9b-partisans-and-the-first-lady.html" style="--c:#beac93;--k:#1b1813" title="Partisans and the First Lady"><span>9b</span></a><a class="tab" href="10-multiple-regression.html" style="--c:#234684;--k:#f8f5ec" title="Multiple regression"><span>10</span></a><a class="tab" href="causal-inference.html" style="--c:#802b26;--k:#f8f5ec" title="The fundamental problem of causal inference"><span>10b</span></a><a class="tab" href="11-dummy-variables.html" style="--c:#808f3e;--k:#1b1813" title="Dummy variables"><span>11</span></a><a class="tab" href="visualizing-data.html" style="--c:#704759;--k:#f8f5ec" title="Visualizing data"><span>Viz</span></a><a class="tab" href="practice-direction.html" style="--c:#936251;--k:#f8f5ec" title="Which way does it run?"><span>P1</span></a><a class="tab" href="practice-airports.html" style="--c:#183951;--k:#f8f5ec" title="Don&#x27;t Get Left Behind: Who Got America&#x27;s First Airports?"><span>P2</span></a><a class="tab" href="practice-titanic.html" style="--c:#577076;--k:#f8f5ec" title="Who survived the Titanic?"><span>P3</span></a><a class="tab" href="practice-waiting.html" style="--c:#6b7145;--k:#f8f5ec" title="Who waited in line to vote?"><span>P4</span></a><a class="tab" href="practice-services.html" style="--c:#654e24;--k:#f8f5ec" title="Who wants the government to do more?"><span>P5</span></a><a class="tab" href="practice-leaners.html" style="--c:#b4bea8;--k:#1b1813" title="Are leaners partisans?" aria-current="page"><span>P6. Closet partisans?</span></a><a class="tab" href="practice-news-deserts.html" style="--c:#a2472b;--k:#f8f5ec" title="Do news deserts vote less?"><span>P7</span></a><a class="tab" href="practice-published-tables.html" style="--c:#938652;--k:#1b1813" title="What would it look like published?"><span>P8</span></a><a class="tab gild" href="exam-prep.html" style="--c:#C9A245;--k:#2a1c05" title="Exam prep"><span>Exam</span></a><a class="tab" href="case-selection.html" style="--c:#835a5e;--k:#f8f5ec" title="Choosing cases to compare"><span>Cases</span></a><a class="tab" href="research-questions.html" style="--c:#163431;--k:#f8f5ec" title="Asking research questions"><span>Ask</span></a><a class="tab" href="lit-search.html" style="--c:#38484f;--k:#f8f5ec" title="Finding the scholarly debate"><span>Find</span></a><a class="tab" href="lit-review.html" style="--c:#2a3527;--k:#f8f5ec" title="Organizing a literature review"><span>Review</span></a><a class="tab" href="paper-structure.html" style="--c:#091737;--k:#f8f5ec" title="Anatomy of a research paper"><span>Paper</span></a></nav><div class="mtitle"><div><p class="kicker">Practice</p><h1>Are leaners <span class="uw">partisans?<svg class="uln" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.00,5.83L5.14,5.61L7.27,5.75L9.41,5.86L11.55,5.90L13.68,5.84L15.82,5.68L17.95,5.44L20.09,5.12L22.23,4.75L24.36,4.35L26.50,3.97L28.64,3.62L30.77,3.34L32.91,3.16L35.05,3.08L37.18,3.11L39.32,3.26L41.45,3.52L43.59,3.86L45.73,4.26L47.86,4.69L50.00,5.12L52.14,5.51L54.27,5.84L56.41,6.09L58.55,6.23L60.68,6.27L62.82,6.19L64.95,6.01L67.09,5.74L69.23,5.42L71.36,5.07L73.50,4.73L75.64,4.42L77.77,4.18L79.91,4.02L82.05,3.97L84.18,4.04L86.32,4.22L88.45,4.50L90.59,4.86L92.73,5.29L94.86,5.75L97.00,6.23L97.00,7.03L94.86,6.71L92.73,6.36L90.59,6.04L88.45,5.77L86.32,5.58L84.18,5.49L82.05,5.52L79.91,5.65L77.77,5.89L75.64,6.22L73.50,6.60L71.36,7.03L69.23,7.45L67.09,7.85L64.95,8.18L62.82,8.44L60.68,8.58L58.55,8.62L56.41,8.54L54.27,8.36L52.14,8.09L50.00,7.75L47.86,7.37L45.73,7.00L43.59,6.64L41.45,6.35L39.32,6.13L37.18,6.02L35.05,6.02L32.91,6.12L30.77,6.33L28.64,6.62L26.50,6.97L24.36,7.35L22.23,7.73L20.09,8.07L17.95,8.35L15.82,8.54L13.68,8.61L11.55,8.56L9.41,8.37L7.27,8.05L5.14,7.59L3.00,6.63Z" stroke-linejoin="round" stroke-width="1.1"/></svg></span></h1></div><p class="dek">About a third of Americans call themselves independents when they are first asked about their party, but most of them then say they lean toward one. This page applies every technique from Modules 2–11 to one question about those leaners, which is whether they feel about the parties like independents or like partisans. The data come from the 2024 American National Election Study, and each step links back to its full module if you need a refresher.</p></div><div class="mhd sh"><span class="rt"><span class="cnt">12 sections</span><button type="button" class="shnav prev" aria-label="Scroll the shelf left" hidden>←</button><button type="button" class="shnav swipehint next" aria-label="Scroll the shelf right"><span class="tch">Swipe</span><span class="msm">Scroll</span></button></span></div><nav class="shelf2" aria-label="Sections on this page"><div class="gbox" style="min-width:174px"><p class="gl">Describe</p><div class="gbooks"><a class="bk cloth" style="--c:#f2eac5;--k:#1b1813;--band:#d3b93d;--h:93%;--w:76px;--fs:17px;--pfs:8.5px" href="#dataH" aria-label="The data"><span class="bands t"></span><span class="plate">Data</span><span class="ti">The data</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#bdc6b2;--k:#1b1813;--band:#768663;--h:100%;--w:76px;--fs:12px" href="#s1" aria-label="Step 1: Describe the respondents"><span class="bands t"></span><span class="plate">1</span><span class="ti">Describe the respondents</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#b4bea8;--k:#1b1813;--band:#707f5f;--h:90%;--w:72px;--fs:15px" href="#s4" aria-label="Step 2: Lambda and gamma"><span class="bands t"></span><span class="plate">2</span><span class="ti">Lambda and gamma</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:342px"><p class="gl">Inference</p><div class="gbooks"><a class="bk cloth din" style="--c:#c7cfbf;--k:#1b1813;--band:#7b8d6a;--h:90%;--w:84px;--fs:11px" href="#s2" aria-label="Step 3: Sample the respondents"><span class="bands t"></span><span class="plate">3</span><span class="ti">Sample the respondents</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#7f8f6b;--k:#1b1813;--band:#4f5942;--h:100%;--w:80px;--fs:17px" href="#s3" aria-label="Step 4: A CI by hand"><span class="bands t"></span><span class="plate">4</span><span class="ti">A CI by hand</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#b8c1ac;--k:#1b1813;--band:#738261;--h:96%;--w:76px;--fs:15px" href="#s5" aria-label="Step 5: Difference in means"><span class="bands t"></span><span class="plate">5</span><span class="ti">Difference in means</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk face" style="--c:#e7b282;--k:#1b1813;--ink:#1b1813;--h:100%;flex-basis:196px" href="#f5b" aria-label="Step 5b: Who rates them farthest apart?"><span class="fn">STEP 5b</span><span class="ft">Who rates them farthest apart?</span><span class="fs2">mean by group</span><svg class="cov" viewBox="0 0 170 124" aria-hidden="true"><g fill="var(--ink)" opacity=".88"><circle cx="20.0" cy="100.0" r="3.2"/><circle cx="20.0" cy="90.0" r="3.2"/><circle cx="20.0" cy="80.0" r="3.2"/><circle cx="20.0" cy="70.0" r="3.2"/><circle cx="20.0" cy="60.0" r="3.2"/><circle cx="20.0" cy="50.0" r="3.2"/><circle cx="20.0" cy="40.0" r="3.2"/><circle cx="42.0" cy="100.0" r="3.2"/><circle cx="42.0" cy="90.0" r="3.2"/><circle cx="42.0" cy="80.0" r="3.2"/><circle cx="42.0" cy="70.0" r="3.2"/><circle cx="42.0" cy="60.0" r="3.2"/><circle cx="64.0" cy="100.0" r="3.2"/><circle cx="61.8" cy="90.0" r="3.2"/><circle cx="59.6" cy="80.0" r="3.2"/><circle cx="57.4" cy="70.0" r="3.2"/><circle cx="55.2" cy="60.0" r="3.2"/><circle cx="86.0" cy="100.0" r="3.2" opacity=".55"/><circle cx="86.0" cy="90.0" r="3.2" opacity=".55"/><circle cx="108.0" cy="100.0" r="3.2"/><circle cx="110.2" cy="90.0" r="3.2"/><circle cx="112.4" cy="80.0" r="3.2"/><circle cx="114.6" cy="70.0" r="3.2"/><circle cx="116.8" cy="60.0" r="3.2"/><circle cx="130.0" cy="100.0" r="3.2"/><circle cx="130.0" cy="90.0" r="3.2"/><circle cx="130.0" cy="80.0" r="3.2"/><circle cx="130.0" cy="70.0" r="3.2"/><circle cx="130.0" cy="60.0" r="3.2"/><circle cx="152.0" cy="100.0" r="3.2"/><circle cx="152.0" cy="90.0" r="3.2"/><circle cx="152.0" cy="80.0" r="3.2"/><circle cx="152.0" cy="70.0" r="3.2"/><circle cx="152.0" cy="60.0" r="3.2"/><circle cx="152.0" cy="50.0" r="3.2"/><circle cx="152.0" cy="40.0" r="3.2"/><line x1="8.0" y1="110.0" x2="162.0" y2="110.0" stroke="var(--ink)" stroke-width="1.0" stroke-dasharray="2 4" opacity="0.5"/></g></svg><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:254px"><p class="gl">Regression</p><div class="gbooks"><a class="bk cloth" style="--c:#dcb246;--k:#1b1813;--band:#97751d;--h:90%;--w:76px;--fs:13px;--pfs:8.5px" href="#lpm" aria-label="Step Read: Why the distance?"><span class="bands t"></span><span class="plate">Read</span><span class="ti">Why the distance?<br><small>read first</small></span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#94a283;--k:#1b1813;--band:#5c684e;--h:86%;--w:84px;--fs:14px" href="#s6" aria-label="Step 6: One IV at a time"><span class="bands t"></span><span class="plate">6</span><span class="ti">One IV at a time</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth" style="--c:#bdc6b2;--k:#1b1813;--band:#768663;--h:86%;--w:72px;--fs:11px" href="#s7" aria-label="Step 7: Leaners, holding age"><span class="bands t"></span><span class="plate">7</span><span class="ti">Leaners, holding age</span><span class="bands b"></span><span class="mk">P.D.D</span></a><a class="bk cloth lean-l" style="--c:#34454c;--k:#f8f5ec;--band:#8ea7b1;--h:100%;--w:84px;--fs:17px;--rot:-5.0deg;margin-left:calc(var(--bh) * 0.0755 - 2px)" href="#s8" aria-label="Step 8: Strength dummies"><span class="bands t"></span><span class="plate">8</span><span class="ti">Strength dummies</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div><span class="bookend" aria-hidden="true"></span><div class="gbox" style="min-width:68px"><p class="gl">Practice</p><div class="gbooks"><a class="bk cloth dout" style="--c:#c7cfbf;--k:#1b1813;--band:#7b8d6a;--h:100%;--w:72px;--fs:17px;--pfs:8.5px" href="#sec-check-yourself" aria-label="Check yourself"><span class="bands t"></span><span class="plate">Check</span><span class="ti">Check yourself</span><span class="bands b"></span><span class="mk">P.D.D</span></a></div></div></nav><div class="board" aria-hidden="true"></div></div></header>
 
 <main class="wrap">
-  <section class="card" aria-labelledby="dataH">
+  <section class="rs-n card" aria-labelledby="dataH">
     <div class="fighead"><h3 id="dataH">The data</h3><button class="linkish fxbtn" data-open-formulas><i>Σ</i> Formulas</button></div>
     <div class="chips" id="dataChips"></div>
     <p class="say" style="margin-top:0">Each row is one respondent. The ANES first asks whether you think of yourself as a Democrat, a Republican or an independent. Partisans are then asked whether they identify strongly or not very strongly, and independents are asked whether they feel closer to one of the parties. Leaners are the independents who name a party. Our DV, <b>thermgap</b>, is how far apart a respondent rates the two parties on the 0–100 feeling thermometers, so it is 0 for someone who rates them the same and 100 for someone who loves one party and hates the other.</p>
@@ -1030,7 +1126,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <h2 id="h1">Describe the respondents</h2>
     <p class="lede">A variable's level of measurement decides which average makes sense. For interval-ratio variables, skew decides whether the mean still sits in the middle.</p>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="ctlrow"><div class="ctl"><label class="lab" for="dv1">Variable</label><select id="dv1"></select></div></div>
     <div class="grid2">
       <div><div class="key" id="k1"></div><div class="chart" id="c1"></div></div>
@@ -1043,9 +1139,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 2 (Modules 4b and 5)</p>
     <h2 id="h4">Does knowing X help you guess how far apart people rate the parties?</h2>
     <p class="lede">For a crosstab, we group thermgap into a small gap (0–24), a middle gap (25–74) and a large gap (75–100). The gap groups (the DV) run down the rows and the IV runs across the columns, and the cells show column percentages. Lambda fits nominal IVs, and gamma fits ordered ones.</p>
-    <a class="refresh" href="crosstabs.html">Refresh: Crosstabs →</a> <a class="refresh" href="5-pre-measures.html">Refresh: Module 5 →</a>
+    <a class="refresh" href="crosstabs.html">Refresh: Crosstabs</a> <a class="refresh" href="5-pre-measures.html">Refresh: Module 5</a>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="ctlrow"><div class="ctl"><label class="lab" for="iv4">IV (columns)</label><select id="iv4"></select></div></div>
     <div class="grid2">
       <div><div class="tblwrap"><table class="ct" id="tab4"></table></div><p class="note" id="note4"></p></div>
@@ -1058,9 +1154,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 3 (Module 6)</p>
     <h2 id="h2">Pretend the respondents are the population, then sample from them</h2>
     <p class="lede">Treat all 5,450 respondents who rated both parties as the population, where the true mean thermgap is <b>51.2</b>. Draw a random sample of respondents, record its mean, and then repeat. The sample means pile up in a bell around the truth, and their spread is the standard error.</p>
-    <a class="refresh" href="6-sampling-distributions.html">Refresh: Module 6 →</a>
+    <a class="refresh" href="6-sampling-distributions.html">Refresh: Module 6</a>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="ctlrow">
       <div class="ctl"><span class="lab" id="nl2">Respondents per sample (n)</span><div class="seg" role="radiogroup" aria-labelledby="nl2" id="n2"></div></div>
       <div class="ctl"><span class="lab">Draw samples</span><div class="btns"><button class="primary" id="d2a">Draw 1</button><button id="d2b">+100</button><button id="d2c">+1,000</button><button id="d2x">Clear</button></div></div>
@@ -1082,9 +1178,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 4 (Module 7)</p>
     <h2 id="h3">Build a confidence interval by hand</h2>
     <p class="lede">The interval is centered on the sample mean. We choose how confident to be, and that choice sets z. The SD and n set the standard error, and everything else is arithmetic.</p>
-    <a class="refresh" href="7-confidence-intervals.html">Refresh: Module 7 →</a>
+    <a class="refresh" href="7-confidence-intervals.html">Refresh: Module 7</a>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="ctlrow">
       <div class="ctl"><label class="lab" for="g3">Group</label><select id="g3"></select></div>
       <div class="ctl"><span class="lab" id="cl3">Confidence level</span><div class="seg" role="radiogroup" aria-labelledby="cl3" id="lv3"></div></div>
@@ -1104,9 +1200,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 5 (Module 8)</p>
     <h2 id="h5">Testing the leaners</h2>
     <p class="lede">Each test assumes H₀ (no difference) and asks how often a gap this large or larger would show up if H₀ were true. We reject H₀ or fail to reject it, and we never accept anything.</p>
-    <a class="refresh" href="8-difference-in-means.html">Refresh: Module 8 →</a>
+    <a class="refresh" href="8-difference-in-means.html">Refresh: Module 8</a>
   </section>
-  <figure id="f5">
+  <figure class="rs-p" id="f5">
     <div class="ctlrow"><div class="ctl" style="flex:1 1 320px"><label class="lab" for="q5">Question</label><select id="q5" style="width:100%"></select></div></div>
     <div class="hyp" id="hyp5"></div>
     <div class="grid2">
@@ -1123,9 +1219,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
         </div>
       </div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><p class="say" style="margin:0 0 8px;font-size:13.5px">SPSS's “Equal variances assumed” row gives these same numbers. Stata's version:</p><pre class="stata" id="o5"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><p class="say" style="margin:0 0 8px;font-size:13.5px">SPSS's “Equal variances assumed” row gives these same numbers. Stata's version:</p><pre class="stata" id="o5"></pre></section>
   </figure>
-  <figure id="f5b">
+  <figure class="rs-p" id="f5b">
     <div class="fighead"><h2><span class="step">5b</span>Who rates the parties farthest apart?</h2></div>
     <p class="sub">This chart shows the mean thermgap for every group in the tests above with its 95% confidence interval, and the groups are sorted from lowest to highest. The dashed line is all respondents (51.2).</p>
     <div class="chart" id="c5c"></div>
@@ -1136,7 +1232,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   </figure>
 
   <!-- ============ READ FIRST ============ -->
-  <section class="amberbox" id="lpm" aria-labelledby="hl">
+  <section class="rs-n amberbox" id="lpm" aria-labelledby="hl">
     <span class="tag">Read first</span>
     <h2 id="hl">Why the distance between the thermometers?</h2>
     <p>Democratic leaners rate the Democratic Party warmly and Republican leaners rate it coldly, so on one thermometer their scores would cancel out. The distance between the two thermometers puts both kinds of partisans on one scale, since it asks only how far apart a person rates the parties. Read every slope in Steps 6–8 as a change in thermometer points, where 100 points is the whole distance between rating the parties the same and loving one while hating the other.</p>
@@ -1147,9 +1243,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 6 (Module 9)</p>
     <h2 id="h6">One IV at a time</h2>
     <p class="lede">We start with a dummy IV (strong partisan or not) and then a continuous one (age). The equation is the same either way, y = mx + b, or in stats notation f(x) = β₁X₁ + constant.</p>
-    <a class="refresh" href="9-bivariate-regression.html">Refresh: Module 9 →</a>
+    <a class="refresh" href="9-bivariate-regression.html">Refresh: Module 9</a>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="fighead"><h2><span class="step">6a</span>thermgap on strong</h2><button class="linkish" id="jump5">See the matching t test in Step 5 ↑</button></div>
     <div class="form2" id="f6a"></div>
     <div class="terms" id="terms6a"></div>
@@ -1157,9 +1253,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
       <div><div class="key"><span><i class="sw" style="background:var(--pop);border-radius:50%"></i>one respondent (jittered)</span><span><i class="sw" style="background:var(--ink)"></i>group mean = predicted value</span></div><div class="chart" id="c6a"></div></div>
       <div class="side"><div class="box"><h4>Read it</h4><p class="say" id="say6a" style="margin:0"></p></div></div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o6a"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o6a"></pre></section>
   </figure>
-  <figure>
+  <figure class="rs-p">
     <div class="fighead"><h2><span class="step">6b</span>thermgap on age</h2></div>
     <div class="form2" id="f6b"></div>
     <div class="terms" id="terms6b"></div>
@@ -1175,7 +1271,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
         <div class="box"><h4>Is the slope significant?</h4><p class="say" id="sig6" style="margin:0"></p></div>
       </div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o6b"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o6b"></pre></section>
   </figure>
 
   <!-- ============ 7 CONTROL ============ -->
@@ -1183,9 +1279,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 7 (Module 10)</p>
     <h2 id="h7">Leaners and weak partisans, holding age constant</h2>
     <p class="lede">On their own, leaners and weak partisans can't be told apart. Add controls and watch the leaner slope change. Every model here uses the same leaners and weak partisans, those with a known age and attention, so the comparison is fair.</p>
-    <a class="refresh" href="10-multiple-regression.html">Refresh: Module 10 →</a>
+    <a class="refresh" href="10-multiple-regression.html">Refresh: Module 10</a>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="ctlrow"><div class="toggles"><label><input type="checkbox" id="cc7"> Control for age</label><label><input type="checkbox" id="cf7"> Control for attention to politics</label></div></div>
     <div class="row" style="margin:0 0 6px"><div class="seg" role="radiogroup" aria-label="Step" id="lv7"></div></div>
     <p class="say" id="lvSay" style="margin:0 0 6px;max-width:80ch"></p>
@@ -1202,7 +1298,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
         <div class="box"><h4>Why the slope moves</h4><div class="chips" id="chips7"></div><p class="say" id="say7" style="margin:0"></p></div>
       </div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o7"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o7"></pre></section>
   </figure>
 
   <!-- ============ 8 DUMMIES ============ -->
@@ -1210,9 +1306,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
     <p class="kick">Step 8 (Module 11)</p>
     <h2 id="h8">Strength dummies, then strength, sex and age together</h2>
     <p class="lede">Party strength has four categories, so it gets three dummies. The category left out is the reference, so the constant is its mean and each coefficient is a gap from it. Then we add female and age, and each dummy shifts a line up or down, which gives eight parallel lines, one for each combination of strength and sex.</p>
-    <a class="refresh" href="11-dummy-variables.html">Refresh: Module 11 →</a>
+    <a class="refresh" href="11-dummy-variables.html">Refresh: Module 11</a>
   </section>
-  <figure>
+  <figure class="rs-p">
     <div class="fighead"><h2><span class="step">8a</span>Party strength as dummy variables, with one reference category</h2></div>
     <div class="ctlrow" style="margin-top:8px">
       <div class="ctl"><span class="lab" id="rl8">Reference category</span><div class="seg" role="radiogroup" aria-labelledby="rl8" id="ref8"></div></div>
@@ -1224,9 +1320,9 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
       </div>
       <div class="side"><div class="box"><h4>Reading the coefficients</h4><div class="tblwrap"><table class="ct" id="tabR8"></table></div><p class="say" id="sayR8" style="font-size:13.5px"></p></div></div>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="oR8"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="oR8"></pre></section>
   </figure>
-  <figure>
+  <figure class="rs-p">
     <div class="fighead"><h2><span class="step">8b</span>Strength, sex and age together make parallel lines</h2></div>
     <div class="ctlrow" style="margin-top:8px">
       <div class="ctl"><span class="lab" id="rl8b">Reference category</span><div class="seg" role="radiogroup" aria-labelledby="rl8b" id="ref8b"></div></div>
@@ -1253,11 +1349,11 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
       <div class="meter" id="m8"><span></span></div>
       <p class="say" id="pred8"></p>
     </div>
-    <section class="card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o8"></pre></section>
+    <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="o8"></pre></section>
   </figure>
 
   <div class="learn">
-    <section>
+    <section class="rs-t">
       <h2>Try this</h2>
       <ol>
         <li>In Step 1, compare the <b>Republican Party thermometer</b> with <b>thermgap</b>. Why does one pile up near 0 while the other spreads across the scale?</li>
@@ -1269,7 +1365,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
         <li>In Step 8a, switch the reference from Pure independents to Leaners. Which numbers change, and which stay the same?</li>
       </ol>
     </section>
-    <section id="sec-check-yourself">
+    <section class="rs-p" id="sec-check-yourself">
       <h2>Check yourself</h2>
       <details><summary>The mean thermgap is 51.2. What does that number mean?</summary><p>On average, respondents rate the two parties about 51 points apart on the 0–100 thermometers, so the typical American feels much warmer toward one party than the other.</p></details>
       <details><summary>Leaners vs. weak partisans: Sig. = <span class="ck" data-k="lw">.119</span>. What do you conclude?</summary><p>Fail to reject H₀. A gap as small as this one would turn up often by chance if leaners and weak partisans rated the parties equally far apart. That isn't evidence the two groups are the same, only that the data give no evidence of a difference.</p></details>
@@ -1282,7 +1378,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
     Data: American National Election Studies, 2024 Time Series Study, pre-election interview (classroom extract, NES_2024_Party_Placement_and_Ideology_F26.sav). The page uses the 5,483 respondents with a valid party ID, and tests that use thermgap leave out the 33 who did not rate both parties. The course file adds thermgap and pidstrength, computed from V241166, V241167 and V241227x, and merges age, agegrp, female, college and attention from the full 2024 study by case ID (V240001). Counts are unweighted, as in lab, and the page treats the respondents as a sample to practice inference. Step 3 draws respondents at random with replacement. Confidence intervals use z, as in class. Models drop respondents missing on any variable in the model. The question of whether leaners are hidden partisans comes from Keith, Bruce E., David B. Magleby, Candice J. Nelson, Elizabeth Orr, Mark C. Westlye, and Raymond E. Wolfinger, 1992, <i>The Myth of the Independent Voter</i> (Berkeley: University of California Press).
   </div></details></footer>
-<nav class="pager" aria-label="Previous and next"><a href="practice-services.html"><span class="k">← Previous · Practice</span><span class="t">Who wants the government to do more?</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="practice-news-deserts.html"><span class="k">Next · Practice →</span><span class="t">Do news deserts vote less?</span></a></nav>
+<nav class="pager" aria-label="Previous and next"><a href="practice-services.html"><span class="k">← Previous<br>Practice</span><span class="t">Who wants the government to do more?</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="practice-news-deserts.html"><span class="k">Next<br>Practice →</span><span class="t">Do news deserts vote less?</span></a></nav>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -2203,5 +2299,44 @@ window.GROW.sync=sel=>document.querySelectorAll(sel).forEach(h=>(h.tagName==='sv
 })();
 
 GROW(["#c6a", "#c6b", "#c7a", "#cR8"],{});</script>
+<script id="restylejs">
+(function(){
+const H=document.documentElement;
+const PANEL='.rs-p,.rs-t', CTRL='button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard', CAND='main figure,main section.dcard,main section.card,main section.controls,main section.amberbox,main section.wexbox,main section.hcard,#readint,.learn > section,main details.skdrawer,main section:not([class]),main div.act,main div.ord,main .out > div,main section.fljumpbox,main section.ctlcard,main section.helpcard,main section.intro,main section.ph', ACTS='button,input,select,textarea,canvas,table,details.spss,details.tryit,details.stata-wrap,[draggable],.card-v,.tile,.otile,.dk-card,.door';
+/* the edge across each cut corner takes the control's own border colour and width */
+const edge=el=>{const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,img=cs.backgroundImage;
+  if(img!=='none'&&!el.classList.contains('rs-cn'))return;
+  el.style.setProperty('--rs-ce',bw>0?cs.borderTopColor:'transparent');el.style.setProperty('--rs-bw',(bw||1)+'px');el.classList.add('rs-cn')};
+const edges=()=>document.querySelectorAll(CTRL).forEach(edge);
+let et=0;const later=()=>{cancelAnimationFrame(et);et=requestAnimationFrame(edges)};
+/* palettes for the color-blind switch, so charts already drawn with literal colours change in place */
+const mode=()=>{const t=H.getAttribute('data-theme');return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'d':'l'};
+const PAL={l:{n:['#3FA9A6','#1D6B68','#6B3463','#B8901E','#7A5F12','#2F353B'],c:['#234684','#234684','#B8901E','#5DA9D6','#2C6F98','#7A3B10']},
+           d:{n:['#3FA9A6','#6FCFCB','#C58ABB','#B8901E','#D9B24A','#A9B0B8'],c:['#7C9BE0','#7C9BE0','#B8901E','#5DA9D6','#8CC6E8','#C8794A']}};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',');
+const swap=on=>{const p=PAL[mode()],from=on?p.n:p.c,to=on?p.c:p.n,hx={},rg={};
+  from.forEach((c,i)=>{if(hx[c.toLowerCase()])return;hx[c.toLowerCase()]=to[i];rg[rgb(c)]=rgb(to[i])});
+  const fix=v=>v&&v.replace(/#[0-9a-fA-F]{6}\b/g,m=>hx[m.toLowerCase()]||m).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,(m,a,b,c)=>{const k=a+','+b+','+c;return rg[k]?m.replace(k,rg[k]).replace(/\s/g,''):m});
+  document.querySelectorAll('main svg:not(.rs-cb svg) *').forEach(e=>{['fill','stroke','stop-color'].forEach(a=>{const v=e.getAttribute(a);if(v&&/#|rgb/.test(v)){const w=fix(v);if(w!==v)e.setAttribute(a,w)}});
+    const st=e.getAttribute('style');if(st&&/#|rgb/.test(st)){const w=fix(st);if(w!==st)e.setAttribute('style',w)}})};
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="var(--rs-cbdot1)"/><circle cx="15" cy="12" r="6" fill="var(--rs-cbdot2)" fill-opacity=".92"/></svg>';
+const isChart=p=>!p.matches('#sorter')&&[...p.querySelectorAll('svg,canvas')].some(s=>!s.closest('.rs-cb,button,.sp-badge,summary')&&s.getBoundingClientRect().width>=120);
+const set=on=>{const was=H.getAttribute('data-cb')==='1';if(on===was)return;swap(on);if(on)H.setAttribute('data-cb','1');else H.removeAttribute('data-cb');
+  try{localStorage.setItem('rs-cb',on?'1':'0')}catch(e){}
+  document.querySelectorAll('.rs-cb').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));
+  /* charts that read their colours when the theme changes redraw now, keeping their state */
+  const t=H.getAttribute('data-theme');H.setAttribute('data-theme',t||'auto');if(!t)H.removeAttribute('data-theme');later()};
+const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector(':scope > .rs-cb')||!isChart(p))return;
+  const b=document.createElement('button');b.type='button';b.className='rs-cb';b.setAttribute('aria-label','Color-blind-safe colors');b.title='Color-blind-safe colors';
+  b.setAttribute('aria-pressed',H.getAttribute('data-cb')==='1'?'true':'false');b.innerHTML=ICON;b.addEventListener('click',()=>set(H.getAttribute('data-cb')!=='1'));p.prepend(b)})};
+/* containers that page scripts build after load are tagged the same way as the ones in the page itself */
+const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
+  const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
+const go=()=>{tagLate();add();edges();new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+  document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges()},600)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});
+})();
+</script>
 </body>
 </html>
