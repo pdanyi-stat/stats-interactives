@@ -750,7 +750,8 @@ button.locked{cursor:not-allowed}
 .cardtabs>div{display:grid;gap:4px}
 .cardtabs .lab2{margin:0}
 .sonote{margin:0;color:var(--ink-2)}
-#soTok[hidden]{display:none}
+#soTok{position:relative}
+#soTok .socv{position:absolute;pointer-events:none;display:none}
 .shr .nm{line-height:1.25}
 
 /* rivals we measured and rivals we didn't */
@@ -1617,13 +1618,59 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   const tokSvg = t => t.d ? `<circle r="2.15" style="fill:var(--${t.c === 'o' ? 's2' : 's1-line'})"/>` : t.s === 'sq' ? `<rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>` : `<circle r="7.4" fill="var(--${t.c === 'o' ? 's2' : 's1'})"/>`;
   const mkTok = t => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mv'); g.innerHTML = tokSvg(t); $('.tk', sv).appendChild(g); t.el = g; t.fresh = true; };
   // tokens and bins move together; only the bins' size and the new section labels change, never a redraw
-  const relayout = () => {
+  // The real cards hold about a thousand dots. Moving that many SVG elements stutters even on fast phones, so their dots
+  // are painted on a canvas laid over the bins, one frame at a time, in step with the bins' own tween.
+  const cv = document.createElement('canvas'); cv.className = 'socv'; cv.setAttribute('aria-hidden', 'true'); sv.after(cv);
+  const probe = document.createElement('i'); probe.style.display = 'none'; sv.after(probe);
+  let cvId = 0, cvDots = [], spr = null, sprKey = '', lastW = 0;
+  const colorOf = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+  const sprites = (k, dpr) => {
+    const cols = [colorOf('--s2'), colorOf('--s1-line')], key = cols.join() + k + dpr;
+    if (key === sprKey) return spr;
+    const r = 2.15 * k * dpr, n = Math.ceil(r * 2 + 2);
+    spr = cols.map(c => { const o = document.createElement('canvas'); o.width = o.height = n; const x = o.getContext('2d'); x.fillStyle = c; x.beginPath(); x.arc(n / 2, n / 2, r, 0, 7); x.fill(); return o; });
+    spr.n = n; sprKey = key; return spr;
+  };
+  // each dot glides from where it is drawn now (cx, cy, ca) to its place in the new layout; leaving dots fade where they are
+  const cvAnim = (dots, gone, og, ng, ms) => {
+    const id = ++cvId, R = sv.getBoundingClientRect(), PR = cv.parentNode.getBoundingClientRect(), W = R.width, k = W / 340, dpr = Math.min(3, devicePixelRatio || 1), S = sprites(k, dpr), H = Math.max(og.h, ng.h) * k;
+    lastW = W; cvDots = dots;
+    dots.forEach(t => { if (t.cx === undefined) { t.cx = t.x; t.cy = t.yy; t.ca = 0; } t.fx = t.cx; t.fy = t.cy; t.fa = t.ca; t.ta = 1; });
+    gone.forEach(t => { t.fx = t.x = t.cx; t.fy = t.yy = t.cy; t.fa = t.ca; t.ta = 0; });
+    const all = dots.concat(gone);
+    if (!all.length) { cv.style.display = 'none'; return; }
+    cv.style.cssText = `display:block;left:${(R.left - PR.left).toFixed(2)}px;top:${(R.top - PR.top).toFixed(2)}px;width:${W}px;height:${H}px`;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const c = cv.getContext('2d'), m = k * dpr, h = S.n / 2;
+    const frame = q => {
+      c.clearRect(0, 0, cv.width, cv.height);
+      for (const t of all) {
+        t.cx = t.fx + (t.x - t.fx) * q; t.cy = t.fy + (t.yy - t.fy) * q; t.ca = t.fa + (t.ta - t.fa) * q;
+        if (t.ca <= 0.01) continue;
+        c.globalAlpha = t.ca; c.drawImage(S[t.c === 'o' ? 0 : 1], t.cx * m - h, t.cy * m - h);
+      }
+      c.globalAlpha = 1;
+    };
+    tween(ms, q => { if (id === cvId) frame(q); }, () => {
+      if (id !== cvId) return;
+      if (!dots.length) { cv.style.display = 'none'; return; }
+      cv.style.height = ng.h * k + 'px'; cv.height = Math.round(ng.h * k * dpr); frame(1);
+    });
+  };
+  const repaint = () => { if (cvDots.length && geo) cvAnim(cvDots, [], geo, geo, 1); };
+  new ResizeObserver(() => { const W = sv.getBoundingClientRect().width; if (cvDots.length && Math.abs(W - lastW) > .5) repaint(); }).observe(sv);
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+  const relayout = (cvGone = []) => {
     const ng = layout(), og = geo || ng, id = ++gid; geo = ng;
+    const dense = toks.filter(t => t.d), dense0 = dense.length || cvGone.length;
+    if (dense0) cvAnim(dense, cvGone, og, ng, 650);
     toks.forEach(t => {
+      if (t.d) return;
       if (t.fresh) { t.el.style.transition = 'none'; t.el.style.opacity = 0; t.el.style.transform = `translate(${t.x}px,${t.yy}px)`; t.el.getBoundingClientRect(); t.el.style.transition = ''; }
       else t.el.style.transform = `translate(${t.x}px,${t.yy}px)`;
     });
-    later(() => toks.forEach(t => { if (t.fresh) { t.el.style.opacity = 1; t.fresh = false; } }));
+    later(() => toks.forEach(t => { if (t.fresh && t.el) { t.el.style.opacity = 1; t.fresh = false; } }));
     tween(650, p => { if (id === gid) applyGeo(lerpGeo(og, ng, p)); });
     const C = card();
     sv.setAttribute('aria-label', `${C.who} sorted into ${C.bins[0].toLowerCase()} and ${C.bins[1].toLowerCase()}` + (split ? `, with ${C.groups[0].toLowerCase()} and ${C.groups[1].toLowerCase()} shown separately` : ''));
@@ -1632,20 +1679,21 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   // a new world reuses every token it can, so tokens that are the same in both worlds stay still
   const setWorld = v => {
     const d = !!DENSE[v], pool = toks.filter(o => !!o.d === d), gone = toks.filter(o => !!o.d !== d), next = WORLDS[v].map(t => ({ ...t, d }));
-    gone.forEach(o => { o.el.style.opacity = 0; setTimeout(() => o.el.remove(), RM.matches ? 0 : 450); });
+    const cvGone = [], drop = o => { if (o.d) cvGone.push(o); else { o.el.style.opacity = 0; setTimeout(() => o.el.remove(), RM.matches ? 0 : 450); } };
+    gone.forEach(drop);
     next.forEach(n => {
       let j = pool.findIndex(o => o.c === n.c && o.s === n.s && o.y === n.y);
       if (j < 0) j = pool.findIndex(o => o.c === n.c && o.s === n.s);
-      if (j >= 0) { n.el = pool[j].el; pool.splice(j, 1); }
+      if (j >= 0) { const o = pool[j]; if (d) { n.cx = o.cx; n.cy = o.cy; n.ca = o.ca; } else n.el = o.el; pool.splice(j, 1); }
     });
-    pool.forEach(o => { o.el.style.opacity = 0; setTimeout(() => o.el.remove(), RM.matches ? 0 : 450); });
+    pool.forEach(drop);
     sc = v; toks = next;
-    toks.forEach(t => { if (!t.el) mkTok(t); });
+    toks.forEach(t => { if (!t.el && !t.d) mkTok(t); });
     const C = card();
     $$('.bh', sv).forEach((h, i) => { h.textContent = C.bins[i]; });
     $$('.sl', sv).forEach((h, i) => { h.textContent = C.groups[i]; });
     $('#soLeg').innerHTML = C.legend;
-    relayout();
+    relayout(cvGone);
   };
   // share bars: when the groups split, the one pair of bars becomes two pairs, each starting from the all-voters length
   const share = (f) => { const ts = toks.filter(f); return ts.length ? ts.filter(t => t.y).length / ts.length : 0; };
