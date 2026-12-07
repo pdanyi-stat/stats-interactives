@@ -996,7 +996,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <section class="part" id="sec-variance-is-the-average-squa"><p class="kick">Part 1</p><h2>Variance is the average squared distance from the mean</h2>
     <p>For each observation, find its distance from the mean and square it. Squaring keeps the distances below the mean from canceling out the ones above it. Add the squares, and then divide by n − 1.</p></section>
   <section class="rs-p dcard" id="va" data-ds="LunaticData.sav">
-    <h3>Lunatics per county, Massachusetts, 1854 (NBR)</h3>
+    <h3>Lunatics per county in Massachusetts in 1854 (NBR)</h3>
     <p class="p"><span class="keyfx">s² = Σ(X − x̄)² ÷ (n − 1)</span>. The mean is <b>180.85</b> and n = 13.</p>
     <p class="byhand"><b>Work it out by hand first.</b> Pen and paper or a calculator will do. Then check your answers with the buttons below, or by running NBR in statistical software with LunaticData.sav.</p>
     <div id="vaStrip"></div>
@@ -1043,7 +1043,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <section class="part" id="sec-compare-two-variables-on-the"><p class="kick">Part 4</p><h2>Compare two variables on the same scale</h2>
     <p>You can compare the SDs of two variables directly only when they are measured on the same scale, so that a one-point gap means the same thing on both. Here we take two questions from one survey that use the same answers and the same codes.</p></section>
   <section class="rs-p dcard" id="pw" data-ds="2014ElectionSurvey_F26.sav">
-    <h3>Pew Research Center, 2014 post-election survey (2014ElectionSurvey_F26.sav)</h3>
+    <h3>The Pew Research Center's 2014 post-election survey (2014ElectionSurvey_F26.sav)</h3>
     <p class="p">Right after the 2014 midterm election, the Pew Research Center interviewed 1,353 American adults by telephone between November 6 and 9. People who said they had voted were asked about their own ballot:</p>
     <p class="qwd"><b>q36.</b> How confident are you that your vote was accurately counted?</p>
     <p class="p">Everyone was then asked about the election as a whole:</p>
@@ -1112,7 +1112,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="rs-p dcard" id="r14">
     <p class="kick" style="margin:0;font:600 12.5px var(--font-body);letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink)">Round 1</p>
-    <h3>Thanksgiving 2014, with the Pew data</h3>
+    <h3>Thanksgiving 2014 in the Pew data</h3>
     <p class="p">Right after the 2014 midterm election, Pew asked Republicans and Republican leaners whether they would like to see Republican leaders in Washington move in a more conservative direction or a more moderate direction (q88). It asked Democrats and Democratic leaners the same question with “more liberal” (q89). A few people volunteered that they wanted no change. These are the RepPref and DemPref variables you recoded in Part 5.</p>
     <dl class="codes"><dt>1</dt><dd>More moderate</dd><dt>2</dt><dd>No change</dd><dt>3</dt><dd>More conservative (DemPref: More liberal)</dd></dl>
     <div class="two"><div id="r14A"></div><div id="r14B"></div></div>
@@ -1123,7 +1123,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="rs-p dcard" id="r24" data-ds="Gallup_Reconstructed_2024_F26.sav NES_2024_Party_Placement_and_Ideology_F26.sav">
     <p class="kick" style="margin:0;font:600 12.5px var(--font-body);letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink)">Round 2</p>
-    <h3>Thanksgiving 2024, ten years later</h3>
+    <h3>Ten years later at Thanksgiving 2024</h3>
     <p class="p">A decade on, Sue and Jim are making the same four claims word for word. A lot has changed in both parties since 2014, so check whether the 2014 answers still hold. You have two sources this time, and they measure different things.</p>
     <p class="p"><b>Gallup, January 2025.</b><sup class="fn"><a href="#gallup-note" aria-label="Note on the Gallup data">†</a></sup> Gallup asked Republicans and leaners whether they would rather see the Republican Party become more conservative, stay the same, or become more moderate (q7), and asked Democrats and leaners the same about becoming more liberal (q6). This is the closest match to the 2014 Pew question, but it has one difference. “Stay the same” is now offered as an answer instead of being volunteered, so many more people choose it.</p>
     <div class="two"><div><p class="codes-h">Gallup's own codes (q7 and q6)</p><dl class="codes"><dt>1</dt><dd>More conservative (q6: More liberal)</dd><dt>2</dt><dd>Stay the same</dd><dt>3</dt><dd>More moderate</dd><dt class="miss">9</dt><dd class="miss">No opinion</dd></dl></div><div><p class="codes-h">Recoded to match RepPref and DemPref (the charts below)</p><dl class="codes"><dt>1</dt><dd>More moderate</dd><dt>2</dt><dd>Stay the same</dd><dt>3</dt><dd>More conservative (or more liberal)</dd></dl></div></div>
@@ -1864,8 +1864,8 @@ coded($('#r14A'),{codes:[1,2,3],counts:{1:231,2:4,3:347},labels:{1:'1. More mode
 coded($('#r14B'),{codes:[1,2,3],counts:{1:332,2:12,3:246},labels:{1:'1. More moderate',2:'2. No change',3:'3. More liberal'},ymax:70,h:240,party:'dem',title:'DemPref, Democrats, 2014'});
 coded($('#r24A'),{codes:[1,2,3],counts:GRr,labels:{1:'1. More moderate',2:'2. Stay the same',3:'3. More conservative'},ymax:70,h:240,party:'rep',title:'Gallup q7 (recoded), Republicans'});
 coded($('#r24B'),{codes:[1,2,3],counts:GDr,labels:{1:'1. More moderate',2:'2. Stay the same',3:'3. More liberal'},ymax:70,h:240,party:'dem',title:'Gallup q6 (recoded), Democrats'});
-coded($('#r24C'),{codes:[1,2,3,4,5,6,7],counts:DATA.pw.n_rep.counts,labels:ANESL,ymax:50,h:240,party:'rep',title:'ANES V241177, Republicans'});
-coded($('#r24D'),{codes:[1,2,3,4,5,6,7],counts:DATA.pw.n_dem.counts,labels:ANESL,ymax:50,h:240,party:'dem',title:'ANES V241177, Democrats'});
+coded($('#r24C'),{codes:[1,2,3,4,5,6,7],counts:DATA.pw.n_rep.counts,labels:ANESL,ymax:50,h:240,party:'rep',title:'ANES V241177 (Republicans)'});
+coded($('#r24D'),{codes:[1,2,3,4,5,6,7],counts:DATA.pw.n_dem.counts,labels:ANESL,ymax:50,h:240,party:'dem',title:'ANES V241177 (Democrats)'});
 const R14={1:231,2:4,3:347},D14={1:332,2:12,3:246},GR=GRr,GD=GDr,NR=DATA.pw.n_rep.counts,ND=DATA.pw.n_dem.counts;
 const CL=[
  {who:'Aunt Sue on Republicans (claim 1)',what:'Republicans have been overrun by a small, super-conservative faction.',k14:['wrong'],k24:['partly'],

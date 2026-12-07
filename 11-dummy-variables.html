@@ -1205,13 +1205,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       <section class="rs-n card"><p class="mk">Module 5<br>Lambda</p><h3>Lambda with a two-column IV</h3><p class="mn">λ = 0</p>
         <p class="say">Gender is a nominal dummy, so lambda fits the 2024 presidential vote by gender. Harris won 60% of the women and 51% of the men in that table, yet λ = 0 because Harris is the best guess in both columns.</p>
         <a class="mlink" href="5-pre-measures.html#lambda">Back to Module 5 →</a></section>
-      <section class="rs-n card"><p class="mk">Module 5<br>Gamma</p><h3>Gamma, where the coding sets the sign</h3><p class="mn">γ = +.837 or −.837</p>
+      <section class="rs-n card"><p class="mk">Module 5<br>Gamma</p><h3>How the coding sets the sign of gamma</h3><p class="mn">γ = +.837 or −.837</p>
         <p class="say">Two categories can always be put in order, so gamma works with a dummy too. Code female = 1 and survived = 1, and the Titanic table gives γ = +.837. Code male = 1 instead, and the same table gives −.837, so the strength stays the same while the sign follows the coding.</p>
         <a class="mlink" href="5-pre-measures.html#gamma">Back to Module 5 →</a> <a class="mlink" href="practice-direction.html" style="margin-top:0;padding-top:0">Practice flipping the coding</a></section>
       <section class="rs-n card"><p class="mk">Module 8<br>Difference in means</p><h3>Every t test splits the data with a dummy</h3><p class="mn">50.7 vs. 47.9</p>
         <p class="say">A difference in means needs two groups, and a dummy defines them. In the 2026 elections, counties with two or more local news outlets turned out 50.7% of their citizens of voting age, and counties with one outlet turned out 47.9%, which is a gap of 2.9 points. Part 2 shows that a regression on a dummy returns that kind of gap as its slope.</p>
         <a class="mlink" href="8-difference-in-means.html#hyp">Back to Module 8 →</a></section>
-      <section class="rs-n card"><p class="mk">Practice<br>Are leaners partisans?</p><h3>One gap, two ways, in a practice set</h3><p class="mn">+32.2</p>
+      <section class="rs-n card"><p class="mk">Practice<br>Are leaners partisans?</p><h3>The same gap measured two ways in a practice set</h3><p class="mn">+32.2</p>
         <p class="say">In the 2024 ANES, strong partisans rate the two parties 32.2 points farther apart than everyone else. That number comes out of the Step 5 t test and again as the Step 6 slope on the strong dummy, and Step 8 then uses three party-strength dummies at once, which is where Part 4 of this module ends up.</p>
         <a class="mlink" href="practice-leaners.html#s6">Open the practice set</a></section>
     </div>
@@ -1242,7 +1242,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <!-- ============ B ============ -->
   <section class="part" aria-labelledby="bh" id="sec-a-dummy-shifts-the-line">
     <p class="kick">Part 3</p>
-    <h2 id="bh">A dummy shifts the line up or down, giving parallel lines</h2>
+    <h2 id="bh">A dummy shifts the line up or down and gives parallel lines</h2>
     <p class="lede" data-ds="house">Add the district's Cook PVI as a second IV. Plug in rinc = 0 and you get the line for other seats, and plug in rinc = 1 and the same line moves up or down by the rinc coefficient. The lines share a slope but have different intercepts. The model assumes the incumbent gap is the same at every PVI, which is why the two lines are parallel.</p>
     <p class="lede" data-ds="states" hidden>Add metro share as a second IV. Plug in south = 0 and you get the non-South line, and plug in south = 1 and the same line moves up or down by the South coefficient. The lines share a slope but have different intercepts. The model assumes the regional gap is the same at every metro share, which is why the two lines are parallel.</p>
   </section>
@@ -1277,7 +1277,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="rs-p amberbox" id="firstlady" aria-labelledby="flH">
     <span class="tag">Worked example, extended</span>
-    <h2 id="flH">The First Lady, controlling for gender</h2>
+    <h2 id="flH">The First Lady with gender held constant</h2>
     <p>Might gender matter? A First Lady holds a gendered public role, and women and men differ in their partisanship, since women have leaned more Democratic than men since the 1980s, and they still do.<sup>1</sup> <span id="flShare"></span> So we redo the worked example, step by step, with one added dummy, <b>female</b> (1 = woman, 0 = man). The data and steps are otherwise identical to the worked example.</p>
     <details class="flx" id="flDetails">
       <summary>Open the replication with Laura Bush and Hillary Clinton</summary>
@@ -2114,7 +2114,7 @@ function renderFL(){
       <div class="flcalc" style="margin-top:6px">average: ŷ at ${mx.toFixed(2)} = ${pred(mx,fl.sex).toFixed(2)}<br>extreme: ŷ at 100 = ${pred(100,fl.sex).toFixed(2)}<br>gap: ${s3(b1)} × (100 − ${mx.toFixed(2)}) = <b>${s2(F.gapC)}</b></div>
       <p class="say">Holding gender constant, the full ${P.adj} partisan rates ${nm} <b>${Math.abs(F.gapC).toFixed(2)} points ${F.gapC>=0?'higher':'lower'}</b> than the average partisan. Because the lines are parallel, the gap is the same for ${who(fl.sex)} and ${who(1-fl.sex)}. In the worked example, without gender, it was ${s2(F.gap0)}.</p>`;
   if(v==='compare'){ const D=flFit(fl.d,'dem'), R=flFit(fl.d,'rep'), own=OWN[fl.d], O=own==='rep'?R:D, X=own==='rep'?D:R, mxg=Math.max(Math.abs(D.gapC),Math.abs(R.gapC));
-    h=`<h4>6. Compare the parties, holding gender constant</h4><div class="tblwrap"><table class="ct"><tr><th></th><th>Democratic Party</th><th>Republican Party</th></tr>
+    h=`<h4>6. Compare the parties with gender held constant</h4><div class="tblwrap"><table class="ct"><tr><th></th><th>Democratic Party</th><th>Republican Party</th></tr>
       <tr><td>Party slope</td><td>${s3(D.b1)}</td><td>${s3(R.b1)}</td></tr><tr><td>female</td><td>${s3(D.b2)} (p ${pvs(D.f.p[1])})</td><td>${s3(R.b2)} (p ${pvs(R.f.p[1])})</td></tr>
       <tr><td>Gap, average → 100</td><td><b>${s2(D.gapC)}</b></td><td><b>${s2(R.gapC)}</b></td></tr><tr><td class="mut">Worked example gap</td><td class="mut">${s2(D.gap0)}</td><td class="mut">${s2(R.gap0)}</td></tr></table></div>
       <div style="display:grid;gap:6px;margin-top:10px">${[['dem',D],['rep',R]].map(([k,Z])=>`<div><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>Strong ${PTY[k].pl} like her ${Z.gapC>0?'more':'less'} by</span><b>${Math.abs(Z.gapC).toFixed(2)} points</b></div><div style="height:10px;background:var(--grid);border-radius:4px"><div style="height:10px;border-radius:4px;width:${100*Math.abs(Z.gapC)/mxg}%;background:${k===fl.k?'var(--s2)':'var(--axis)'}"></div></div></div>`).join('')}</div>

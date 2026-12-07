@@ -1656,7 +1656,7 @@ function cap(s){s=s.replace(/^the /,'The ');return s[0].toUpperCase()+s.slice(1)
   <div class="fx"><h3>The model</h3>
     <math display="block"><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>β</mi><mi>k</mi></msub><msub><mi>X</mi><mi>k</mi></msub><mo>+</mo><mtext>constant</mtext></math>
     <p>Each β is the predicted change in Y for a 1-unit change in that X, holding every other X in the model constant.</p></div>
-  <div class="fx"><h3>Holding constant, step by step (Frisch–Waugh–Lovell)</h3>
+  <div class="fx"><h3>Holding a variable constant step by step (Frisch–Waugh–Lovell)</h3>
     <math display="block"><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mtext>slope of&#160;</mtext><msub><mi>e</mi><mrow><mi>Y</mi><mo>|</mo><msub><mi>X</mi><mn>2</mn></msub></mrow></msub><mtext>&#160;on&#160;</mtext><msub><mi>e</mi><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>|</mo><msub><mi>X</mi><mn>2</mn></msub></mrow></msub></math>
     <p>Residualize Y and X₁ on X₂, and then regress leftovers on leftovers. That is panel A.</p></div>
   <div class="fx"><h3>Omitted variable bias</h3>
