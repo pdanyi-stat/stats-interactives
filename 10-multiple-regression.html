@@ -1101,6 +1101,7 @@ html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.
   background-position:0 0,100% 100%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
 html.rs .seg label,html.rs .seg span{border-radius:0!important}
 html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard):focus-visible{outline:2px solid currentColor!important;outline-offset:-4px!important}
+html.rs :is(select,input):focus-visible{outline-color:var(--rs-ui)!important}
 html.rs .seg input:focus-visible + label{outline:2px solid currentColor!important;outline-offset:-4px!important}
 html.rs :is(button,select,.seg):not(.skwrap *):not(.drawer *){--page:var(--rs-btn)}
 /* pressed and primary controls use the interface teal, not the chart color, so white text stays readable */
@@ -1685,7 +1686,7 @@ function cap(s){s=s.replace(/^the /,'The ');return s[0].toUpperCase()+s.slice(1)
 "use strict";
 const DATS=JSON.parse(document.getElementById('data').textContent);
 let _q=null; try{_q=new URLSearchParams(location.search).get('data');}catch(e){}
-const DAT=DATS.find(d=>d.id===_q)||DATS[0];
+const DAT=DATS.find(d=>d.id===_q)||DATS.find(d=>d.id==='states')||DATS[0];
 (()=>{const sel=$id('dataset'); if(sel){ DATS.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.label;sel.appendChild(o);}); sel.value=DAT.id;
   sel.addEventListener('change',()=>{ try{sessionStorage.setItem('m10y',String(scrollY));}catch(e){} const u=new URL(location.href); u.searchParams.set('data',sel.value); location.replace(u.toString()); }); }
   document.querySelectorAll('[data-ds]').forEach(e=>{e.hidden=e.dataset.ds!==DAT.id;});
@@ -1764,9 +1765,31 @@ function axes(svg,o){
   const yl=el('text',{x:4,y:11,class:'axlab'},svg);yl.textContent=o.yl;
 }
 const xtick=k=>v=>VK[k].fmt==='usd'?'$'+v+'k':VK[k].fmt==='num'?String(v):v+'%';
+/* big datasets (the 2,708 counties) draw their points on one canvas under the chart, so a step moves every point in a single redraw */
+const BIG=N>400;
+function ptLayer(box,svg,W,H){let cv=box.querySelector('canvas.pts');
+  if(!cv){cv=document.createElement('canvas');cv.className='pts';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;pointer-events:none';box.style.position='relative';box.prepend(cv);
+    const hit=e=>{const h=box._hits;if(!h)return;const r=box._svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=-1,bd=81;for(let i=0;i<h.x.length;i++){const dx=h.x[i]-x,dy=h.y[i]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}if(best>=0)showTip(h.tip(best),e);else hideTip();};
+    box.addEventListener('pointermove',hit);box.addEventListener('pointerdown',hit);box.addEventListener('pointerleave',hideTip);}
+  const d=window.devicePixelRatio||1;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';}
+  cv.style.left=svg.offsetLeft+'px';cv.style.top=svg.offsetTop+'px';svg.style.position='relative';svg.style.pointerEvents='none';box._svg=svg;
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);return ctx;}
+/* points in motion are drawn as small squares, which a phone fills many times faster than circles; the last frame draws them round */
+function pts(ctx,xs_,ys_,on,r,moving){if(moving){const w=r*1.8;for(let i=0;i<xs_.length;i++)if(on(i))ctx.fillRect(xs_[i]-w/2,ys_[i]-w/2,w,w);}
+  else{ctx.beginPath();for(let i=0;i<xs_.length;i++)if(on(i)){ctx.moveTo(xs_[i]+r,ys_[i]);ctx.arc(xs_[i],ys_[i],r,0,6.2832);}ctx.fill();}}
+function clearBox(box){if(BIG)[...box.children].forEach(ch=>{if(!ch.matches('canvas.pts'))ch.remove();});else box.innerHTML='';}
 function renderA(){
   if(st.view==='ylo'||st.view==='xlo') return renderSticks();
-  const c=core(), box=$('#aChart'); box.innerHTML='';
+  cancelAnimationFrame(st.sAnim); const box=$('#aChart');
+  /* big datasets, mid-move: the axes, labels and captions stay put, and only the points, the slope line and the followed county's ring move */
+  const fk=`${st.t>0.5}|${box.clientWidth}|${st.x1}|${st.x2}|${st.trace}|${document.documentElement.getAttribute('data-cb')}`;
+  if(BIG&&st.t>0&&st.t<1&&st.aRef&&st.aRef.k===fk&&st.aRef.ln.isConnected){const R_=st.aRef,c=R_.c,t=st.t,l=R_.lineAt(R_.bRaw+(R_.bPar-R_.bRaw)*t);
+    R_.ln.setAttribute('x1',l[0]);R_.ln.setAttribute('y1',l[1]);R_.ln.setAttribute('x2',l[2]);R_.ln.setAttribute('y2',l[3]);
+    const ctx=R_.ctx;ctx.clearRect(0,0,R_.W,R_.H);const px=box._hits.x,py=box._hits.y;
+    for(let i=0;i<N;i++){px[i]=R_.xs(c.X1[i]+(c.px[i]-c.X1[i])*t);py[i]=R_.ys(Y[i]+(c.py[i]-Y[i])*t);}
+    for(let j=0;j<32;j++){ctx.fillStyle=st.shCol[j];pts(ctx,px,py,i=>st.shIdx[i]===j,2.4,true);}
+    const i=st.trace,X=px[i],Yp=py[i];R_.ring.setAttribute('cx',X);R_.ring.setAttribute('cy',Yp);R_.lab.setAttribute('x',X+(X<R_.W*0.6?14:-14));R_.lab.setAttribute('y',Yp-10);R_.lab.setAttribute('text-anchor',X<R_.W*0.6?'start':'end');return;}
+  const c=core(); clearBox(box);
   const W=Math.max(300,box.clientWidth),H=Math.round(Math.min(470,Math.max(320,W*0.55))),m={l:46,r:16,t:16,b:44};
   const allx=c.X1.concat(c.px), ally=Y.concat(c.py);
   let xlo=Math.min(...allx),xhi=Math.max(...allx),ylo=Math.min(...ally),yhi=Math.max(...ally);
@@ -1780,17 +1803,27 @@ function renderA(){
   const bRaw=c.biv.b[0], bPar=c.ctl.b[0]; const bNow=bRaw+(bPar-bRaw)*t;
   const ghostB=partial?bRaw:bPar; const gl=lineAt(ghostB);
   el('line',{x1:gl[0],y1:gl[1],x2:gl[2],y2:gl[3],stroke:css('--muted'),'stroke-width':2,'stroke-dasharray':'6 4'},svg);
-  const ln=lineAt(bNow); el('line',{x1:ln[0],y1:ln[1],x2:ln[2],y2:ln[3],stroke:css('--s2'),'stroke-width':3},svg);
+  const ln=lineAt(bNow); const lnEl=el('line',{x1:ln[0],y1:ln[1],x2:ln[2],y2:ln[3],stroke:css('--s2'),'stroke-width':3},svg);
   const x2lo=Math.min(...c.X2),x2hi=Math.max(...c.X2);
   const pg=el('g',{},svg);
-  for(let i=0;i<N;i++){ const x=c.X1[i]+(c.px[i]-c.X1[i])*t, y=Y[i]+(c.py[i]-Y[i])*t;
+  if(BIG){ const ctx=ptLayer(box,svg,W,H),px=[],py=[];
+    /* 32 shades of the X₂ ramp, worked out once per variable and color setting, and each shade filled in one pass */
+    const key=st.x2+'|'+document.documentElement.getAttribute('data-cb')+'|'+css('--q1');
+    if(st.shKey!==key){const SP=['--q1','--q2','--q3','--q4','--q5'].map(css).map(s=>parseInt(s.replace('#',''),16));
+      st.shCol=Array.from({length:32},(_,j)=>{const q=j/31,k=Math.min(3,Math.floor(q*4)),f=q*4-k,A=SP[k],B=SP[k+1],ch=sh=>Math.round(((A>>sh)&255)*(1-f)+((B>>sh)&255)*f);return `rgb(${ch(16)},${ch(8)},${ch(0)})`;});
+      st.shIdx=c.X2.map(v=>Math.round(Math.max(0,Math.min(1,(v-x2lo)/((x2hi-x2lo)||1)))*31));st.shKey=key;}
+    for(let i=0;i<N;i++){px.push(xs(c.X1[i]+(c.px[i]-c.X1[i])*t));py.push(ys(Y[i]+(c.py[i]-Y[i])*t));}
+    const mv=t>0&&t<1;for(let j=0;j<32;j++){ctx.fillStyle=st.shCol[j];pts(ctx,px,py,i=>st.shIdx[i]===j,2.4,mv);}
+    box._hits={x:px,y:py,tip:i=>`<b>${DAT.states[i]}</b><br>${VK[st.x1].short}: ${fx(st.x1,c.X1[i])} · ${VK[st.x2].short}: ${fx(st.x2,c.X2[i])}<br>${DAT.ytip} ${Y[i].toFixed(1)}%`}; }
+  else for(let i=0;i<N;i++){ const x=c.X1[i]+(c.px[i]-c.X1[i])*t, y=Y[i]+(c.py[i]-Y[i])*t;
     const ci=el('circle',{cx:xs(x),cy:ys(y),r:N>1000?2.4:5.5,fill:colorFor(c.X2[i],x2lo,x2hi),stroke:css('--surface'),'stroke-width':N>1000?.3:1.2},pg);
     bindTip(ci,()=>`<b>${DAT.states[i]}</b><br>${VK[st.x1].short}: ${fx(st.x1,c.X1[i])} · ${VK[st.x2].short}: ${fx(st.x2,c.X2[i])}<br>${DAT.ytip} ${Y[i].toFixed(1)}%`); }
   { const i=st.trace, x=c.X1[i]+(c.px[i]-c.X1[i])*t, y=Y[i]+(c.py[i]-Y[i])*t, X=xs(x), Yp=ys(y);
-    el('circle',{cx:X,cy:Yp,r:9.5,fill:'none',stroke:css('--ink'),'stroke-width':2.5},svg);
+    const ringEl=el('circle',{cx:X,cy:Yp,r:9.5,fill:'none',stroke:css('--ink'),'stroke-width':2.5},svg);
     const ex=c.px[i]-c.mx1, ey=c.py[i]-c.my, right=X<W*0.6;
     const s1=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1); const lab=partial?`${DAT.abbr[i]}: X₁ leftover ${s1(ex)}, Y leftover ${s1(ey)}`:`${DAT.states[i]}`;
-    const tl=el('text',{x:X+(right?14:-14),y:Yp-10,'text-anchor':right?'start':'end',class:'mlab',fill:css('--ink'),style:'paint-order:stroke;stroke:var(--surface);stroke-width:4px'},svg); tl.textContent=lab; }
+    const tl=el('text',{x:X+(right?14:-14),y:Yp-10,'text-anchor':right?'start':'end',class:'mlab',fill:css('--ink'),style:'paint-order:stroke;stroke:var(--surface);stroke-width:4px'},svg); tl.textContent=lab;
+    if(BIG)st.aRef={k:fk,c,ctx:box.querySelector('canvas.pts').getContext('2d'),xs,ys,lineAt,bRaw,bPar,W,H,ln:lnEl,ring:ringEl,lab:tl}; }
   const sig=c.ctl.p[0]<0.05;
   $('#aChips').innerHTML=`<span class="chip">bivariate slope <b>${sgn(bRaw)}</b></span><span class="chip">holding ${VK[st.x2].short} constant <b class="k-b1">${sgn(bPar)}</b> (p ${c.ctl.p[0]<0.001?'< .001':'= '+c.ctl.p[0].toFixed(3).replace(/^0/,'')})</span><span class="chip ${partial?'strong':''}">${partial?'Now showing leftovers against leftovers':'Now showing the raw data'}</span>`;
   $('#rampLab').parentElement.parentElement.style.display=''; $('#ghostLab').parentElement.style.display='';
@@ -2028,7 +2061,7 @@ function stepText(){ const c=core(), i=st.trace, x2=VK[st.x2].short, x1=VK[st.x1
     partial:`<b>Step 4. Plot leftovers against leftovers.</b> Each ${DAT.unit} moves to its two leftovers, so ${nm} lands at X₁ leftover ${ex>=0?'+':'−'}${fx(st.x1,Math.abs(ex))}, Y leftover ${ey>=0?'+':'−'}${r(Math.abs(ey))} (shifted back to the means so the axes keep familiar units). The slope of this cloud, <b>${sgn(c.ctl.b[0])}</b>, is exactly ${x1}'s coefficient holding ${x2} constant.`};
   $('#aStep').innerHTML=T[st.view]; }
 function renderSticks(slide){
-  const c=core(), box=$('#aChart'); box.innerHTML='';
+  cancelAnimationFrame(st.sAnim); const c=core(), box=$('#aChart'); clearBox(box);
   const isY=st.view==='ylo', X2=c.X2, Yv=isY?Y:c.X1, f=ols([X2],Yv), a=f.b[1], b=f.b[0];
   const W=Math.max(300,box.clientWidth),H=Math.round(Math.min(470,Math.max(320,W*0.55))),m={l:52,r:16,t:22,b:44};
   let xlo=Math.min(...X2),xhi=Math.max(...X2),ylo=Math.min(...Yv),yhi=Math.max(...Yv);
@@ -2039,7 +2072,16 @@ function renderSticks(slide){
   axes(svg,{W,H,m,xs,ys,xlo,xhi,ylo,yhi,xt:xtick(st.x2),yt:yfmt,xl:VK[st.x2].name+' (X₂) →',yl:'↑ '+(isY?DAT.ylong+' (Y)':VK[st.x1].name+' (X₁)')});
   el('line',{x1:xs(xlo),y1:ys(a+b*xlo),x2:xs(xhi),y2:ys(a+b*xhi),stroke:css('--ink'),'stroke-width':2.5},svg);
   const g=el('g',{},svg), mv=[];
-  for(let i=0;i<N;i++){const x=X2[i],y=Yv[i],yh=a+b*x,up=y>=yh,on=i===st.trace;
+  if(BIG){ /* one canvas: every point starts on the line and slides out by its leftover, its stick growing behind it */
+    const ctx=ptLayer(box,svg,W,H),c2=css('--s2'),c1=css('--s1'),PX=[],PY=[],PH=[],UP=[];
+    for(let i=0;i<N;i++){const yh=a+b*X2[i];PX.push(xs(X2[i]));PY.push(ys(Yv[i]));PH.push(ys(yh));UP.push(Yv[i]>=yh);}
+    const paint=e=>{ctx.clearRect(0,0,W,H);const YY=PY.map((y,i)=>PH[i]+(y-PH[i])*e),mv=e<1;for(const up of [true,false]){ctx.strokeStyle=up?c2:c1;ctx.fillStyle=up?c2:c1;ctx.globalAlpha=.8;
+        if(mv){for(let i=0;i<N;i++)if(UP[i]===up){const a_=Math.min(PH[i],YY[i]);ctx.fillRect(PX[i]-.9,a_,1.8,Math.abs(YY[i]-PH[i]));}}
+        else{ctx.lineWidth=1.8;ctx.beginPath();for(let i=0;i<N;i++)if(UP[i]===up){ctx.moveTo(PX[i],PH[i]);ctx.lineTo(PX[i],YY[i]);}ctx.stroke();}
+        ctx.globalAlpha=1;pts(ctx,PX,YY,i=>UP[i]===up,2,mv);}};
+    if(slide){const t0=performance.now()+120;const go=now=>{const p=Math.max(0,Math.min(1,(now-t0)/700)),e=1-Math.pow(1-p,3);paint(e);if(p<1)st.sAnim=requestAnimationFrame(go);};paint(0);st.sAnim=requestAnimationFrame(go);}else paint(1);
+    box._hits={x:PX,y:PY,tip:i=>{const x=X2[i],y=Yv[i],yh=a+b*x;return `<b>${DAT.states[i]}</b><br>${VK[st.x2].short}: ${fx(st.x2,x)}<br>${isY?DAT.ytip+' '+y.toFixed(1)+'%':VK[st.x1].short+': '+fx(st.x1,y)} · predicted ${isY?yh.toFixed(1)+'%':fx(st.x1,yh)}<br>leftover ${y-yh>=0?'+':'−'}${isY?Math.abs(y-yh).toFixed(1):fx(st.x1,Math.abs(y-yh))}`;}}; }
+  else for(let i=0;i<N;i++){const x=X2[i],y=Yv[i],yh=a+b*x,up=y>=yh,on=i===st.trace;
     const sk=el('line',{x1:xs(x),x2:xs(x),y1:ys(yh),y2:ys(y),stroke:up?css('--s2'):css('--s1'),'stroke-width':on?3.5:1.8,opacity:on?1:.8},g);
     const ci=el('circle',{cx:xs(x),cy:ys(y),r:on?6.5:(N>1000?2:4.5),fill:up?css('--s2'):css('--s1'),stroke:css('--surface'),'stroke-width':N>1000?.3:1.2},g);
     bindTip(ci,()=>`<b>${DAT.states[i]}</b><br>${VK[st.x2].short}: ${fx(st.x2,x)}<br>${isY?DAT.ytip+' '+y.toFixed(1)+'%':VK[st.x1].short+': '+fx(st.x1,y)} · predicted ${isY?yh.toFixed(1)+'%':fx(st.x1,yh)}<br>leftover ${y-yh>=0?'+':'−'}${isY?Math.abs(y-yh).toFixed(1):fx(st.x1,Math.abs(y-yh))}`);
@@ -2051,7 +2093,6 @@ function renderSticks(slide){
     if(slide){ const ring=svg.lastChild.previousSibling; mv.push([null,ring,ys(yh)-Yp,lv>=0]); t.animate([{opacity:0},{opacity:1}],{duration:260,delay:620,fill:'backwards'}); } }
   /* every point starts on the line, at what X₂ predicts for it, and slides out by its leftover while its stick grows behind it */
   if(slide&&mv.length&&svg.animate){ const o={duration:700,delay:120,easing:'cubic-bezier(.25,.8,.25,1)',fill:'backwards'};
-    if(N>1000) g.animate([{opacity:0},{opacity:1}],{duration:500,delay:120,fill:'backwards'}); /* big datasets: one fade for all the sticks instead of thousands of separate ones */
     mv.forEach(([sk,ci,dy,up])=>{ if(Math.abs(dy)<.5) return; ci.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],o);
       if(sk&&N<=1000){ sk.style.transformBox='fill-box'; sk.style.transformOrigin=up?'50% 100%':'50% 0%'; sk.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],o); } }); }
   $('#aChips').innerHTML=`<span class="chip">The line predicts ${isY?DAT.yshort:VK[st.x1].short} from ${VK[st.x2].short}</span><span class="chip">Points <span style="color:var(--s2-ink);font-weight:600">above the line</span> have positive leftovers</span><span class="chip">Points <span style="color:var(--s1-ink);font-weight:600">below</span> have negative leftovers</span>`;
