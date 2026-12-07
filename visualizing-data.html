@@ -1148,10 +1148,6 @@ details.tryit .linkish{background:none;border:0;padding:0;color:var(--s1-ink,var
   --rs-chamfer-in:polygon(var(--rs-cut-in) 0,100% 0,100% calc(100% - var(--rs-cut-in)),calc(100% - var(--rs-cut-in)) 100%,0 100%,0 var(--rs-cut-in));
   --rs-chamfer-sm:polygon(var(--rs-cut-sm) 0,100% 0,100% calc(100% - var(--rs-cut-sm)),calc(100% - var(--rs-cut-sm)) 100%,0 100%,0 var(--rs-cut-sm)) }
 
-/* the shape sorter: a voter's color is the variable itself, so it stays orange and blue in every setting */
-html.rs #sorter{--s1:#004C97;--s1-line:#004C97;--s1-ink:#004C97;--s1-edge:transparent;--s2:#C25E00;--s2-ink:#9A4A00}
-@media (prefers-color-scheme:dark){html.rs:not([data-theme="light"]) #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}}
-html.rs[data-theme="dark"] #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}
 
 /* ===== 1. page ===== */
 html.rs body{background:var(--rs-page)}
@@ -1222,6 +1218,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
 @media (prefers-reduced-motion:reduce){html.rs .rs-cb{transition:none}}
 html.rs :is(.tile.mid){color:var(--rs-on-s1)!important}
 :root.rs.rs{--q1:#B9E1DF;--q2:#72C5C1;--q3:#3FA9A6;--q4:#237A78;--q5:#12504F}:root.rs.rs[data-cb="1"]{--q1:#C3D0EC;--q2:#8AA0D2;--q3:#5370B4;--q4:#234684;--q5:#142A55}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--q1:#2A5654;--q2:#2F7A77;--q3:#3FA9A6;--q4:#7CCFCB;--q5:#C3EDEA}:root.rs.rs:not([data-theme="light"])[data-cb="1"]{--q1:#2A3D66;--q2:#34589A;--q3:#5679C2;--q4:#8FA9E2;--q5:#CBD8F5}}:root.rs.rs[data-theme="dark"]{--q1:#2A5654;--q2:#2F7A77;--q3:#3FA9A6;--q4:#7CCFCB;--q5:#C3EDEA}:root.rs.rs[data-theme="dark"][data-cb="1"]{--q1:#2A3D66;--q2:#34589A;--q3:#5679C2;--q4:#8FA9E2;--q5:#CBD8F5}
+:root.rs.rs{--miss:var(--s2);--miss-ink:var(--s2-ink);--pz-a:var(--rs-c3);--pz-abg:color-mix(in srgb,var(--rs-c3) 13%,var(--surface));--pz-aink:var(--rs-c3-ink);--databar:#8B939B}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--databar:#6B747D}}:root.rs.rs[data-theme="dark"]{--databar:#6B747D}
 html.rs :is(span.lab,span.pk,span.vb){font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:normal!important}</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script></head>
 <body>
 <nav class="topnav rv" aria-label="Site navigation"><a class="brand" href="index.html"><span class="dot"></span><span class="long">Intro to Political Science Research Methods</span><span class="short">Research methods</span></a><a class="pill ghost" href="index.html">← All modules</a><a class="pill f" href="practice-direction.html" aria-label="Next: Which way does it run?">Next →</a></nav>
@@ -2343,13 +2340,17 @@ const swap=on=>{const p=PAL[mode()],from=on?p.n:p.c,to=on?p.c:p.n,hx={},rg={};
   const fix=v=>v&&v.replace(/#[0-9a-fA-F]{6}\b/g,m=>hx[m.toLowerCase()]||m).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,(m,a,b,c)=>{const k=a+','+b+','+c;return rg[k]?m.replace(k,rg[k]).replace(/\s/g,''):m});
   document.querySelectorAll('main svg:not(.rs-cb svg) *').forEach(e=>{['fill','stroke','stop-color'].forEach(a=>{const v=e.getAttribute(a);if(v&&/#|rgb/.test(v)){const w=fix(v);if(w!==v)e.setAttribute(a,w)}});
     const st=e.getAttribute('style');if(st&&/#|rgb/.test(st)){const w=fix(st);if(w!==st)e.setAttribute('style',w)}})};
+/* colour words: a span.rs-w names the colour its chart draws (data-w is s1, s2 or c3) and follows the color-blind setting */
+const WORDS={n:{s1:'teal',s2:'purple',c3:'gold'},c:{s1:'blue',s2:'gold',c3:'light blue'}};
+const words=()=>{const w=WORDS[H.getAttribute('data-cb')==='1'?'c':'n'];document.querySelectorAll('.rs-w[data-w]').forEach(e=>{let t=w[e.dataset.w];if(!t)return;if(e.hasAttribute('data-cap'))t=t[0].toUpperCase()+t.slice(1);if(e.textContent!==t)e.textContent=t})};
+let wt=0;const wordsLater=()=>{if(H.getAttribute('data-cb')!=='1')return;cancelAnimationFrame(wt);wt=requestAnimationFrame(words)};
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="var(--rs-cbdot1)"/><circle cx="15" cy="12" r="6" fill="var(--rs-cbdot2)" fill-opacity=".92"/></svg>';
-const isChart=p=>!p.matches('#sorter')&&[...p.querySelectorAll('svg,canvas')].some(s=>!s.closest('.rs-cb,button,.sp-badge,summary')&&s.getBoundingClientRect().width>=120);
+const isChart=p=>[...p.querySelectorAll('svg,canvas')].some(s=>!s.closest('.rs-cb,button,.sp-badge,summary')&&s.getBoundingClientRect().width>=120);
 const set=on=>{const was=H.getAttribute('data-cb')==='1';if(on===was)return;swap(on);if(on)H.setAttribute('data-cb','1');else H.removeAttribute('data-cb');
   try{localStorage.setItem('rs-cb',on?'1':'0')}catch(e){}
   document.querySelectorAll('.rs-cb').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));
   /* charts that read their colours when the theme changes redraw now, keeping their state */
-  const t=H.getAttribute('data-theme');H.setAttribute('data-theme',t||'auto');if(!t)H.removeAttribute('data-theme');later()};
+  const t=H.getAttribute('data-theme');H.setAttribute('data-theme',t||'auto');if(!t)H.removeAttribute('data-theme');later();words()};
 const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector(':scope > .rs-cb')||!isChart(p))return;
   const b=document.createElement('button');b.type='button';b.className='rs-cb';b.setAttribute('aria-label','Color-blind-safe colors');b.title='Color-blind-safe colors';
   b.setAttribute('aria-pressed',H.getAttribute('data-cb')==='1'?'true':'false');b.innerHTML=ICON;b.addEventListener('click',()=>set(H.getAttribute('data-cb')!=='1'));p.prepend(b)})};
@@ -2357,6 +2358,7 @@ const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector('
 const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
   const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
 const go=()=>{tagLate();add();edges();new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+  new MutationObserver(wordsLater).observe(document.body,{subtree:true,childList:true});words();
   document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges()},600)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});

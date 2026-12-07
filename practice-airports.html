@@ -1011,10 +1011,6 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
   --rs-chamfer-in:polygon(var(--rs-cut-in) 0,100% 0,100% calc(100% - var(--rs-cut-in)),calc(100% - var(--rs-cut-in)) 100%,0 100%,0 var(--rs-cut-in));
   --rs-chamfer-sm:polygon(var(--rs-cut-sm) 0,100% 0,100% calc(100% - var(--rs-cut-sm)),calc(100% - var(--rs-cut-sm)) 100%,0 100%,0 var(--rs-cut-sm)) }
 
-/* the shape sorter: a voter's color is the variable itself, so it stays orange and blue in every setting */
-html.rs #sorter{--s1:#004C97;--s1-line:#004C97;--s1-ink:#004C97;--s1-edge:transparent;--s2:#C25E00;--s2-ink:#9A4A00}
-@media (prefers-color-scheme:dark){html.rs:not([data-theme="light"]) #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}}
-html.rs[data-theme="dark"] #sorter{--s1-line:#6FA8E8;--s1-ink:#86B6EF;--s1-edge:#6AD1E3;--s2:#D2702A;--s2-ink:#F0A06A}
 
 /* ===== 1. page ===== */
 html.rs body{background:var(--rs-page)}
@@ -1085,7 +1081,8 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
 @media (prefers-reduced-motion:reduce){html.rs .rs-cb{transition:none}}
 
 :root.rs.rs{--c1:var(--s1);--c2:var(--s2);--c3:var(--rs-c3);--c3-ink:var(--rs-c3-ink);--c4:var(--rs-c4)}
-:root.rs.rs{--q1:#E2F3F2;--q2:#A9DCDA;--q3:#6CC0BD;--q4:#3FA9A6;--q5:#237A78;--q6:#12504F}:root.rs.rs[data-cb="1"]{--q1:#E3E9F5;--q2:#B3C3E3;--q3:#7C95C9;--q4:#4C69A8;--q5:#234684;--q6:#142A55}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--q1:#1F3B3A;--q2:#1F5654;--q3:#2B7D7A;--q4:#3FA9A6;--q5:#7CCFCB;--q6:#C3EDEA}:root.rs.rs:not([data-theme="light"])[data-cb="1"]{--q1:#1C2840;--q2:#23396A;--q3:#34589A;--q4:#5679C2;--q5:#8FA9E2;--q6:#CBD8F5}}:root.rs.rs[data-theme="dark"]{--q1:#1F3B3A;--q2:#1F5654;--q3:#2B7D7A;--q4:#3FA9A6;--q5:#7CCFCB;--q6:#C3EDEA}:root.rs.rs[data-theme="dark"][data-cb="1"]{--q1:#1C2840;--q2:#23396A;--q3:#34589A;--q4:#5679C2;--q5:#8FA9E2;--q6:#CBD8F5}</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script></head>
+:root.rs.rs{--q1:#E2F3F2;--q2:#A9DCDA;--q3:#6CC0BD;--q4:#3FA9A6;--q5:#237A78;--q6:#12504F}:root.rs.rs[data-cb="1"]{--q1:#E3E9F5;--q2:#B3C3E3;--q3:#7C95C9;--q4:#4C69A8;--q5:#234684;--q6:#142A55}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--q1:#1F3B3A;--q2:#1F5654;--q3:#2B7D7A;--q4:#3FA9A6;--q5:#7CCFCB;--q6:#C3EDEA}:root.rs.rs:not([data-theme="light"])[data-cb="1"]{--q1:#1C2840;--q2:#23396A;--q3:#34589A;--q4:#5679C2;--q5:#8FA9E2;--q6:#CBD8F5}}:root.rs.rs[data-theme="dark"]{--q1:#1F3B3A;--q2:#1F5654;--q3:#2B7D7A;--q4:#3FA9A6;--q5:#7CCFCB;--q6:#C3EDEA}:root.rs.rs[data-theme="dark"][data-cb="1"]{--q1:#1C2840;--q2:#23396A;--q3:#34589A;--q4:#5679C2;--q5:#8FA9E2;--q6:#CBD8F5}
+:root.rs.rs{--mapA:var(--s1);--c4-ink:var(--s2-ink);--databar:#8B939B}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--databar:#6B747D}}:root.rs.rs[data-theme="dark"]{--databar:#6B747D}</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script></head>
 <body data-neutral="1">
 <style>
 :root{--c4:#7b4bb3;--c4-ink:#64379a;--mapA:#004C97}
@@ -1803,7 +1800,7 @@ function renderSamp(){
   txt(svg,4,12,'↑ number of samples',{class:'axlab'}); txt(svg,W-m.r,H-4,'sample share with an airport →',{class:'axlab','text-anchor':'end'});
   if(!D.length) txt(svg,(m.l+W-m.r)/2,(m.t+H-m.b)/2,'Press Draw 1 to take your first sample',{'text-anchor':'middle',class:'mlab halo',fill:css('--muted')});
   const sq=$('#sq2');
-  if(lastSample&&lastSample.length===n){sq.innerHTML=lastSample.map(i=>`<i class="${S[i]?'y':''}"></i>`).join('');const k=lastSample.reduce((s,i)=>s+S[i],0);$('#last2').innerHTML=`<b>${k} of ${n}</b> had an airport, which is a sample share of <b>${pc(k/n)}</b> <span style="color:var(--muted)">(blue = airport)</span>.`;}
+  if(lastSample&&lastSample.length===n){sq.innerHTML=lastSample.map(i=>`<i class="${S[i]?'y':''}"></i>`).join('');const k=lastSample.reduce((s,i)=>s+S[i],0);$('#last2').innerHTML=`<b>${k} of ${n}</b> had an airport, which is a sample share of <b>${pc(k/n)}</b> <span style="color:var(--muted)">(<span class="rs-w" data-w="s1">teal</span> = airport)</span>.`;}
   else {sq.innerHTML='';$('#last2').innerHTML='Press <b>Draw 1</b>.';}
   const md=D.length?mean(D):NaN, sdd=D.length>1?sdv(D):NaN;
   $('#kv2').innerHTML=`<tr><td>Samples drawn</td><td>${com(D.length)}</td></tr><tr><td>Mean of sample shares</td><td>${D.length?pc(md):'—'}</td></tr><tr><td>SD of sample shares</td><td>${D.length>1?pc(sdd,2):'—'}</td></tr><tr><td>Theory: SE = SD / √n</td><td>${pc(se,2)}</td></tr>`;
@@ -2539,13 +2536,17 @@ const swap=on=>{const p=PAL[mode()],from=on?p.n:p.c,to=on?p.c:p.n,hx={},rg={};
   const fix=v=>v&&v.replace(/#[0-9a-fA-F]{6}\b/g,m=>hx[m.toLowerCase()]||m).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,(m,a,b,c)=>{const k=a+','+b+','+c;return rg[k]?m.replace(k,rg[k]).replace(/\s/g,''):m});
   document.querySelectorAll('main svg:not(.rs-cb svg) *').forEach(e=>{['fill','stroke','stop-color'].forEach(a=>{const v=e.getAttribute(a);if(v&&/#|rgb/.test(v)){const w=fix(v);if(w!==v)e.setAttribute(a,w)}});
     const st=e.getAttribute('style');if(st&&/#|rgb/.test(st)){const w=fix(st);if(w!==st)e.setAttribute('style',w)}})};
+/* colour words: a span.rs-w names the colour its chart draws (data-w is s1, s2 or c3) and follows the color-blind setting */
+const WORDS={n:{s1:'teal',s2:'purple',c3:'gold'},c:{s1:'blue',s2:'gold',c3:'light blue'}};
+const words=()=>{const w=WORDS[H.getAttribute('data-cb')==='1'?'c':'n'];document.querySelectorAll('.rs-w[data-w]').forEach(e=>{let t=w[e.dataset.w];if(!t)return;if(e.hasAttribute('data-cap'))t=t[0].toUpperCase()+t.slice(1);if(e.textContent!==t)e.textContent=t})};
+let wt=0;const wordsLater=()=>{if(H.getAttribute('data-cb')!=='1')return;cancelAnimationFrame(wt);wt=requestAnimationFrame(words)};
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="var(--rs-cbdot1)"/><circle cx="15" cy="12" r="6" fill="var(--rs-cbdot2)" fill-opacity=".92"/></svg>';
-const isChart=p=>!p.matches('#sorter')&&[...p.querySelectorAll('svg,canvas')].some(s=>!s.closest('.rs-cb,button,.sp-badge,summary')&&s.getBoundingClientRect().width>=120);
+const isChart=p=>[...p.querySelectorAll('svg,canvas')].some(s=>!s.closest('.rs-cb,button,.sp-badge,summary')&&s.getBoundingClientRect().width>=120);
 const set=on=>{const was=H.getAttribute('data-cb')==='1';if(on===was)return;swap(on);if(on)H.setAttribute('data-cb','1');else H.removeAttribute('data-cb');
   try{localStorage.setItem('rs-cb',on?'1':'0')}catch(e){}
   document.querySelectorAll('.rs-cb').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));
   /* charts that read their colours when the theme changes redraw now, keeping their state */
-  const t=H.getAttribute('data-theme');H.setAttribute('data-theme',t||'auto');if(!t)H.removeAttribute('data-theme');later()};
+  const t=H.getAttribute('data-theme');H.setAttribute('data-theme',t||'auto');if(!t)H.removeAttribute('data-theme');later();words()};
 const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector(':scope > .rs-cb')||!isChart(p))return;
   const b=document.createElement('button');b.type='button';b.className='rs-cb';b.setAttribute('aria-label','Color-blind-safe colors');b.title='Color-blind-safe colors';
   b.setAttribute('aria-pressed',H.getAttribute('data-cb')==='1'?'true':'false');b.innerHTML=ICON;b.addEventListener('click',()=>set(H.getAttribute('data-cb')!=='1'));p.prepend(b)})};
@@ -2553,6 +2554,7 @@ const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector('
 const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
   const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
 const go=()=>{tagLate();add();edges();new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+  new MutationObserver(wordsLater).observe(document.body,{subtree:true,childList:true});words();
   document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges()},600)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});
