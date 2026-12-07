@@ -1055,6 +1055,7 @@ button.sn-pulse{background:var(--snbg)!important;border:1.5px solid var(--sng)!i
 @media (prefers-reduced-motion:reduce){button.sn-pulse{animation:none}}
 html.presenting .sn{display:none}
 .sn .snl{min-height:1.45em}
+.sn .sn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.sn .snl{min-height:2.9em}}
 </style>
 <style id="eyebrows">.kick.kick.kick,.kicker.kicker.kicker,span[class="tag"].tag.tag,p.dz.dz.dz,p.mk.mk.mk,.eyeb.eyeb.eyeb{text-transform:none!important;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important}</style><style id="restylecss">
@@ -1135,9 +1136,16 @@ html.rs :is(button,select,.seg):not(.skwrap *):not(.drawer *){--page:var(--rs-bt
   background:var(--rs-ui)!important;color:var(--rs-ui-text)!important;border-color:var(--rs-ui)!important;box-shadow:none!important}
 
 /* ===== 5. color-blind switch: the same 24px icon button on every chart panel ===== */
-html.rs .rs-cb{position:absolute;top:-12px;right:18px;z-index:2;width:24px;height:24px;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;
+html.rs .rs-cb{position:absolute;top:8px;right:8px;z-index:2;width:24px;height:24px;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;
   border:1px solid var(--rs-edge);background:var(--rs-panel);color:var(--ink);clip-path:var(--rs-chamfer-sm)}
 html.rs .rs-cb svg{width:18px;height:18px;display:block}
+html.rs .rs-cbpad{padding-right:34px!important;box-sizing:border-box}
+html.rs .rs-cbtop{padding-top:40px!important}
+/* steppers whose named chips are the only progress marker: the current chip is solid */
+html.rs .xt .chips span.on{background:var(--rs-ui);border-color:var(--rs-ui);color:var(--rs-ui-text);font-weight:600}
+html.rs .tl .tlrow button[aria-current="step"]{background:color-mix(in srgb,var(--s1) 14%,var(--surface))!important;border-color:var(--rs-ui)!important}
+html.rs .tlrow button.on b{color:var(--s1-ink)!important}
+@media (max-width:420px){html.rs .seg button{padding-left:8px!important;padding-right:8px!important}}
 html.rs .rs-cb[aria-pressed="true"]{border-color:var(--ink);background:var(--rs-btn)}
 html.rs .rs-cb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 
@@ -2302,7 +2310,7 @@ renderAll();
 </script>
 <script id="rvshelf">(()=>{const fit=()=>document.querySelectorAll('.shelf2').forEach(s=>{const h=s.previousElementSibling;s.classList.remove('scroll');const over=s.scrollWidth>s.clientWidth+4;s.classList.toggle('scroll',over);if(h&&h.classList.contains('mhd'))h.classList.toggle('swipe',over);if(!s._w){s._w=1;const pv=h&&h.querySelector('.shnav.prev'),nx=h&&h.querySelector('.shnav.next');const upd=()=>{if(!pv||!nx)return;const m=s.scrollWidth-s.clientWidth;pv.hidden=s.scrollLeft<8;nx.hidden=s.scrollLeft>m-8;};const go=d=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;s.scrollBy({left:d*Math.max(160,s.clientWidth*.8),behavior:rm?'auto':'smooth'});};if(pv)pv.addEventListener('click',()=>go(-1));if(nx)nx.addEventListener('click',()=>go(1));s.addEventListener('scroll',()=>{if(s.scrollLeft>24&&h)h.classList.add('swiped');upd();},{passive:true});s._u=upd;}if(s._u)s._u();});let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});if(document.readyState==='loading')addEventListener('DOMContentLoaded',fit);else fit();addEventListener('load',fit);})();document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.tapterm');if(!b)return;var n=document.getElementById(b.getAttribute('aria-controls'));if(!n)return;n.hidden=!n.hidden;b.setAttribute('aria-expanded',String(!n.hidden));});
 </script>
-<script id="a11y">(function(){
+<script id="a11y-js">(function(){
 function txt(n){const c=n.cloneNode(true);c.querySelectorAll('select,option,input,button,script,style,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim();}
 function named(e){return e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||(e.labels&&e.labels.length)||e.querySelector&&e.querySelector(':scope > title');}
 function fix(){
@@ -2407,7 +2415,8 @@ lazy(box,build);
    "Next: ..." line until the last step. One SN({...}) call per stepper; configs live in scripts/steppers.py.
    cfg: root (selector), next (selector inside root), read(root) -> {i (1-based), n, names?} or null,
         word ('Step'|'Cell'|'Card'), lines {i: text} (omit for count-only decks), count (true: count only, no pulse),
-        min (ms to wait before the pulse, for animations that do not touch the DOM), doneText(n) optional. */
+        min (ms to wait before the pulse, for animations that do not touch the DOM), doneText(n) optional,
+        chips (true: the stepper's own named chips show progress, so only the Next line shows; the count is read to screen readers only). */
 (function(){
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 window.SN=function(cfg){
@@ -2418,7 +2427,7 @@ window.SN=function(cfg){
   if(!el){el=document.createElement('div');el.className='sn';el.dataset.for=cfg.next;el.setAttribute('aria-live','polite')}
   if(el.previousElementSibling!==row)row.after(el);
   return el}
- function refresh(){const root=R();if(!root)return;const st=cfg.read(root);let btn=root.querySelector(cfg.next);const anchor=btn||(st&&st.i>=st.n&&cfg.alt?root.querySelector(cfg.alt):null);
+ function refresh(np){const root=R();if(!root)return;const st=cfg.read(root);let btn=root.querySelector(cfg.next);const anchor=btn||(st&&st.i>=st.n&&cfg.alt?root.querySelector(cfg.alt):null);
   root.querySelectorAll('.sn-pulse').forEach(b=>b.classList.remove('sn-pulse'));
   const old=root.querySelector('.sn[data-for="'+cfg.next+'"]');
   if(!st||!anchor||!anchor.offsetParent){if(old&&!anchor)old.remove();return}
@@ -2427,8 +2436,9 @@ window.SN=function(cfg){
   const dots='<span class="snd" aria-hidden="true">'+Array.from({length:st.n},(_,k)=>'<i class="'+(k<st.i-1||last?'on':k===st.i-1?'cur':'')+'"'+(st.names&&st.names[k]?' title="'+st.names[k].replace(/"/g,'&quot;')+'"':'')+'></i>').join('')+'</span>';
   const line=!last&&cfg.lines?(typeof cfg.lines==='function'?cfg.lines(st):cfg.lines[st.i]):'';
   const lab=cfg.label?cfg.label(st,last):last?'Done: '+st.n+' of '+st.n:w+' '+st.i+' of '+st.n;
-  el.innerHTML=(cfg.noCount?'':'<span class="snc">'+lab+'</span>')+dots+(cfg.lines?'<span class="snl"'+(line?'':' aria-hidden="true" style="visibility:hidden"')+'>'+(line?'Next: '+line:'&nbsp;')+'</span>':'');
-  if(pressed&&!last&&btn&&!btn.disabled&&!RM.matches)btn.classList.add('sn-pulse')}
+  const sr=cfg.chips?'<span class="sn-sr">'+lab+(st.names&&st.names[st.i-1]?': '+st.names[st.i-1]:'')+'</span>':'';
+  el.innerHTML=sr+(cfg.noCount||cfg.chips?'':'<span class="snc">'+lab+'</span>')+(cfg.chips?'':dots)+(cfg.lines?'<span class="snl"'+(line?'':' aria-hidden="true" style="visibility:hidden"')+'>'+(line?'Next: '+line:'&nbsp;')+'</span>':'');
+  if(!np&&pressed&&!last&&btn&&!btn.disabled&&!RM.matches)btn.classList.add('sn-pulse')}
  function settle(){clearTimeout(timer);clearTimeout(quietT);if(mo)mo.disconnect();const root=R();if(!root)return;const t0=Date.now(),min=cfg.min||350;
   const done=()=>{if(mo)mo.disconnect();clearTimeout(timer);refresh()};
   const quiet=()=>{clearTimeout(quietT);quietT=setTimeout(()=>{if(Date.now()-t0>=min)done();else quietT=setTimeout(done,min-(Date.now()-t0))},260)};
@@ -2437,14 +2447,14 @@ window.SN=function(cfg){
   const b=e.target.closest(cfg.next);root.querySelectorAll('.sn-pulse').forEach(x=>x.classList.remove('sn-pulse'));
   if(b&&root.contains(b)){pressed=true;if(cfg.onNext)cfg.onNext(root)}
   else if(e.target.closest('button,a,input,select,label,summary,[role=button]'))pressed=false;
-  settle()},true);
+  settle();if(cfg.chips)setTimeout(()=>refresh(true),60)},true);
  document.addEventListener('toggle',e=>{const root=R();if(root&&(root===e.target||root.contains(e.target)))settle()},true);
  document.addEventListener('change',e=>{const root=R();if(root&&root.contains(e.target)){pressed=false;settle()}});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
  addEventListener('load',refresh)};
 })();
 
-SN({root:'#flDetails',next:'#flNext',alt:'#flPrev',read:r=>{const b=[...r.querySelectorAll('#flSteps button')];const i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true'||x.getAttribute('aria-current')||x.classList.contains('on'));return i<0?null:{i:i+1,n:b.length,names:b.map(x=>x.textContent.replace(/^\d+\s*/,''))}},lines:{1:'bin the dots so the pattern shows.',2:'add the regression lines.',3:'predict ratings from the model.',4:'read the gap between women and men.',5:'compare the two parties.',6:'put both parties in one model.'}});</script>
+SN({root:'#flDetails',next:'#flNext',alt:'#flPrev',chips:true,read:r=>{const b=[...r.querySelectorAll('#flSteps button')];const i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true'||x.getAttribute('aria-current')||x.classList.contains('on'));return i<0?null:{i:i+1,n:b.length,names:b.map(x=>x.textContent.replace(/^\d+\s*/,''))}},lines:{1:'bin the dots so the pattern shows.',2:'add the regression lines.',3:'predict ratings from the model.',4:'read the gap between women and men.',5:'compare the two parties.',6:'put both parties in one model.'}});</script>
 <script id="growjs">/* Grow-in motion for charts: when a chart is redrawn after a click (or first scrolls into view), its bars rise from the
    baseline with a slight left-to-right stagger and its curves draw across at the same time. Never on slider drags,
    never with reduced motion. Hosts are listed per page in scripts/motion.py: GROW(['#skChart', ...]). */
@@ -2562,12 +2572,26 @@ const set=on=>{const was=H.getAttribute('data-cb')==='1';if(on===was)return;swap
 const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector(':scope > .rs-cb')||!isChart(p))return;
   const b=document.createElement('button');b.type='button';b.className='rs-cb';b.setAttribute('aria-label','Color-blind-safe colors');b.title='Color-blind-safe colors';
   b.setAttribute('aria-pressed',H.getAttribute('data-cb')==='1'?'true':'false');b.innerHTML=ICON;b.addEventListener('click',()=>set(H.getAttribute('data-cb')!=='1'));p.prepend(b)})};
+/* the switch sits 8px inside the panel's top-right corner. Whatever row it lands on gives up room at its right end, so the switch never covers a title, link or label */
+const clear=()=>document.querySelectorAll('.rs-cb').forEach(b=>{const p=b.parentElement,r=b.getBoundingClientRect();if(!r.width)return;
+  for(let n=0;n<3;n++){let hit=null;
+    for(const e of p.querySelectorAll('*')){if(e===b||b.contains(e)||e.contains(b))continue;const inS=e.closest('svg');if(inS?!/^(text|tspan)$/i.test(e.tagName):e.children.length&&!/^(canvas|button|a|select|input|img)$/i.test(e.tagName))continue;
+      const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;let rs=[e.getBoundingClientRect()];
+      if(!/^canvas$/i.test(e.tagName)&&e.textContent.trim()){const g=document.createRange();g.selectNodeContents(e);rs=[...g.getClientRects()]}
+      if(rs.some(t=>t.width&&t.left<r.right+4&&t.right>r.left-4&&t.top<r.bottom+2&&t.bottom>r.top-2)){hit=e;break}}
+    if(!hit)return;
+    let c=hit;while(c.parentElement&&c.parentElement!==p&&(/^inline/.test(getComputedStyle(c).display)||c.parentElement.getBoundingClientRect().height<140))c=c.parentElement;
+    if(c.classList.contains('rs-cbpad'))return;const over=()=>[c,...c.querySelectorAll('*')].filter(x=>x.scrollWidth>x.clientWidth+1).length,o0=over();c.classList.add('rs-cbpad');
+    /* a row that is already full keeps its width, and the switch gets a strip of its own above it */
+    const cr=c.getBoundingClientRect().right-34;
+    if(over()>o0||[...c.querySelectorAll('button,a,input,select')].some(x=>{const q=x.getBoundingClientRect();return q.width&&q.right>cr+1})){c.classList.remove('rs-cbpad');p.classList.add('rs-cbtop');return}}});
+let ct=0;const clearLater=()=>{clearTimeout(ct);ct=setTimeout(clear,150)};
 /* containers that page scripts build after load are tagged the same way as the ones in the page itself */
 const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
   const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
-const go=()=>{tagLate();add();edges();new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+const go=()=>{tagLate();add();edges();clear();addEventListener('resize',clearLater);addEventListener('load',clearLater);new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
   new MutationObserver(wordsLater).observe(document.body,{subtree:true,childList:true});words();
-  document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges()},600)};
+  document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges();clear()},600)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});
 })();

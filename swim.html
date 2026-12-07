@@ -261,7 +261,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);
 requestAnimationFrame(frame);
 })();
 </script>
-<script id="a11y">(function(){
+<script id="a11y-js">(function(){
 function txt(n){const c=n.cloneNode(true);c.querySelectorAll('select,option,input,button,script,style,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim();}
 function named(e){return e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||(e.labels&&e.labels.length)||e.querySelector&&e.querySelector(':scope > title');}
 function fix(){

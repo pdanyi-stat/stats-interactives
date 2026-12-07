@@ -1123,9 +1123,16 @@ html.rs :is(button,select,.seg):not(.skwrap *):not(.drawer *){--page:var(--rs-bt
   background:var(--rs-ui)!important;color:var(--rs-ui-text)!important;border-color:var(--rs-ui)!important;box-shadow:none!important}
 
 /* ===== 5. color-blind switch: the same 24px icon button on every chart panel ===== */
-html.rs .rs-cb{position:absolute;top:-12px;right:18px;z-index:2;width:24px;height:24px;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;
+html.rs .rs-cb{position:absolute;top:8px;right:8px;z-index:2;width:24px;height:24px;padding:0;margin:0;display:grid;place-items:center;cursor:pointer;
   border:1px solid var(--rs-edge);background:var(--rs-panel);color:var(--ink);clip-path:var(--rs-chamfer-sm)}
 html.rs .rs-cb svg{width:18px;height:18px;display:block}
+html.rs .rs-cbpad{padding-right:34px!important;box-sizing:border-box}
+html.rs .rs-cbtop{padding-top:40px!important}
+/* steppers whose named chips are the only progress marker: the current chip is solid */
+html.rs .xt .chips span.on{background:var(--rs-ui);border-color:var(--rs-ui);color:var(--rs-ui-text);font-weight:600}
+html.rs .tl .tlrow button[aria-current="step"]{background:color-mix(in srgb,var(--s1) 14%,var(--surface))!important;border-color:var(--rs-ui)!important}
+html.rs .tlrow button.on b{color:var(--s1-ink)!important}
+@media (max-width:420px){html.rs .seg button{padding-left:8px!important;padding-right:8px!important}}
 html.rs .rs-cb[aria-pressed="true"]{border-color:var(--ink);background:var(--rs-btn)}
 html.rs .rs-cb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 
@@ -1592,7 +1599,7 @@ $$('.ws[data-ws]').forEach(ws => worksheet(ws, prev));
   if (location.hash === '#present') window.addEventListener('load', () => setTimeout(() => enter(0), 300));
 })();
 </script>
-<script id="a11y">(function(){
+<script id="a11y-js">(function(){
 function txt(n){const c=n.cloneNode(true);c.querySelectorAll('select,option,input,button,script,style,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim();}
 function named(e){return e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||(e.labels&&e.labels.length)||e.querySelector&&e.querySelector(':scope > title');}
 function fix(){
@@ -1641,12 +1648,26 @@ const set=on=>{const was=H.getAttribute('data-cb')==='1';if(on===was)return;swap
 const add=()=>{document.querySelectorAll(PANEL).forEach(p=>{if(p.querySelector(':scope > .rs-cb')||!isChart(p))return;
   const b=document.createElement('button');b.type='button';b.className='rs-cb';b.setAttribute('aria-label','Color-blind-safe colors');b.title='Color-blind-safe colors';
   b.setAttribute('aria-pressed',H.getAttribute('data-cb')==='1'?'true':'false');b.innerHTML=ICON;b.addEventListener('click',()=>set(H.getAttribute('data-cb')!=='1'));p.prepend(b)})};
+/* the switch sits 8px inside the panel's top-right corner. Whatever row it lands on gives up room at its right end, so the switch never covers a title, link or label */
+const clear=()=>document.querySelectorAll('.rs-cb').forEach(b=>{const p=b.parentElement,r=b.getBoundingClientRect();if(!r.width)return;
+  for(let n=0;n<3;n++){let hit=null;
+    for(const e of p.querySelectorAll('*')){if(e===b||b.contains(e)||e.contains(b))continue;const inS=e.closest('svg');if(inS?!/^(text|tspan)$/i.test(e.tagName):e.children.length&&!/^(canvas|button|a|select|input|img)$/i.test(e.tagName))continue;
+      const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;let rs=[e.getBoundingClientRect()];
+      if(!/^canvas$/i.test(e.tagName)&&e.textContent.trim()){const g=document.createRange();g.selectNodeContents(e);rs=[...g.getClientRects()]}
+      if(rs.some(t=>t.width&&t.left<r.right+4&&t.right>r.left-4&&t.top<r.bottom+2&&t.bottom>r.top-2)){hit=e;break}}
+    if(!hit)return;
+    let c=hit;while(c.parentElement&&c.parentElement!==p&&(/^inline/.test(getComputedStyle(c).display)||c.parentElement.getBoundingClientRect().height<140))c=c.parentElement;
+    if(c.classList.contains('rs-cbpad'))return;const over=()=>[c,...c.querySelectorAll('*')].filter(x=>x.scrollWidth>x.clientWidth+1).length,o0=over();c.classList.add('rs-cbpad');
+    /* a row that is already full keeps its width, and the switch gets a strip of its own above it */
+    const cr=c.getBoundingClientRect().right-34;
+    if(over()>o0||[...c.querySelectorAll('button,a,input,select')].some(x=>{const q=x.getBoundingClientRect();return q.width&&q.right>cr+1})){c.classList.remove('rs-cbpad');p.classList.add('rs-cbtop');return}}});
+let ct=0;const clearLater=()=>{clearTimeout(ct);ct=setTimeout(clear,150)};
 /* containers that page scripts build after load are tagged the same way as the ones in the page itself */
 const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
   const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
-const go=()=>{tagLate();add();edges();new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+const go=()=>{tagLate();add();edges();clear();addEventListener('resize',clearLater);addEventListener('load',clearLater);new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
   new MutationObserver(wordsLater).observe(document.body,{subtree:true,childList:true});words();
-  document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges()},600)};
+  document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges();clear()},600)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});
 })();
