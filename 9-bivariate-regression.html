@@ -1236,20 +1236,20 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 <!-- galton 3d: start -->
 <style>
 #galton3d .g3wrap{position:relative;margin:10px -16px 0;background:#161B21;clip-path:var(--rs-chamfer,none);overflow:hidden}
-#galton3d canvas{display:block;width:100%;height:clamp(420px,min(76vh,128vw),620px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#galton3d canvas{display:block;width:100%;height:clamp(360px,min(70vh,108vw),620px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #galton3d canvas.drag{cursor:grabbing}
 #galton3d .g3cam{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #galton3d .g3cam button{padding:5px 10px;font:500 13px var(--font-body);background:rgba(38,46,54,.92)!important;color:#E9EDF1!important;border:1px solid rgba(255,255,255,.22)!important}
 #galton3d .g3cam button[aria-pressed="true"]{background:#3FA9A6!important;color:#0B0D10!important;border-color:#3FA9A6!important}
 #galton3d .g3cam .zb{min-width:34px;font-weight:600}
 #galton3d .g3hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
-#galton3d .g3ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;margin:12px 0 6px}
+#galton3d .g3ctl{display:grid;grid-template-columns:auto minmax(160px,240px) minmax(160px,240px);justify-content:start;gap:10px 18px;align-items:end;margin:10px 0 4px}
 #galton3d .g3ctl .ctl{display:grid;gap:5px;min-width:0}
 #galton3d .lab{font-size:13px;color:var(--muted);font-weight:500}
 #galton3d .lab b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;margin-left:4px}
-#galton3d input[type=range]{width:min(240px,72vw);accent-color:var(--rs-ui,var(--s1))}
+#galton3d input[type=range]{width:100%;max-width:240px;accent-color:var(--rs-ui,var(--s1))}
 #galton3d .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-#galton3d .key{margin-top:10px}
+#galton3d .key{margin-top:6px;gap:2px 12px}
 #galton3d .g3s{display:inline-block;width:14px;height:10px;flex:none}
 #galton3d .g3s.pt{width:10px;height:10px;border-radius:50%;background:var(--g3pt)}
 #galton3d .g3s.ln{height:0;border-top:3px solid var(--g3ln)}
@@ -1257,32 +1257,33 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 #galton3d .g3s.tr{height:0;border-top:2px dashed var(--ink)}
 #galton3d .g3s.sl{background:var(--muted);opacity:.7}
 #galton3d .g3s.cu{height:8px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0}
-#galton3d .chips{margin-top:10px}
+#galton3d .chips{margin-top:8px;gap:5px 6px}
+#galton3d .chips .chip{padding:3px 8px;font-size:13px}
+@media (max-width:560px){#galton3d .g3ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#galton3d .g3ctl .ctl:first-child{grid-column:1/-1}}
 #galton3d .lede p{margin:0 0 10px;max-width:75ch}
 @media (min-width:900px){#galton3d .g3wrap{margin-left:-16px;margin-right:-16px}}
 </style>
 <figure id="galton3d" class="rs-p g3fig">
   <div class="fighead"><h2>Slopes from many samples</h2></div>
   <div class="lede">
-    <p>Before we test the slope in our one sample of states, it helps to watch what happens to slopes when we can draw as many samples as we like from a population we know. This board is a Galton board built in three dimensions. Each marble falls through five layers of pyramids, and every pyramid knocks it one step left or right, which sets its X, and one step toward you or away from you, which sets its Y. Where a marble lands on the floor is one case, so each drop of n marbles makes a small scatterplot, and we fit a least-squares line through it just as we did in A.</p>
-    <p>You set the true slope in the population with the slider. At 0, X and Y have no relationship at all, which is the world H₀ describes. Even so, every sample shows some slope, because the marbles never land in a perfectly flat cloud. After each fit, the line slides to the center of the floor, so its right end points at its slope on the wall to the right, and a thin slab stacks up there. After many samples, those slabs form the sampling distribution of the slope, and the white curve shows the shape statistical theory predicts for it. The spread of that pile is the standard error of b.</p>
-    <p>Our states give us only one sample, so in D we cannot simply drop more marbles. Instead we build the same pile of chance slopes from the one sample we have, by shuffling it.</p>
+    <p>Before we test the slope in our one sample of states, it helps to see what slopes do when we can draw as many samples as we like from a population we know. Each marble falls through five layers of pyramids, and every pyramid knocks it one step along X and one step along Y. A drop of n marbles makes a small scatterplot, and we fit a least-squares line through it as we did in A.</p>
+    <p>With the true slope at 0, X and Y are unrelated, which is the world H₀ describes, yet every sample still shows some slope. Each line slides to the center of the floor so that its right end points at its slope on the wall, where a slab stacks up. Many samples build the sampling distribution of the slope, and its spread is the standard error of b. In D we have only one sample, so we build the same pile by shuffling it.</p>
   </div>
-  <div class="btns"><button class="primary" id="g3One">Drop one sample</button><button id="g3Run" aria-pressed="false">Run</button><button id="g3Hund">+100 samples</button><button id="g3Clr">Clear</button></div>
+  <div class="btns"><button class="primary" id="g3One">One sample</button><button id="g3Run" aria-pressed="false">Run</button><button id="g3Hund" aria-label="Add 100 samples">+100</button><button id="g3Clr">Clear</button></div>
   <div class="g3wrap" id="g3Wrap">
     <canvas id="g3Cv" role="img" aria-label="A three-dimensional Galton board. Marbles fall through layers of pyramids onto a floor, a least-squares line is fit to each sample, and the slopes stack up on a wall to the right."></canvas>
     <div class="g3cam"><button type="button" id="g3Top" aria-pressed="false">View from above</button><button type="button" id="g3Home">Reset view</button><button type="button" class="zb" id="g3Out" aria-label="Zoom out">−</button><button type="button" class="zb" id="g3In" aria-label="Zoom in">+</button></div>
   </div>
   <p class="g3hint" id="g3Hint"></p>
-  <div class="key"><span><i class="g3s pt"></i>marbles in this sample</span><span><i class="g3s ln"></i>least-squares line for this sample</span><span><i class="g3s gh"></i>lines from earlier samples</span><span><i class="g3s tr"></i>true slope in the population</span><span><i class="g3s sl"></i>slopes stacked on the wall</span><span><i class="g3s cu"></i>the curve theory predicts</span></div>
+  <div class="key"><span><i class="g3s pt"></i>this sample</span><span><i class="g3s ln"></i>its line</span><span><i class="g3s gh"></i>earlier lines</span><span><i class="g3s tr"></i>true slope</span><span><i class="g3s sl"></i>stacked slopes</span><span><i class="g3s cu"></i>theory</span></div>
   <div class="g3ctl">
     <div class="ctl"><span class="lab" id="g3Sl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="g3Sl" id="g3Speed"></div></div>
-    <div class="ctl"><label class="lab" for="g3B">True slope in the population<b id="g3Bv">0.00</b></label><input type="range" id="g3B" min="-0.25" max="0.25" step="0.05" value="0"></div>
-    <div class="ctl"><label class="lab" for="g3N">Marbles per sample, n<b id="g3Nv">35</b></label><input type="range" id="g3N" min="15" max="80" step="5" value="35"></div>
+    <div class="ctl"><label class="lab" for="g3B">True slope<b id="g3Bv">0.00</b></label><input type="range" id="g3B" min="-0.25" max="0.25" step="0.05" value="0"></div>
+    <div class="ctl"><label class="lab" for="g3N">Marbles, n<b id="g3Nv">35</b></label><input type="range" id="g3N" min="15" max="80" step="5" value="35"></div>
   </div>
   <div class="chips" id="g3Chips"></div>
   <p class="say" id="g3Say" aria-live="polite"></p>
-  <figcaption>Try this. Leave the true slope at 0 and press <b>+100 samples</b> a few times. The pile centers on 0 even though hardly any single sample has a slope of exactly 0. Then move n from 15 up to 80 and watch the pile narrow, since larger samples give steadier slopes. Finally, set a true slope of 0.25, and the whole pile moves over so that it centers on 0.25.</figcaption>
+  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Then move n from 15 to 80 and the pile narrows, because larger samples give steadier slopes. A true slope of 0.25 moves the whole pile over to 0.25.</figcaption>
 </figure>
 <script>
 (()=>{
@@ -1460,9 +1461,9 @@ function box(x0,x1,z0,z1,h,top,front,side,lines){const a=P(x0,h,z0),b=P(x1,h,z0)
 // ---- text
 const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3);
 function chips(){const M=slopes.length,se=seH();let mean=0,sd=0;if(M){mean=slopes.reduce((a,b)=>a+b,0)/M;if(M>1)sd=Math.sqrt(slopes.reduce((a,b)=>a+(b-mean)**2,0)/(M-1))}
-  $('g3Chips').innerHTML=`<span class="chip">samples <b>${M.toLocaleString()}</b></span><span class="chip">this sample's slope <b>${cur&&M?sg(slopes[M-1]):'–'}</b></span><span class="chip">mean of the slopes <b>${M?sg(mean):'–'}</b></span><span class="chip">SD of the slopes <b>${M>1?sd.toFixed(3):'–'}</b></span><span class="chip">standard error from theory <b>${se.toFixed(3)}</b></span>`;
+  $('g3Chips').innerHTML=`<span class="chip">samples <b>${M.toLocaleString()}</b></span><span class="chip">this slope <b>${cur&&M?sg(slopes[M-1]):'–'}</b></span><span class="chip">mean <b>${M?sg(mean):'–'}</b></span><span class="chip">SD <b>${M>1?sd.toFixed(3):'–'}</b></span><span class="chip">SE from theory <b>${se.toFixed(3)}</b></span>`;
   const el=$('g3Say');if(M<20){el.textContent=M?'':'';return}
-  el.textContent=`After ${M.toLocaleString()} samples of ${n} marbles, the slopes average ${sg(mean)}, close to the true slope of ${beta.toFixed(2)}, and their SD is ${sd.toFixed(3)}. Theory predicts a standard error of ${se.toFixed(3)}. That spread from sample to sample is what the standard error of b estimates when all we have is one sample.`}
+  el.textContent=`After ${M.toLocaleString()} samples, the slopes average ${sg(mean)} with an SD of ${sd.toFixed(3)}, close to the true slope of ${beta.toFixed(2)} and the standard error of ${se.toFixed(3)} that theory predicts.`}
 // ---- controls
 function clear(){hist.fill(0);slopes=[];ghosts=[];cur=null;fresh=[];pulses=[];chips();kick()}
 function setRun(on){running=on;$('g3Run').setAttribute('aria-pressed',on);if(on){wait=0;if(!cur||cur.ph==='done')start();kick()}}
@@ -1495,7 +1496,7 @@ $('g3Home').addEventListener('click',()=>{$('g3Top').setAttribute('aria-pressed'
 $('g3Top').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);go(on?{yaw:0,pitch:1.5,zoom:1,px:0,py:0}:{...home(),zoom:1,px:0,py:0})});
 function go(t){if(RM.matches){Object.assign(cam,t);kick();return}camTo=t;kick()}
 function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const fresh0=!Wc;Wc=r.width;Hc=r.height;dpr=Math.min(2,window.devicePixelRatio||1);
-  if(fresh0)Object.assign(cam,home());$('g3Hint').textContent=matchMedia('(pointer: coarse)').matches?'Drag sideways to turn the board, and pinch with two fingers to zoom in or move around.':'Drag to turn the board, and pinch on a trackpad or hold Ctrl while you scroll to zoom.';draw()}
+  if(fresh0)Object.assign(cam,home());$('g3Hint').textContent=matchMedia('(pointer: coarse)').matches?'Drag sideways to turn the board, and pinch to zoom.':'Drag to turn the board, and pinch or hold Ctrl and scroll to zoom.';draw()}
 cols();new ResizeObserver(size).observe(cv);
 new MutationObserver(()=>{cols();spr={};chips();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-cb','data-theme']});
 size();chips();
