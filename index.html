@@ -563,14 +563,21 @@ html.rs .stata-wrap pre.stata{border-radius:0}
 html.rs section.amberbox > .tag{position:static!important;display:inline-block;margin:0 0 8px;transform:none!important}
 
 /* ===== 4. chamfered corners, top-left and bottom-right only: 6px on controls, with the edge redrawn across each cut (scripted colour), and an inset focus ring ===== */
-html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard){border-radius:0!important;clip-path:var(--rs-chamfer-sm)}
-html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard).rs-cn{background-image:linear-gradient(to bottom right,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0),
-  linear-gradient(to top left,transparent 4.243px,var(--rs-ce,var(--axis)) 4.243px,var(--rs-ce,var(--axis)) calc(4.243px + var(--rs-bw,1px)),transparent 0)!important;
-  background-position:0 0,100% 100%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg > label,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard){border-radius:0!important;clip-path:var(--rs-chamfer-sm)}
+html.rs .rs-cn{background-image:linear-gradient(to bottom right,transparent calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071 + var(--rs-bw,1px)),transparent 0),
+  linear-gradient(to top left,transparent calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071 + var(--rs-bw,1px)),transparent 0)!important;
+  background-position:0 0,100% 100%!important;background-size:var(--rs-cs,6px) var(--rs-cs,6px)!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+/* rule: any other box with rounded corners gets the same cut, top-left and bottom-right. 6px on small boxes, 12px on large ones (tagged by script) */
+html.rs .rs-ch{border-radius:0!important;clip-path:polygon(var(--rs-cs,6px) 0,100% 0,100% calc(100% - var(--rs-cs,6px)),calc(100% - var(--rs-cs,6px)) 100%,0 100%,0 var(--rs-cs,6px))}
+/* rule: grouped controls are separate buttons 4px apart. The group itself has no frame, so no faint line shows in the cut corners */
+html.rs .seg{border:0!important;background:transparent!important;clip-path:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:inline-flex;flex-wrap:wrap;gap:4px!important}
+html.rs .seg > :is(button,label){border:1px solid var(--rs-edge)!important;margin:0!important}
+html.rs .seg > :is(button[aria-pressed="true"],button[aria-checked="true"],input:checked + label){border-color:var(--rs-ui)!important}
 html.rs .seg label,html.rs .seg span{border-radius:0!important}
-html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard):focus-visible{outline:2px solid currentColor!important;outline-offset:-4px!important}
-html.rs :is(select,input):focus-visible{outline-color:var(--rs-ui)!important}
-html.rs .seg input:focus-visible + label{outline:2px solid currentColor!important;outline-offset:-4px!important}
+/* focus: no rectangular ring across the cut corners, and nothing at all after a tap or click. A keyboard user gets a bar along the inside bottom edge. */
+html.rs :is(:is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg > label,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard),.rs-ch):focus,html.rs .seg input:focus + label{outline:none!important}
+:root.rs.rs.rs[data-input="key"] :is(:is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg > label,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard),.rs-ch):focus-visible,:root.rs.rs.rs[data-input="key"] .seg input:focus-visible + label{box-shadow:inset 0 -3px 0 currentColor!important}
+:root.rs.rs.rs[data-input="key"] :is(select,input):focus-visible{box-shadow:inset 0 -3px 0 var(--rs-ui)!important}
 html.rs :is(button,select,.seg):not(.skwrap *):not(.drawer *){--page:var(--rs-btn)}
 /* pressed and primary controls use the interface teal, not the chart color, so white text stays readable */
 :root.rs.rs :is(button.primary,button[aria-pressed="true"]:not(.dsbtn):not(.rs-cb),[role="radio"][aria-checked="true"],.seg input[type=radio]:checked+label,[role="radiogroup"] input[type=radio]:checked+label,.xt .cards button[aria-pressed="true"]):not(.skwrap *){
@@ -588,7 +595,7 @@ html.rs .tl .tlrow button[aria-current="step"]{background:color-mix(in srgb,var(
 html.rs .tlrow button.on b{color:var(--s1-ink)!important}
 @media (max-width:420px){html.rs .seg button{padding-left:8px!important;padding-right:8px!important}}
 html.rs .rs-cb[aria-pressed="true"]{border-color:var(--ink);background:var(--rs-btn)}
-html.rs .rs-cb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+html.rs .rs-cb:focus{outline:none}html.rs[data-input="key"] .rs-cb:focus-visible{box-shadow:inset 0 -3px 0 var(--ink)}
 
 
 /* ===== 7. labels in the body font, normal case, no letter spacing ===== */
@@ -666,12 +673,33 @@ window.addEventListener('load',run);new MutationObserver(run).observe(document.d
 })();</script><script id="restylejs">
 (function(){
 const H=document.documentElement;
-const PANEL='.rs-p,.rs-t', CTRL='button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard', CAND='main figure,main section.dcard,main section.card,main section.controls,main section.amberbox,main section.wexbox,main section.hcard,#readint,.learn > section,main details.skdrawer,main section:not([class]),main div.act,main div.ord,main .out > div,main section.fljumpbox,main section.ctlcard,main section.helpcard,main section.intro,main section.ph', ACTS='button,input,select,textarea,canvas,table,details.spss,details.tryit,details.stata-wrap,[draggable],.card-v,.tile,.otile,.dk-card,.door';
+const PANEL='.rs-p,.rs-t', CTRL='button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg > label,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard', CAND='main figure,main section.dcard,main section.card,main section.controls,main section.amberbox,main section.wexbox,main section.hcard,#readint,.learn > section,main details.skdrawer,main section:not([class]),main div.act,main div.ord,main .out > div,main section.fljumpbox,main section.ctlcard,main section.helpcard,main section.intro,main section.ph', ACTS='button,input,select,textarea,canvas,table,details.spss,details.tryit,details.stata-wrap,[draggable],.card-v,.tile,.otile,.dk-card,.door';
 /* the edge across each cut corner takes the control's own border colour and width */
 const edge=el=>{const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,img=cs.backgroundImage;
   if(img!=='none'&&!el.classList.contains('rs-cn'))return;
   el.style.setProperty('--rs-ce',bw>0?cs.borderTopColor:'transparent');el.style.setProperty('--rs-bw',(bw||1)+'px');el.classList.add('rs-cn')};
-const edges=()=>document.querySelectorAll(CTRL).forEach(edge);
+const edges=()=>{document.querySelectorAll(CTRL).forEach(edge);chamfer();spread()};
+/* every other visible box with rounded corners is cut the same way. Chart marks, the shelf, SPSS, Present mode and exam tabs keep their shapes. */
+const SKIN='.shelf2,.sitestrip,.skwrap,.drawer,.pv-bar,.mast,svg,details.spss,.spsswin,.sp-sheet,.ctab,.bar,.bin,.fill,.track,.meter',SKIP=SKIN+',.shnav,.sp-badge,.mini,.pv-open,.rs-cb,.jbbeans,.bead,.dot,canvas,img,input[type=range],input[type=checkbox],input[type=radio],.rs-p,.rs-t';
+const seen=new WeakSet();
+const chamfer=()=>{for(const e of document.querySelectorAll('main *:not(svg *):not(.shelf2 *)')){if(seen.has(e))continue;const r=e.getBoundingClientRect();if(!r.width)continue;seen.add(e);
+  if(e.matches(SKIP)||e.closest(SKIN)||e.matches(CTRL))continue;const cs=getComputedStyle(e);const br=parseFloat(cs.borderTopLeftRadius)||0;if(br<2.5||cs.clipPath!=='none')continue;
+  if(r.width<18||r.height<14)continue;if(Math.abs(r.width-r.height)<3&&br>=Math.min(r.width,r.height)/2-1)continue;
+  if(cs.display==='inline'&&e.getClientRects().length>1)continue;
+  if(e.getAttribute('role')==='tooltip'||/(^|\s)\w*(tip|tooltip|pop|bubble|tt)(\s|$)/i.test(e.className))continue;
+  if([...e.querySelectorAll('*')].slice(0,60).some(k=>{const q=k.getBoundingClientRect();return q.width&&(q.left<r.left-1||q.right>r.right+1||q.top<r.top-1||q.bottom>r.bottom+1)}))continue;
+  if(['::before','::after'].some(ps=>{const q=getComputedStyle(e,ps);return q.content!=='none'&&q.position==='absolute'}))continue;
+  const tr=v=>v==='rgba(0, 0, 0, 0)'||v==='transparent';const bw=parseFloat(cs.borderTopWidth)||0;
+  if(tr(cs.backgroundColor)&&!bw&&cs.boxShadow==='none'&&cs.backgroundImage==='none')continue;
+  const c=r.height>=64&&r.width>=120?12:Math.min(6,Math.round(Math.min(r.width,r.height)/4));e.style.setProperty('--rs-cs',c+'px');e.classList.add('rs-ch');
+  if(bw>0&&cs.backgroundImage==='none'){e.style.setProperty('--rs-ce',cs.borderTopColor);e.style.setProperty('--rs-bw',bw+'px');e.classList.add('rs-cn')}}};
+/* controls that sit side by side never touch: 4px apart */
+const spread=()=>{document.querySelectorAll(CTRL+',.rs-ch').forEach(e=>{const p=e.previousElementSibling;if(!p||!p.matches(CTRL+',.rs-ch')||e.closest('.skwrap,.pv-bar'))return;const a=p.getBoundingClientRect(),b=e.getBoundingClientRect();
+  if(!a.width||!b.width||Math.abs(a.top-b.top)>3||b.left-a.right>2||b.left<a.right-2)return;const par=e.parentElement,d=getComputedStyle(par).display;
+  if(/flex|grid/.test(d)){par.style.columnGap='4px';par.style.rowGap=par.style.rowGap||'4px'}else e.style.marginLeft='4px'})};
+/* focus rings only after the keyboard is used */
+addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow')||e.key==='Enter'||e.key===' ')H.setAttribute('data-input','key')},true);
+addEventListener('pointerdown',()=>H.removeAttribute('data-input'),true);
 let et=0;const later=()=>{cancelAnimationFrame(et);et=requestAnimationFrame(edges)};
 /* palettes for the color-blind switch, so charts already drawn with literal colours change in place */
 const mode=()=>{const t=H.getAttribute('data-theme');return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'d':'l'};
@@ -716,6 +744,7 @@ const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.
   const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
 const go=()=>{tagLate();add();edges();clear();addEventListener('resize',clearLater);addEventListener('load',clearLater);new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
   new MutationObserver(wordsLater).observe(document.body,{subtree:true,childList:true});words();
+  let ht=0;new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(()=>{chamfer();spread()},400)}).observe(document.body,{subtree:true,childList:true});
   document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges();clear()},600)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 addEventListener('pageshow',()=>{let on=false;try{on=localStorage.getItem('rs-cb')==='1'}catch(e){}set(on)});
