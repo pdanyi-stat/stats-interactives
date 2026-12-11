@@ -1252,8 +1252,19 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <div class="status" id="aStatus"></div>
     <div class="chart" id="aChart"></div>
     <p class="callout" id="aNote"></p>
-  </figure>
-
+  </figure><!-- galton callback: start -->
+<style>
+.gbx{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:18px 0 4px}
+.gbx h3{margin:0 0 4px;font-size:19px}
+.gbx p{margin:0;font-size:14.5px;color:var(--ink);max-width:70ch}
+.gbx .wexgo{font-weight:700;color:#1d1600;background:var(--tag);text-decoration:none;white-space:nowrap;padding:8px 14px;border-radius:7px}
+</style>
+<section class="rs-p amberbox wex gbx" aria-labelledby="gbxH">
+  <span class="tag">Galton board</span>
+  <div><h3 id="gbxH">Two groups on the Galton board</h3><p>The Galton board in Module 6 shows this comparison in miniature. Make one kind of cat thirsty and another kind hungry, and their two means pull apart, while each mean still wobbles a little from one drop to the next. A difference-in-means test asks the same question of two real groups, which is whether the gap between their sample means is larger than that wobble alone would produce.</p></div>
+  <a class="wexgo" href="6-sampling-distributions.html#galton">Open the Galton board</a>
+</section>
+<!-- galton callback: end -->
   <figure class="rs-p" id="sec-the-sampling-distribution-of">
     <div class="fighead"><h2><span class="step">B</span>The sampling distribution of the difference</h2></div>
     <p class="sub">Every draw computes one difference, x̄₁ − x̄₂, and drops it onto the axis. The shaded band holds the middle <span class="lvl">95</span>% of all differences so far. The line at zero marks the value the null hypothesis claims.</p>
