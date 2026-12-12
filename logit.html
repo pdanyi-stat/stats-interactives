@@ -1403,12 +1403,15 @@ function drawWall(){const bwz=(2*BMAX/NB)*KW,mx=Math.max(1,...hist),st=Math.min(
   const fr={};for(const f of fresh)if(f.t>=0)fr[f.i]=f;
   const order=[...Array(NB).keys()].sort((a,b)=>prj(WALLX,0,zOfB(binMid(b))).d-prj(WALLX,0,zOfB(binMid(a))).d);
   for(const i of order){const c=hist[i];if(!c)continue;const z=zOfB(binMid(i)),f=fr[i];
-    let len=c*st,newL=0,glow=0,off=0;if(f&&f.k===c-1){const t=Math.min(1,f.t/.55);newL=st;len-=st;glow=Math.max(0,1-f.t/1.5);off=(1-t)*(1-t)*1.4-Math.sin(t*Math.PI)*.08*(1-t)}
+    let len=c*st,newL=0,glow=0,lift=0;if(f&&f.k===c-1){const t=Math.min(1,f.t/.45);newL=st;len-=st;glow=Math.max(0,1-f.t/1.5);lift=t<1?(1-t)*(1-t)*.9+Math.abs(Math.sin(t*Math.PI*2))*.05*(1-t):0}
     if(len>0){box(WALLX,WALLX+len,z-hw,z+hw,H,'#9AA3AD','#7A838D','#5E666F');if(st>.06)for(let k=1;k*st<len-1e-6;k++)seg(P(WALLX+k*st,H,z-hw),P(WALLX+k*st,H,z+hw),'rgba(20,24,28,.45)',1)}
-    if(newL){const x0=WALLX+len+off;box(x0,x0+newL,z-hw,z+hw,H,mixc('#9AA3AD',C.ln,glow),mixc('#7A838D',C.ln,glow*.8),mixc('#5E666F',C.ln,glow*.6))}}
-  if(slopes.length>=5){const se=seH(),M=slopes.length,bw=2*BMAX/NB,pk=M*bw/(se*Math.sqrt(2*Math.PI));ctx.beginPath();
+    if(newL){const x0=WALLX+len;boxUp(x0,x0+newL,z-hw,z+hw,lift,H,mixc('#9AA3AD',C.ln,glow),mixc('#7A838D',C.ln,glow*.8),mixc('#5E666F',C.ln,glow*.6))}}
+  if(slopes.length>=30){const se=seH(),M=slopes.length,bw=2*BMAX/NB,pk=M*bw/(se*Math.sqrt(2*Math.PI));ctx.beginPath();
     for(let k=0;k<=120;k++){const b=-BMAX+k/120*2*BMAX,v=pk*Math.exp(-.5*((b-beta)/se)**2)*st;const q=P(WALLX+v,H+.02,zOfB(b));k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}
     ctx.strokeStyle='#F4F6F8';ctx.lineWidth=2;ctx.stroke()}}
+function boxUp(x0,x1,z0,z1,y,h,top,front,side){const a=P(x0,y+h,z0),b=P(x1,y+h,z0),c=P(x1,y+h,z1),d=P(x0,y+h,z1),a0=P(x0,y,z0),b0=P(x1,y,z0),c0=P(x1,y,z1);
+  if(y>.02){ctx.fillStyle='rgba(0,0,0,.3)';poly([P(x0,0,z0),P(x1,0,z0),P(x1,0,z1),P(x0,0,z1)],'rgba(0,0,0,.3)')}
+  poly([a,b,b0,a0],front);poly([b,c,c0,b0],side);poly([a,b,c,d],top,'rgba(20,24,28,.55)',.8)}
 function box(x0,x1,z0,z1,h,top,front,side){const a=P(x0,h,z0),b=P(x1,h,z0),c=P(x1,h,z1),d=P(x0,h,z1),a0=P(x0,0,z0),b0=P(x1,0,z0),c0=P(x1,0,z1);
   poly([a,b,b0,a0],front);poly([b,c,c0,b0],side);poly([a,b,c,d],top,'rgba(20,24,28,.55)',.8)}
 // ---- text
