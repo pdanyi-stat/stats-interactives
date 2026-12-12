@@ -1198,7 +1198,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
   <div class="fighead"><h2>S-curves from many samples</h2></div>
   <div class="lede">
     <p>In ordinary regression, Y can take any value. In logistic regression, Y is yes or no, so the model predicts the probability that Y = 1, and that probability bends into an S-shaped curve instead of a straight line. This board makes such data. Each marble drops from a nozzle somewhere along X, lands on a roof-shaped ridge, and rolls off one side or the other, so it ends up in the back gutter (Y = 1) or the front gutter (Y = 0). A drop of marbles makes one sample, and we fit a logistic curve through it.</p>
-    <p>The slider sets the true slope, b₁, which is how much the log-odds of Y = 1 change for each step of one in X. At 0 the ridge sits straight and every marble has an even chance of either gutter, which is the world H₀ describes, yet every sample still shows some slope. The dashed tangent marks where each curve is steepest, and where the curve crosses p = .5 the probability climbs by b₁/4 for each step of one in X. The slope of each fitted curve then stacks up as a slab beside the board on the right, and many samples build the sampling distribution of b₁.</p>
+    <p>The slider sets the true slope, b₁, which is how much the log-odds of Y = 1 change for each step of one in X. At 0 the ridge sits straight and every marble has an even chance of either gutter, which is the world H₀ describes, yet every sample still shows some slope. The dashed tangent marks where each curve is steepest. There, at p = .5, the probability climbs by b₁/4 for each step of one in X. Where a curve ends at the right edge of the floor depends only on its slope, so a short pulse carries that end straight across to the ruler beside the board, and a slab drops there. Many samples build the sampling distribution of b₁.</p>
   </div>
   <div class="g3top">
     <div class="btns"><button class="primary" id="lgOne">One sample</button><button id="lgRun" aria-pressed="false">Run</button><button id="lgHund" aria-label="Add 100 samples">+100</button><button id="lgClr">Clear</button></div>
@@ -1209,13 +1209,13 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
     <div class="ctl"><label class="lab" for="lgN">Marbles, n<b id="lgNv">40</b></label><input type="range" id="lgN" min="20" max="100" step="4" value="40"></div>
   </div>
   <div class="g3wrap" id="lgWrap">
-    <canvas id="lgCv" role="img" aria-label="A three-dimensional Galton board for logistic regression. Marbles drop from nozzles along X onto a roof-shaped ridge and roll into a Y equals 1 gutter or a Y equals 0 gutter, a logistic curve is fit to each sample, and the slopes stack up beside the board on the right."></canvas>
+    <canvas id="lgCv" role="img" aria-label="A three-dimensional Galton board for logistic regression. Marbles drop from nozzles along X onto a roof-shaped ridge and roll into a Y equals 1 gutter or a Y equals 0 gutter, a logistic curve is fit to each sample, and each curve's end is carried across to a ruler beside the board, where its slope stacks up."></canvas>
     <div class="g3cam"><button type="button" id="lgTop" aria-pressed="false">View from above</button><button type="button" id="lgHome">Reset view</button><button type="button" class="zb" id="lgOut" aria-label="Zoom out">−</button><button type="button" class="zb" id="lgIn" aria-label="Zoom in">+</button></div>
   </div>
   <div class="key"><span><i class="g3s pt"></i>Y = 1</span><span><i class="g3s p0"></i>Y = 0</span><span><i class="g3s ln"></i>this sample's curve</span><span><i class="g3s tg"></i>its steepest tangent</span><span><i class="g3s gh"></i>earlier curves</span><span><i class="g3s tr"></i>true curve</span><span><i class="g3s sl"></i>stacked slopes</span><span><i class="g3s cu"></i>theory</span></div>
   <p class="g3stat" id="lgChips"></p>
   <p class="sr" id="lgSay" aria-live="polite"></p>
-  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Raise n and the pile narrows. With a small n the pile runs a little wider than the curve, and with a strong slope it also leans to the right, because theory's bell is a large-sample shape. A slope past ±1.5 is counted in the numbers below the board but not stacked. Each curve is fit by maximum likelihood with Firth's small-sample correction, which keeps the fit finite when one gutter catches every marble on one side. <span id="lgHint"></span></figcaption>
+  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Raise n and the pile narrows. The ruler shares the floor's scale, so its b₁ marks bunch up toward the ends, where the curves flatten near 0 and 1. That squeezes the pile on the side that runs toward an end, and the theory curve is squeezed the same way. With a small n the pile also runs a little wider than theory, because theory's bell is a large-sample shape. The board sets the intercept at 0, so every curve crosses p = .5 at X = 0 and only b₁ is fit. Each curve is fit by maximum likelihood with Firth's small-sample correction, which keeps the fit finite when one gutter catches every marble on one side. <span id="lgHint"></span></figcaption>
 </figure>
 <script>
 (()=>{
@@ -1225,28 +1225,28 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const pool=new Uint32Array(2048);let pi=pool.length;
 const rnd=()=>{if(pi>=pool.length){crypto.getRandomValues(pool);pi=0}return pool[pi++]/4294967296};
 // ---- the board. X runs along the floor, the Y = 1 gutter is at the back and the Y = 0 gutter at the front.
-const HX=6,HZ=3.4,G=2.7,XS=2,NN=21,NOZ=Array.from({length:NN},(_,i)=>-HX*.88+i*(HX*1.76)/(NN-1)),JIT=.11;
-const RA=2.35,RB=1.75,RW=.45,RL=HX*.94,TY=4.3,NZ=3.55;
-const WALLX=HX+1,BMAX=1.5,NB=41,OUT=2.6;
-const binOf=b=>Math.max(0,Math.min(NB-1,Math.floor((b+BMAX)/(2*BMAX)*NB)));
-const binMid=i=>-BMAX+(i+.5)*2*BMAX/NB;
-const zOfB=b=>Math.max(-BMAX,Math.min(BMAX,b))/BMAX*HZ*.92;   // a plain b1 ruler along the floor's right edge, the same length as the floor is deep
-const CA=1,SA=0,UT=OUT+.35;   // the wall lies flat at the floor's right edge; u is distance out from its foot
-const Wp=(u,z,n=0)=>P(WALLX+u*CA-n*SA,u*SA+n*CA,z);                // n lifts a point off the face
 const pz=p=>(p-.5)*2*G;                         // a probability drawn on the floor
 const lg=v=>v>30?1:v<-30?0:1/(1+Math.exp(-v));
+const HX=6,HZ=3.4,G=2.7,XS=3,NN=21,NOZ=Array.from({length:NN},(_,i)=>-HX*.88+i*(HX*1.76)/(NN-1)),JIT=.11;
+const RA=2.35,RB=1.75,RW=.45,RL=HX*.94,TY=4.3,NZ=3.55;
+const WALLX=HX+.8,NB=61,OUT=2.6,XE=HX/XS;
+// the ruler uses the floor's own scale: a curve that ends at height z on the floor's right edge stacks at z on the ruler.
+// With the intercept fixed at 0, that end depends on b1 alone, so the ruler can be marked in b1.
+const zOfB=b=>pz(lg(b*XE));
+const binOfZ=z=>Math.max(0,Math.min(NB-1,Math.floor((z+G)/(2*G)*NB)));
+const binMid=i=>-G+(i+.5)*2*G/NB;
+const CA=1,SA=0,UT=OUT+.35;   // the wall lies flat at the floor's right edge; u is distance out from its foot
+const Wp=(u,z,n=0)=>P(WALLX+u*CA-n*SA,u*SA+n*CA,z);                // n lifts a point off the face
 const crest=x=>Math.max(-.38,Math.min(.38,-beta*(x/XS)*.16));
 let beta=0,n=40,speed=1,running=false;
-// standard error from theory: the large-sample (Fisher information) SE of b1 for this X distribution
-function seH(){let s0=0,s1=0,s2=0,c=0;for(const w of NOZ)for(let j=-5;j<=5;j++){const x=(w+JIT*j/5)/XS,p=lg(beta*x),W=p*(1-p);s0+=W;s1+=W*x;s2+=W*x*x;c++}
-  s0*=n/c;s1*=n/c;s2*=n/c;return Math.sqrt(s0/(s0*s2-s1*s1))}
-// maximum likelihood with Firth's correction, two parameters
-function fitLogit(xs,ys){let b0=0,b1=0;
-  for(let it=0;it<60;it++){let i00=0,i01=0,i11=0;const ps=[];for(let k=0;k<xs.length;k++){const p=lg(b0+b1*xs[k]),w=p*(1-p);ps.push(p);i00+=w;i01+=w*xs[k];i11+=w*xs[k]*xs[k]}
-    const det=i00*i11-i01*i01;if(det<1e-12)break;const a00=i11/det,a01=-i01/det,a11=i00/det;let u0=0,u1=0;
-    for(let k=0;k<xs.length;k++){const x=xs[k],p=ps[k],w=p*(1-p),h=w*(a00+2*a01*x+a11*x*x),r=ys[k]-p+h*(.5-p);u0+=r;u1+=r*x}
-    let d0=a00*u0+a01*u1,d1=a01*u0+a11*u1;d0=Math.max(-1,Math.min(1,d0));d1=Math.max(-1,Math.min(1,d1));b0+=d0;b1+=d1;if(Math.abs(d0)+Math.abs(d1)<1e-9)break}
-  return{b0,b1}}
+// standard error from theory: the large-sample (Fisher information) SE of b1 for this X distribution, intercept fixed at 0
+function seH(){let s2=0,c=0;for(const w of NOZ)for(let j=-5;j<=5;j++){const x=(w+JIT*j/5)/XS,p=lg(beta*x);s2+=p*(1-p)*x*x;c++}return 1/Math.sqrt(s2*n/c)}
+// maximum likelihood with Firth's correction. The board's true intercept is 0, and the fit fixes it there, so only b1 is estimated
+function fitLogit(xs,ys){let b1=0;
+  for(let it=0;it<60;it++){let I=0;const ps=[];for(let k=0;k<xs.length;k++){const p=lg(b1*xs[k]);ps.push(p);I+=p*(1-p)*xs[k]*xs[k]}
+    if(I<1e-12)break;let u=0;for(let k=0;k<xs.length;k++){const x=xs[k],p=ps[k],h=p*(1-p)*x*x/I;u+=(ys[k]-p+h*(.5-p))*x}
+    const d=Math.max(-1,Math.min(1,u/I));b1+=d;if(Math.abs(d)<1e-9)break}
+  return{b0:0,b1}}
 // ---- state
 let past=0,hist=new Array(NB).fill(0),slopes=[],ghosts=[],cur=null,fresh=[],pulses=[],flashes=[];
 const deco=Array.from({length:60},(_,i)=>({x:-RL*.96+i/59*RL*1.92,y:TY-.08+(i%3)*.12,z:((i*7)%5-2)*.09,one:i%2===0}));
@@ -1263,10 +1263,10 @@ function home(){return Wc/Hc<1?HOME_P:HOME_L}
 function prj(x,y,z){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
   const X=x-TX,Y=y-CY,Z=z;const x1=X*cy-Z*sy,z1=-(X*sy+Z*cy);const y2=Y*cp-z1*sp,zc=z1*cp+Y*sp;const f=D/(D-zc);
   return{x:x1*f,y:-y2*f,f,d:zc}}
-const BOX=[[-HX-1.6,0,-HZ],[HX,0,-HZ],[-HX-1.6,0,HZ],[HX,0,HZ],[WALLX+OUT,0,-zOfB(BMAX)-.4],[WALLX+OUT,0,zOfB(BMAX)+.4],[WALLX+UT+.9,0,zOfB(BMAX)+.4],[WALLX+UT+.9,0,-zOfB(BMAX)-1.1],[WALLX-.6,0,-zOfB(BMAX)-1.1],[0,0,-HZ-1],[-RL,TY+.35,-.4],[RL,TY+.35,.4],[-RL,TY+.35,.4],[RL,TY+.35,-.4]];
+const BOX=[[-HX-1.6,0,-HZ],[HX,0,-HZ],[-HX-1.6,0,HZ],[HX,0,HZ],[WALLX+OUT,0,-G-.4],[WALLX+OUT,0,G+.4],[WALLX+UT+1.6,0,G+.4],[WALLX+UT+1.6,0,-G-1.1],[WALLX,0,-G-1.1],[0,0,-HZ-1],[-RL,TY+.35,-.4],[RL,TY+.35,.4],[-RL,TY+.35,.4],[RL,TY+.35,-.4]];
 function fit(){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of BOX){const p=prj(...q);a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.y);d=Math.max(d,p.y)}
-  const m=8,s0=Math.min((Wc-2*m)/(b-a),(Hc-2*m-30)/(d-c));S=s0*cam.zoom;
-  O.x=Wc/2-(a+b)/2*S+cam.px;O.y=(Hc-30)/2-(c+d)/2*S+cam.py}
+  const m=8,LM=Wc<560?58:80,s0=Math.min((Wc-2*m-LM)/(b-a),(Hc-2*m-30)/(d-c));S=s0*cam.zoom;   // LM leaves room for the ruler's labels
+  O.x=(Wc-LM)/2-(a+b)/2*S+cam.px;O.y=(Hc-30)/2-(c+d)/2*S+cam.py}
 const P=(x,y,z)=>{const p=prj(x,y,z);return{x:O.x+p.x*S,y:O.y+p.y*S,f:p.f,d:p.d}};
 // ---- samples
 function draw1(){const w=NOZ[Math.floor(rnd()*NN)]+(rnd()*2-1)*JIT,x=w/XS,y=rnd()<lg(beta*x)?1:0;return{w,x,y}}
@@ -1278,11 +1278,11 @@ function makeSample(){const ms=[];
   const f=solve(ms);return{ms,b0:f.b0,b:f.b1,t:0,ph:'fall',sw:0,gl:0,fade:1}}
 function quick(){const ms=[];for(let k=0;k<n;k++){const d=draw1(),side=d.y?1:-1;ms.push({...d,p:{x:Math.max(-HX+.3,Math.min(HX-.3,d.w+(rnd()-.5)*.3)),y:.17,z:side*G+(rnd()-.5)*.55},on:true,land:1,w2:99,wp:[],trail:[]})}
   const f=solve(ms);return{ms,b0:f.b0,b:f.b1,t:0,ph:'done',sw:1,gl:1,fade:1}}
-function record(s,delay=0){const b=s.b;slopes.push(b);if(Math.abs(b)>BMAX)past++;else{const i=binOf(b);hist[i]++;fresh.push({i,k:hist[i]-1,t:-delay,b})}ghosts.push({b0:s.b0,b1:b});if(ghosts.length>30)ghosts.shift();chips()}
+function record(s,delay=0){const b=s.b;slopes.push(b);{const i=binOfZ(zOfB(b));hist[i]++;fresh.push({i,k:hist[i]-1,t:-delay,b})}ghosts.push({b0:s.b0,b1:b});if(ghosts.length>30)ghosts.shift();chips()}
 // the steepest point of a curve, where p = .5, kept on the floor
 const mid=s=>Math.abs(s.b)>1e-6?Math.max(-HX/XS,Math.min(HX/XS,-s.b0/s.b)):0;
 // ---- timing, in seconds at slow speed
-const T=[.34,.26,.22,.3],T_SWEEP=.6,T_HOLD=.5,T_GLIDE=.65;
+const T=[.34,.26,.22,.3],T_SWEEP=.6,T_HOLD=.5,T_HOP=.4;
 let last=0,raf=0,wait=0;
 function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 function tick(now){raf=0;const dt0=Math.min(.05,(now-last)/1000);last=now;const sp=speed===1?1:speed===2?3.2:1;const dt=dt0*sp;let busy=false;
@@ -1306,8 +1306,8 @@ function stepSample(s,dt){
       m.p={x,y,z};
       if(u>=1){m.w2++;m.u=0;if(b.h)flashes.push({x:b.x,z:b.z,t:1});if(m.w2>=m.wp.length-1){m.land=.01;m.trail.length=0;m.p={x:b.x,y:b.y,z:b.z}}}}
     if(all&&s.ms.every(m=>m.land>=1)){s.ph='fit';s.t=0;if(!RM.matches&&speed===1)pulses.push({t:0,b0:s.b0,b1:s.b});else if(speed===2)pulses.push({t:.35,b0:s.b0,b1:s.b})}}
-  else if(s.ph==='fit'){s.sw=Math.min(1,s.t/T_SWEEP);if(s.t>T_SWEEP+T_HOLD){s.ph='glide';s.t=0}}
-  else if(s.ph==='glide'){const u=Math.min(1,s.t/T_GLIDE);s.gl=u*u*(3-2*u);s.fade=1-.55*s.gl;if(u>=1){s.ph='done';record(s);wait=.35}}}
+  else if(s.ph==='fit'){s.sw=Math.min(1,s.t/T_SWEEP);if(s.t>T_SWEEP+T_HOLD){s.ph='hop';s.t=0;s.hop=0}}
+  else if(s.ph==='hop'){s.hop=Math.min(1,s.t/T_HOP);if(s.hop>=1){s.ph='done';record(s);wait=.35}}}
 function start(){if(RM.matches){cur=quick();cur.fade=.45;record(cur);if(running)wait=.6;kick();return}cur=makeSample();kick()}
 // ---- drawing
 function poly(pts,fill,stroke,lw){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}}
@@ -1339,19 +1339,20 @@ function draw(){
   poly(c,null,'rgba(255,255,255,.55)',1.4);
   let p;
   // the wall: b1 (log-odds) along its foot, the odds ratio along its top edge. H0 sits at b1 = 0, OR = 1
-  {const zA=zOfB(-BMAX)-.25,zB=zOfB(BMAX)+.25;poly([Wp(0,zA),Wp(0,zB),Wp(UT+.3,zB),Wp(UT+.3,zA)],'rgba(60,72,84,.38)','rgba(255,255,255,.14)',1)}
-  seg(Wp(0,zOfB(-BMAX)),Wp(0,zOfB(BMAX)),'rgba(255,255,255,.75)',1.4);
-  seg(Wp(UT,zOfB(-BMAX)),Wp(UT,zOfB(BMAX)),'rgba(255,255,255,.4)',1.1);
+  {const zA=-G-.25,zB=G+.25;poly([Wp(0,zA),Wp(0,zB),Wp(UT+.3,zB),Wp(UT+.3,zA)],'rgba(60,72,84,.38)','rgba(255,255,255,.14)',1)}
+  seg(Wp(0,-G),Wp(0,G),'rgba(255,255,255,.75)',1.4);
+  seg(Wp(UT,-G),Wp(UT,G),'rgba(255,255,255,.4)',1.1);
   seg(Wp(0,0,.01),Wp(UT,0,.01),'rgba(255,255,255,.3)',1,[4,5]);
   const fs=Math.max(10,Math.min(13,S*.34));
-  const lstep=Wc<560?1:.5;
-  for(let t=-1.5;t<=1.501;t+=.5){const z=zOfB(t),zero=Math.abs(t)<.01,lab=Math.abs(t/lstep-Math.round(t/lstep))<.01;
-    seg(P(WALLX,0,z),P(WALLX-.18,0,z),'rgba(255,255,255,.75)',1.2);seg(Wp(UT,z),Wp(UT+.18,z),'rgba(255,255,255,.45)',1.2);
-    ctx.font=`${zero?700:500} ${fs}px ${font}`;ctx.fillStyle=zero?'#F4F6F8':'#C9D0D7';ctx.textAlign='center';
-    if(!lab)continue;let q=P(WALLX-.55,0,z);ctx.fillText(zero?'0':(t>0?'+':'−')+Math.abs(t),q.x,q.y);
-    q=Wp(UT+.5,z);ctx.fillText(zero?'1':Math.exp(t).toFixed(2),q.x,q.y)}
+  // b1 marks sit where a curve with that slope ends, so they bunch up toward the ends, as the curves flatten near 0 and 1
+  const TK=Wc<560?[-1,0,1]:[-1,-.5,-.25,0,.25,.5,1];
+  for(const t of [-2,-1.5,-1,-.75,-.5,-.25,0,.25,.5,.75,1,1.5,2]){const z=zOfB(t),zero=t===0,lab=TK.includes(t);
+    seg(P(WALLX,0,z),P(WALLX+(lab?.16:.09),0,z),`rgba(255,255,255,${lab?.75:.4})`,1.2);seg(Wp(UT,z),Wp(UT+(lab?.18:.1),z),`rgba(255,255,255,${lab?.45:.3})`,1.2);
+    if(!lab)continue;ctx.font=`${zero?700:500} ${fs}px ${font}`;const bw=ctx.measureText('−0.25').width,q=Wp(UT+.3,z);
+    ctx.fillStyle=zero?'#F4F6F8':'#C9D0D7';ctx.textAlign='right';ctx.fillText(zero?'0':(t>0?'+':'−')+Math.abs(t),q.x+bw,q.y);
+    ctx.fillStyle=zero?'#F4F6F8':'#8E98A2';ctx.textAlign='left';ctx.fillText(zero?'1':Math.exp(t).toFixed(2),q.x+bw+fs*.7,q.y)}
   ctx.font=`500 ${fs}px ${font}`;ctx.fillStyle='#C9D0D7';ctx.textAlign='center';
-  p=P(WALLX-.55,0,zOfB(-BMAX)-.75);ctx.fillText('b₁',p.x,p.y);p=Wp(UT+.5,zOfB(-BMAX)-.75);ctx.textAlign='right';ctx.fillText('odds ratio',Math.min(p.x+ctx.measureText('odds ratio').width/2,Wc-6),p.y);
+  {const bw=ctx.measureText('−0.25').width;p=Wp(UT+.3,-G-1.05);ctx.textAlign='right';ctx.fillText('b₁',p.x+bw,p.y);ctx.textAlign='left';ctx.fillStyle='#8E98A2';ctx.fillText('odds ratio',p.x+bw+fs*.7,p.y)}
   // curves from earlier samples, and the true curve
   ghosts.forEach((g,i)=>path(curve(g.b0,g.b1,-HX,HX,.01),`rgba(200,208,216,${(.07+.2*i/ghosts.length).toFixed(3)})`,1.2));
   path(curve(0,beta,-HX,HX,.012),'rgba(255,255,255,.55)',1.3,[6,5]);
@@ -1361,22 +1362,26 @@ function draw(){
   for(const pu of pulses)for(const lag of [0,.18,.36]){const t=pu.t-lag;if(t<=0||t>=1)continue;const off=.2+t*1.6,al=Math.pow(1-t,2);
     for(const sg of [-1,1]){const pts=curve(pu.b0,pu.b1,-HX,HX,.015,sg*off);path(pts,rgba(C.ln,(al*.12).toFixed(3)),8+t*10);path(pts,rgba(C.ln,(al*.4).toFixed(3)),2+t*4)}}
   ctx.restore();
-  // landed marbles, this sample's curve, its tangent, and the spark that carries its slope to the wall
+  // landed marbles, this sample's curve, its tangent, and the short pulse that carries its end to the ruler
   const s=cur;
   if(s){for(const m of s.ms){if(!m.on||!m.land)continue;const q=P(m.p.x,.17,m.p.z),r=Math.max(2.2,.17*S*q.f);const sq=m.land<1?1+.45*Math.sin(m.land*Math.PI):1;
       ctx.globalAlpha=s.fade;ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(q.x+r*.25,q.y+r*.55,r*1.05,r*.45,0,0,7);ctx.fill();
       ball(q.x,q.y-r*.1,r,sq,m.y?C.pt:C.p0);ctx.globalAlpha=1}
     if(s.ph!=='fall'){const sw=1-Math.pow(1-s.sw,3);glowPath(curve(s.b0,s.b,-HX,-HX+2*HX*sw,.03),C.ln,3);
-      if(s.sw>=1){const xm=mid(s)*XS,a=Math.min(1,(s.ph==='fit'?s.t-T_SWEEP:T_HOLD)/.3),half=1.6;
-        // the tangent at the steepest point on the floor, with slope b1·p(1 − p). It then slides to the center (X = 0, p = .5)
-        // and turns to slope b1/4, staying on the floor. The tile lands on the ruler at b1.
-        const p0=lg(s.b0+s.b*xm/XS),k0=s.b*p0*(1-p0),u=s.gl,cx=xm*(1-u),cp=p0+(.5-p0)*u,kk=k0+(s.b/4-k0)*u;
-        const zAt=x=>pz(cp+kk*(x-cx)/XS);
-        let xL=cx-half*(1-u)-(HX+cx)*u,xR=cx+half+(HX-cx-half)*u;
-        if(Math.abs(kk)>1e-9){const lim=(sg)=>cx+((sg*HZ)/(2*G)+.5-cp)*XS/kk;const a1=lim(1),a2=lim(-1);xL=Math.max(xL,Math.min(a1,a2));xR=Math.min(xR,Math.max(a1,a2))}
-        if(u>0){glowPath([P(xL,.04,zAt(xL)),P(xR,.04,zAt(xR))],C.ln,2.2)}
-        else{ctx.globalAlpha=Math.max(0,a);path([P(xL,.035,zAt(xL)),P(xR,.035,zAt(xR))],'#F4F6F8',1.6,[6,4]);ctx.globalAlpha=1}
-        const c0=P(cx,.045,pz(cp));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c0.x,c0.y,3.2,0,7);ctx.fill();ctx.strokeStyle=C.ln;ctx.lineWidth=1.5;ctx.stroke();
+      if(s.sw>=1){const a=Math.min(1,(s.ph==='fit'?s.t-T_SWEEP:T_HOLD)/.3),half=1.6;
+        // the steepest tangent: through X = 0, p = .5 (the intercept is 0), with slope b1/4
+        const zAt=x=>pz(.5+s.b/4*x/XS);let xL=-half,xR=half;
+        if(Math.abs(s.b)>1e-9){const lim=sg=>(sg*HZ/(2*G))*XS*4/s.b;const a1=lim(1),a2=lim(-1);xL=Math.max(xL,Math.min(a1,a2));xR=Math.min(xR,Math.max(a1,a2))}
+        ctx.globalAlpha=Math.max(0,a)*(s.ph==='done'?.6:1);path([P(xL,.035,zAt(xL)),P(xR,.035,zAt(xR))],'#F4F6F8',1.6,[6,4]);ctx.globalAlpha=1;
+        const c0=P(0,.045,0);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c0.x,c0.y,3.2,0,7);ctx.fill();ctx.strokeStyle=C.ln;ctx.lineWidth=1.5;ctx.stroke();
+        // the short pulse: from exactly where the curve meets the floor's right edge, straight across to the ruler and the top of its stack
+        if(s.ph==='hop'){const zE=zOfB(s.b),mx=Math.max(1,...hist),st=Math.min(.22,OUT/mx),top=hist[binOfZ(zE)]*st;
+          const u=s.hop,e=u*(2-u),x1=HX+(WALLX+top-HX)*e,x0=HX+(WALLX+top-HX)*Math.max(0,e-.45);
+          const A=P(x0,.05,zE),B=P(x1,.05,zE),E=P(HX,.05,zE);ctx.save();ctx.globalCompositeOperation='lighter';
+          ctx.lineCap='round';ctx.strokeStyle=rgba(C.ln,.35);ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+          ctx.strokeStyle=rgba(C.ln,.95);ctx.lineWidth=2.4;ctx.stroke();
+          for(const [q,r0,al] of [[E,.35,.8*(1-u)],[B,.28,.9]]){const r=Math.max(6,r0*S*q.f);const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r);g.addColorStop(0,rgba(C.ln,al));g.addColorStop(1,rgba(C.ln,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill()}
+          ctx.restore()}
       }}}
   // the ridge and the falling marbles, far ones first
   const pa=1-.7*Math.max(0,Math.min(1,(cam.pitch-.7)/.6));const q=[],NS=12;
@@ -1405,19 +1410,18 @@ function drawTrough(a){const hw=.34,t1=TY+.32,t0=TY-.18;ctx.globalAlpha=a;
   seg(P(-RL,t1,-hw),P(-RL,t1,hw),'rgba(226,232,240,.6)',1.2);seg(P(RL,t1,-hw),P(RL,t1,hw),'rgba(226,232,240,.6)',1.2);
   for(const x of NOZ){seg(P(x,t0,0),P(x,NZ,0),'rgba(226,232,240,.55)',1.6);const q=P(x,NZ,0);ctx.fillStyle='#0F1419';ctx.beginPath();ctx.arc(q.x,q.y,1.8,0,7);ctx.fill()}
   ctx.globalAlpha=1}
-function drawWall(){const bwz=zOfB(2*BMAX/NB)-zOfB(0),mx=Math.max(1,...hist),st=Math.min(.22,OUT/mx),hw=bwz*.4,T=.05;
+function drawWall(){const bwz=2*G/NB,mx=Math.max(1,...hist),st=Math.min(.22,OUT/mx),hw=bwz*.42,T=.05;
   const fr={};for(const f of fresh)if(f.t>=0)fr[f.i]=f;
   const tile=(u0,u1,z0,z1,top,edge)=>{poly([Wp(u0,z0,T),Wp(u1,z0,T),Wp(u1,z1,T),Wp(u0,z1,T)],top,'rgba(20,24,28,.6)',.8);
     poly([Wp(u1,z0,0),Wp(u1,z1,0),Wp(u1,z1,T),Wp(u1,z0,T)],edge)};
-  for(let i=0;i<NB;i++){const c=hist[i];if(!c)continue;const z=zOfB(binMid(i)),f=fr[i];
-    let len=c*st,newL=0,glow=0,drop=0;if(f&&f.k===c-1){const t=Math.min(1,f.t/.45);newL=st;len-=st;glow=Math.max(0,1-f.t/1.5);drop=t<1?(1-t)*(1-t)*1.2:0}
+  for(let i=0;i<NB;i++){const c=hist[i];if(!c)continue;const z=binMid(i),f=fr[i];
+    let len=c*st,newL=0,glow=0,drop=0;if(f&&f.k===c-1){const t=Math.min(1,f.t/.3);newL=st;len-=st;glow=Math.max(0,1-f.t/1.5);drop=t<1?(1-t)*(1-t)*.6:0}
     if(len>0){tile(0,len,z-hw,z+hw,'#A3ACB6','#6E7781');if(st>.06)for(let k=1;k*st<len-1e-6;k++)seg(Wp(k*st,z-hw,T),Wp(k*st,z+hw,T),'rgba(20,24,28,.5)',1)}
-    if(newL){tile(len+drop,len+drop+newL,z-hw,z+hw,mixc('#A3ACB6',C.ln,glow),mixc('#6E7781',C.ln,glow*.8));
-      if(glow>0){const a=P(HX,.04,zOfB(f.b)),b=Wp(len+drop+newL*.5,z,T);ctx.save();ctx.globalCompositeOperation='lighter';
-        ctx.strokeStyle=rgba(C.ln,(glow*.8).toFixed(3));ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-        const r=Math.max(6,.3*S*a.f);const g=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,r);g.addColorStop(0,rgba(C.ln,.9*glow));g.addColorStop(1,rgba(C.ln,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(a.x,a.y,r,0,7);ctx.fill();ctx.restore()}}}
-  if(slopes.length>=30){const se=seH(),M=slopes.length,bw=2*BMAX/NB,pk=M*bw/(se*Math.sqrt(2*Math.PI));ctx.beginPath();
-    for(let k=0;k<=120;k++){const b=-BMAX+k/120*2*BMAX,v=pk*Math.exp(-.5*((b-beta)/se)**2)*st;const q=Wp(v,zOfB(b),T+.02);k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}
+    if(newL)tile(len+drop,len+drop+newL,z-hw,z+hw,mixc('#A3ACB6',C.ln,glow),mixc('#6E7781',C.ln,glow*.8))}
+  // theory: a normal curve for b1, carried onto the ruler's scale
+  if(slopes.length>=30){const se=seH(),M=slopes.length;ctx.beginPath();let first=true;
+    for(let k=0;k<=160;k++){const z=-G*.995+k/160*2*G*.995,pp=.5+z/(2*G),b=Math.log(pp/(1-pp))/XE,dzdb=2*G*XE*pp*(1-pp);
+      const v=M*bwz*Math.exp(-.5*((b-beta)/se)**2)/(se*Math.sqrt(2*Math.PI))/dzdb*st;const q=Wp(Math.min(v,OUT+.3),z,T+.02);first?ctx.moveTo(q.x,q.y):ctx.lineTo(q.x,q.y);first=false}
     ctx.strokeStyle='#F4F6F8';ctx.lineWidth=2;ctx.stroke()}}
 function boxUp(x0,x1,z0,z1,y,h,top,front,side){const a=P(x0,y+h,z0),b=P(x1,y+h,z0),c=P(x1,y+h,z1),d=P(x0,y+h,z1),a0=P(x0,y,z0),b0=P(x1,y,z0),c0=P(x1,y,z1);
   if(y>.02){ctx.fillStyle='rgba(0,0,0,.3)';poly([P(x0,0,z0),P(x1,0,z0),P(x1,0,z1),P(x0,0,z1)],'rgba(0,0,0,.3)')}
@@ -1436,7 +1440,7 @@ function clear(){hist.fill(0);past=0;slopes=[];ghosts=[];cur=null;fresh=[];pulse
 function setRun(on){running=on;$('lgRun').setAttribute('aria-pressed',on);if(!on)chips();if(on){wait=0;if(!cur||cur.ph==='done')start();kick()}}
 $('lgOne').addEventListener('click',()=>{setRun(false);if(cur&&cur.ph!=='done'&&speed!==3)return;if(speed===3){cur=quick();record(cur);kick();return}start()});
 $('lgRun').addEventListener('click',()=>setRun(!running));
-$('lgHund').addEventListener('click',()=>{setRun(false);for(let i=0;i<100;i++){const s=quick();if(i===99)cur=s;const d=Math.abs(binOf(s.b)-NB/2)/(NB/2);record(s,i===99?0:d*.4)}fresh=fresh.slice(-NB*2);kick()});
+$('lgHund').addEventListener('click',()=>{setRun(false);for(let i=0;i<100;i++){const s=quick();if(i===99)cur=s;const d=Math.abs(binOfZ(zOfB(s.b))-NB/2)/(NB/2);record(s,i===99?0:d*.4)}fresh=fresh.slice(-NB*2);kick()});
 $('lgClr').addEventListener('click',()=>{setRun(false);clear()});
 $('lgSpeed').innerHTML=[['Slow',1],['Fast',2],['Fastest',3]].map(([t,v])=>`<button type="button" role="radio" aria-checked="${v===speed}" data-v="${v}">${t}</button>`).join('');
 $('lgSpeed').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{speed=+b.dataset.v;$('lgSpeed').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b))}));
