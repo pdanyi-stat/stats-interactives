@@ -1227,7 +1227,7 @@ const rnd=()=>{if(pi>=pool.length){crypto.getRandomValues(pool);pi=0}return pool
 // ---- the board. X runs along the floor, the Y = 1 gutter is at the back and the Y = 0 gutter at the front.
 const HX=6,HZ=3.4,G=2.7,XS=2,NN=21,NOZ=Array.from({length:NN},(_,i)=>-HX*.88+i*(HX*1.76)/(NN-1)),JIT=.11;
 const RA=2.35,RB=1.75,RW=.45,RL=HX*.94,TY=4.3,NZ=3.55;
-const WALLX=HX+.9,BMAX=2,NB=41,OUT=3.2,KW=1.5;
+const WALLX=HX+.9,BMAX=2,NB=33,OUT=3.2,KW=1.5;
 const binOf=b=>Math.max(0,Math.min(NB-1,Math.floor((b+BMAX)/(2*BMAX)*NB)));
 const binMid=i=>-BMAX+(i+.5)*2*BMAX/NB;
 const zOfB=b=>KW*Math.max(-BMAX,Math.min(BMAX,b));
@@ -1261,7 +1261,7 @@ function home(){return Wc/Hc<1?HOME_P:HOME_L}
 function prj(x,y,z){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
   const X=x-TX,Y=y-CY,Z=z;const x1=X*cy-Z*sy,z1=-(X*sy+Z*cy);const y2=Y*cp-z1*sp,zc=z1*cp+Y*sp;const f=D/(D-zc);
   return{x:x1*f,y:-y2*f,f,d:zc}}
-const BOX=[[-HX-.9,0,-HZ],[HX,0,-HZ],[-HX-.9,0,HZ],[HX,0,HZ],[WALLX+OUT,0,-KW*BMAX],[WALLX+OUT,0,KW*BMAX],[WALLX+.5,0,KW*BMAX+1.3],[0,0,-HZ-1],[-RL,TY+.35,-.4],[RL,TY+.35,.4],[-RL,TY+.35,.4],[RL,TY+.35,-.4]];
+const BOX=[[-HX-.9,0,-HZ],[HX,0,-HZ],[-HX-.9,0,HZ],[HX,0,HZ],[WALLX+OUT,0,-KW*BMAX],[WALLX+OUT,0,KW*BMAX],[WALLX+OUT+1.6,0,KW*BMAX+1.1],[WALLX+OUT+1.6,0,-KW*BMAX],[0,0,-HZ-1],[-RL,TY+.35,-.4],[RL,TY+.35,.4],[-RL,TY+.35,.4],[RL,TY+.35,-.4]];
 function fit(){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of BOX){const p=prj(...q);a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.y);d=Math.max(d,p.y)}
   const m=8,s0=Math.min((Wc-2*m)/(b-a),(Hc-2*m-30)/(d-c));S=s0*cam.zoom;
   O.x=Wc/2-(a+b)/2*S+cam.px;O.y=(Hc-30)/2-(c+d)/2*S+cam.py}
@@ -1335,11 +1335,19 @@ function draw(){
   seg(P(-HX,.005,0),P(HX,.005,0),'rgba(255,255,255,.18)',1,[4,5]);
   poly(c,null,'rgba(255,255,255,.55)',1.4);
   let p;
-  // the wall axis for slopes
-  ctx.fillStyle='#C9D0D7';seg(P(WALLX,0,zOfB(-BMAX)),P(WALLX,0,zOfB(BMAX)),'rgba(255,255,255,.7)',1.4);
-  ctx.font=`500 ${Math.max(10,Math.min(13,S*.34))}px ${font}`;ctx.textAlign='right';
-  for(let t=-2;t<=2;t++){const q=P(WALLX,0,zOfB(t)),q2=P(WALLX-.18,0,zOfB(t));seg(q,q2,'rgba(255,255,255,.7)',1.2);const lab=P(WALLX-.3,0,zOfB(t));ctx.fillText((t>0?'+':t<0?'−':'')+Math.abs(t),lab.x,lab.y)}
-  p=P(WALLX+.5,0,zOfB(BMAX)+1.05);ctx.textAlign='center';ctx.fillText('slope b₁',p.x,p.y);
+  // the wall axis: b1 (log-odds) on the near side, the odds ratio on the far side. H0 sits at b1 = 0, OR = 1
+  const XO=WALLX+OUT+.35;
+  seg(P(WALLX,0,zOfB(-BMAX)),P(WALLX,0,zOfB(BMAX)),'rgba(255,255,255,.7)',1.4);
+  seg(P(XO,0,zOfB(-BMAX)),P(XO,0,zOfB(BMAX)),'rgba(255,255,255,.35)',1.1);
+  seg(P(WALLX,.005,0),P(XO,.005,0),'rgba(255,255,255,.28)',1,[4,5]);
+  const fs=Math.max(10,Math.min(13,S*.34));
+  for(let t=-2;t<=2;t++){const z=zOfB(t),zero=t===0;
+    seg(P(WALLX,0,z),P(WALLX-.18,0,z),'rgba(255,255,255,.7)',1.2);seg(P(XO,0,z),P(XO+.18,0,z),'rgba(255,255,255,.45)',1.2);
+    ctx.font=`${zero?700:500} ${fs}px ${font}`;ctx.fillStyle=zero?'#F4F6F8':'#C9D0D7';
+    ctx.textAlign='right';let q=P(WALLX-.3,0,z);ctx.fillText((t>0?'+':t<0?'−':'')+Math.abs(t),q.x,q.y);
+    ctx.textAlign='left';q=P(XO+.3,0,z);const or=Math.exp(t);ctx.fillText(zero?'1':or<1?or.toFixed(2):or.toFixed(2),q.x,q.y)}
+  ctx.font=`500 ${fs}px ${font}`;ctx.fillStyle='#C9D0D7';ctx.textAlign='center';
+  p=P(WALLX,0,zOfB(BMAX)+.75);ctx.fillText('b₁',p.x,p.y);p=P(XO+.2,0,zOfB(BMAX)+.75);ctx.fillText('odds ratio',p.x,p.y);
   // curves from earlier samples, and the true curve
   ghosts.forEach((g,i)=>path(curve(g.b0,g.b1,-HX,HX,.01),`rgba(200,208,216,${(.07+.2*i/ghosts.length).toFixed(3)})`,1.2));
   path(curve(0,beta,-HX,HX,.012),'rgba(255,255,255,.55)',1.3,[6,5]);
@@ -1378,9 +1386,10 @@ function labels(){ctx.textBaseline='middle';ctx.fillStyle='#C9D0D7';ctx.font=`60
   p=P(-HX-.25,0,G);ctx.fillStyle=C.pt;ctx.fillText('Y = 1',p.x,p.y);p=P(-HX-.25,0,-G);ctx.fillStyle=C.p0;ctx.fillText('Y = 0',p.x,p.y);
   ctx.fillStyle='#8E98A2';ctx.font=`500 ${Math.max(9,Math.min(12,S*.3))}px ${font}`;p=P(-HX-.25,0,0);ctx.fillText('p = .5',p.x,p.y)}
 function roof(it,a){const {x0,x1,side}=it,A0=P(x0,RA,crest(x0)),A1=P(x1,RA,crest(x1)),B1=P(x1,RB,side*RW),B0=P(x0,RB,side*RW);
-  ctx.globalAlpha=a*.9;poly([A0,A1,B1,B0],side>0?rgba(C.pt,.2):'rgba(201,208,215,.13)',side>0?rgba(C.pt,.3):'rgba(226,232,240,.22)',.6);
-  if(side>0&&Math.abs(x1-RL)<1e-6){poly([A1,P(x1,RB,RW),P(x1,RB,-RW)],'rgba(148,163,184,.32)','rgba(248,250,252,.6)',1)}ctx.globalAlpha=1}
-function ridgeTop(a){const pts=[];for(let k=0;k<=24;k++){const x=-RL+2*RL*k/24;pts.push(P(x,RA,crest(x)))}ctx.globalAlpha=a;path(pts,'#F4F6F8',1.8);
+  ctx.globalAlpha=a*.92;poly([A0,A1,B1,B0],side>0?'rgba(126,68,118,.62)':'rgba(107,52,99,.55)','rgba(222,170,214,.45)',.7);
+  if(side>0&&Math.abs(x0+RL)<1e-6){const L0=P(x0,RA,crest(x0));poly([L0,P(x0,RB,RW),P(x0,RB,-RW)],'rgba(82,40,78,.75)','rgba(230,190,224,.7)',1)}
+  if(side>0&&Math.abs(x1-RL)<1e-6){poly([A1,P(x1,RB,RW),P(x1,RB,-RW)],'rgba(82,40,78,.75)','rgba(230,190,224,.7)',1)}ctx.globalAlpha=1}
+function ridgeTop(a){const pts=[];for(let k=0;k<=24;k++){const x=-RL+2*RL*k/24;pts.push(P(x,RA,crest(x)))}ctx.globalAlpha=a;path(pts,'rgba(236,196,230,.35)',5);path(pts,'#F7E6F3',1.8);
   ctx.save();ctx.globalCompositeOperation='lighter';for(const f of flashes){const q=P(f.x,RA,f.z),r=Math.max(6,.6*S*q.f);const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r);g.addColorStop(0,rgba(C.fl,.75*f.t));g.addColorStop(1,rgba(C.fl,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill()}ctx.restore();ctx.globalAlpha=1}
 function drawTrough(a){const hw=.34,t1=TY+.32,t0=TY-.18;ctx.globalAlpha=a;
   poly([P(-RL,t1,hw),P(RL,t1,hw),P(RL,t0,hw),P(-RL,t0,hw)],'rgba(148,184,198,.18)','rgba(226,232,240,.5)',1.1);
@@ -1389,15 +1398,15 @@ function drawTrough(a){const hw=.34,t1=TY+.32,t0=TY-.18;ctx.globalAlpha=a;
   seg(P(-RL,t1,-hw),P(-RL,t1,hw),'rgba(226,232,240,.6)',1.2);seg(P(RL,t1,-hw),P(RL,t1,hw),'rgba(226,232,240,.6)',1.2);
   for(const x of NOZ){seg(P(x,t0,0),P(x,NZ,0),'rgba(226,232,240,.55)',1.6);const q=P(x,NZ,0);ctx.fillStyle='#0F1419';ctx.beginPath();ctx.arc(q.x,q.y,1.8,0,7);ctx.fill()}
   ctx.globalAlpha=1}
-function drawWall(){const mx=Math.max(24,...hist),st=OUT/mx,hw=(2*BMAX/NB)*KW*.42,H=.12;
+function drawWall(){const mx=Math.max(16,...hist),st=OUT/mx,hw=(2*BMAX/NB)*KW*.47,H=.2;
   const fr={};for(const f of fresh)if(f.t>=0)fr[f.i]=f;
   const order=[...Array(NB).keys()].sort((a,b)=>prj(WALLX,0,zOfB(binMid(b))).d-prj(WALLX,0,zOfB(binMid(a))).d);
   for(const i of order){const c=hist[i];if(!c)continue;const z=zOfB(binMid(i)),f=fr[i];
     let len=c*st,newL=0,glow=0,off=0;if(f&&f.k===c-1){const t=Math.min(1,f.t/.55);newL=st;len-=st;glow=Math.max(0,1-f.t/1.5);off=(1-t)*(1-t)*1.4-Math.sin(t*Math.PI)*.08*(1-t)}
-    if(len>0)box(WALLX+.06,WALLX+.06+len,z-hw,z+hw,H,'#9AA3AD','#7A838D','#5E666F');
-    if(newL){const x0=WALLX+.06+len+off;box(x0,x0+newL,z-hw,z+hw,H,mixc('#9AA3AD',C.ln,glow),mixc('#7A838D',C.ln,glow*.8),mixc('#5E666F',C.ln,glow*.6))}}
+    if(len>0)box(WALLX,WALLX+len,z-hw,z+hw,H,'#9AA3AD','#7A838D','#5E666F');
+    if(newL){const x0=WALLX+len+off;box(x0,x0+newL,z-hw,z+hw,H,mixc('#9AA3AD',C.ln,glow),mixc('#7A838D',C.ln,glow*.8),mixc('#5E666F',C.ln,glow*.6))}}
   if(slopes.length>=5){const se=seH(),M=slopes.length,bw=2*BMAX/NB,pk=M*bw/(se*Math.sqrt(2*Math.PI));ctx.beginPath();
-    for(let k=0;k<=120;k++){const b=-BMAX+k/120*2*BMAX,v=pk*Math.exp(-.5*((b-beta)/se)**2)*st;const q=P(WALLX+.06+v,H+.02,zOfB(b));k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}
+    for(let k=0;k<=120;k++){const b=-BMAX+k/120*2*BMAX,v=pk*Math.exp(-.5*((b-beta)/se)**2)*st;const q=P(WALLX+v,H+.02,zOfB(b));k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}
     ctx.strokeStyle='#F4F6F8';ctx.lineWidth=2;ctx.stroke()}}
 function box(x0,x1,z0,z1,h,top,front,side){const a=P(x0,h,z0),b=P(x1,h,z0),c=P(x1,h,z1),d=P(x0,h,z1),a0=P(x0,0,z0),b0=P(x1,0,z0),c0=P(x1,0,z1);
   poly([a,b,b0,a0],front);poly([b,c,c0,b0],side);poly([a,b,c,d],top,'rgba(20,24,28,.35)',.6)}
