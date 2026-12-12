@@ -1198,7 +1198,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
   <div class="fighead"><h2>S-curves from many samples</h2></div>
   <div class="lede">
     <p>In ordinary regression, Y can take any value. In logistic regression, Y is yes or no, so the model predicts the probability that Y = 1, and that probability bends into an S-shaped curve instead of a straight line. This board makes such data. Each marble drops from a nozzle somewhere along X, lands on a roof-shaped ridge, and rolls off one side or the other, so it ends up in the back gutter (Y = 1) or the front gutter (Y = 0). A drop of marbles makes one sample, and we fit a logistic curve through it.</p>
-    <p>The slider sets the true slope, b₁, which is how much the log-odds of Y = 1 change for each step of one in X. At 0 the ridge sits straight and every marble has an even chance of either gutter, which is the world H₀ describes, yet every sample still shows some slope. The dashed tangent marks where each curve is steepest, and its slope is b₁/4. The slope of each fitted curve then stacks up as a slab on the wall to the right, and many samples build the sampling distribution of b₁.</p>
+    <p>The slider sets the true slope, b₁, which is how much the log-odds of Y = 1 change for each step of one in X. At 0 the ridge sits straight and every marble has an even chance of either gutter, which is the world H₀ describes, yet every sample still shows some slope. The dashed tangent marks where each curve is steepest, and where the curve crosses p = .5 the probability climbs by b₁/4 for each step of one in X. The slope of each fitted curve then stacks up as a slab on the wall to the right, and many samples build the sampling distribution of b₁.</p>
   </div>
   <div class="g3top">
     <div class="btns"><button class="primary" id="lgOne">One sample</button><button id="lgRun" aria-pressed="false">Run</button><button id="lgHund" aria-label="Add 100 samples">+100</button><button id="lgClr">Clear</button></div>
@@ -1215,7 +1215,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
   <div class="key"><span><i class="g3s pt"></i>Y = 1</span><span><i class="g3s p0"></i>Y = 0</span><span><i class="g3s ln"></i>this sample's curve</span><span><i class="g3s tg"></i>its steepest tangent</span><span><i class="g3s gh"></i>earlier curves</span><span><i class="g3s tr"></i>true curve</span><span><i class="g3s sl"></i>stacked slopes</span><span><i class="g3s cu"></i>theory</span></div>
   <p class="g3stat" id="lgChips"></p>
   <p class="sr" id="lgSay" aria-live="polite"></p>
-  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Raise n and the pile narrows. With a small n and a strong slope, the pile leans to the right of the curve, because theory's bell is a large-sample shape. Each curve is fit by maximum likelihood with Firth's small-sample correction, which keeps the fit finite when one gutter catches every marble on one side. <span id="lgHint"></span></figcaption>
+  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Raise n and the pile narrows. With a small n the pile runs a little wider than the curve, and with a strong slope it also leans to the right, because theory's bell is a large-sample shape. A slope past ±2 is counted in the numbers below the board but not stacked on the wall. Each curve is fit by maximum likelihood with Firth's small-sample correction, which keeps the fit finite when one gutter catches every marble on one side. <span id="lgHint"></span></figcaption>
 </figure>
 <script>
 (()=>{
@@ -1246,7 +1246,7 @@ function fitLogit(xs,ys){let b0=0,b1=0;
     let d0=a00*u0+a01*u1,d1=a01*u0+a11*u1;d0=Math.max(-1,Math.min(1,d0));d1=Math.max(-1,Math.min(1,d1));b0+=d0;b1+=d1;if(Math.abs(d0)+Math.abs(d1)<1e-9)break}
   return{b0,b1}}
 // ---- state
-let hist=new Array(NB).fill(0),slopes=[],ghosts=[],cur=null,fresh=[],pulses=[],flashes=[];
+let past=0,hist=new Array(NB).fill(0),slopes=[],ghosts=[],cur=null,fresh=[],pulses=[],flashes=[];
 const deco=Array.from({length:60},(_,i)=>({x:-RL*.96+i/59*RL*1.92,y:TY-.08+(i%3)*.12,z:((i*7)%5-2)*.09,one:i%2===0}));
 // ---- colors for the dark stage
 let C={},font='sans-serif';
@@ -1276,7 +1276,7 @@ function makeSample(){const ms=[];
   const f=solve(ms);return{ms,b0:f.b0,b:f.b1,t:0,ph:'fall',sw:0,gl:0,fade:1}}
 function quick(){const ms=[];for(let k=0;k<n;k++){const d=draw1(),side=d.y?1:-1;ms.push({...d,p:{x:Math.max(-HX+.3,Math.min(HX-.3,d.w+(rnd()-.5)*.3)),y:.17,z:side*G+(rnd()-.5)*.55},on:true,land:1,w2:99,wp:[],trail:[]})}
   const f=solve(ms);return{ms,b0:f.b0,b:f.b1,t:0,ph:'done',sw:1,gl:1,fade:1}}
-function record(s,delay=0){const b=s.b;slopes.push(b);const i=binOf(b);hist[i]++;fresh.push({i,k:hist[i]-1,t:-delay});ghosts.push({b0:s.b0,b1:b});if(ghosts.length>30)ghosts.shift();chips()}
+function record(s,delay=0){const b=s.b;slopes.push(b);if(Math.abs(b)>BMAX)past++;else{const i=binOf(b);hist[i]++;fresh.push({i,k:hist[i]-1,t:-delay})}ghosts.push({b0:s.b0,b1:b});if(ghosts.length>30)ghosts.shift();chips()}
 // the steepest point of a curve, where p = .5, kept on the floor
 const mid=s=>Math.abs(s.b)>1e-6?Math.max(-HX/XS,Math.min(HX/XS,-s.b0/s.b)):0;
 // ---- timing, in seconds at slow speed
@@ -1357,10 +1357,10 @@ function draw(){
     if(s.ph!=='fall'){const sw=1-Math.pow(1-s.sw,3);glowPath(curve(s.b0,s.b,-HX,-HX+2*HX*sw,.03),C.ln,3);
       if(s.sw>=1){const xm=mid(s)*XS,a=Math.min(1,(s.ph==='fit'?s.t-T_SWEEP:T_HOLD)/.3),half=1.6;
         // the tangent at p = .5 has slope b1/4 in probability per unit of X
-        const tz=x=>Math.max(-HZ,Math.min(HZ,pz(.5+s.b/4*(x-xm)/XS)));
+        const p0=lg(s.b0+s.b*xm/XS),k=s.b*p0*(1-p0),tz=x=>Math.max(-HZ,Math.min(HZ,pz(p0+k*(x-xm)/XS)));
         ctx.globalAlpha=Math.max(0,a)*(1-s.gl*.6);path([P(xm-half,.035,tz(xm-half)),P(xm+half,.035,tz(xm+half))],'#F4F6F8',1.6,[6,4]);ctx.globalAlpha=1;
-        const c0=P(xm,.04,0);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c0.x,c0.y,3.2,0,7);ctx.fill();ctx.strokeStyle=C.ln;ctx.lineWidth=1.5;ctx.stroke();
-        if(s.ph==='glide'&&s.gl<1){const u=s.gl,x=xm+(WALLX+.1-xm)*u,z=zOfB(s.b)*u,y=.05+Math.sin(u*Math.PI)*.9,q=P(x,y,z);
+        const c0=P(xm,.04,pz(p0));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c0.x,c0.y,3.2,0,7);ctx.fill();ctx.strokeStyle=C.ln;ctx.lineWidth=1.5;ctx.stroke();
+        if(s.ph==='glide'&&s.gl<1&&Math.abs(s.b)<=BMAX){const u=s.gl,x=xm+(WALLX+.1-xm)*u,z=zOfB(s.b)*u,y=.05+Math.sin(u*Math.PI)*.9,q=P(x,y,z);
           ctx.save();ctx.globalCompositeOperation='lighter';const r=Math.max(7,.45*S*q.f);const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r);g.addColorStop(0,rgba(C.ln,.95));g.addColorStop(1,rgba(C.ln,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill();ctx.restore();
           ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,2.4,0,7);ctx.fill()}}}}
   // the ridge and the falling marbles, far ones first
@@ -1405,11 +1405,11 @@ function box(x0,x1,z0,z1,h,top,front,side){const a=P(x0,h,z0),b=P(x1,h,z0),c=P(x
 const sg=(v,k=3)=>{const t=Math.abs(v).toFixed(k);return(+t===0?'':v>0?'+':'−')+t};
 function chips(){const M=slopes.length,se=seH();let mean=0,sd=0;if(M){mean=slopes.reduce((a,b)=>a+b,0)/M;if(M>1)sd=Math.sqrt(slopes.reduce((a,b)=>a+(b-mean)**2,0)/(M-1))}
   const lb=M?slopes[M-1]:0;
-  $('lgChips').innerHTML=`<span>samples <b>${M.toLocaleString()}</b></span><span>this b₁ <b>${cur&&M?sg(lb,2):'–'}</b></span><span>odds ratio <b>${cur&&M?Math.exp(lb).toFixed(2):'–'}</b></span><span>mean <b>${M?sg(mean,2):'–'}</b></span><span>SD <b>${M>1?sd.toFixed(3):'–'}</b></span><span>SE from theory <b>${se.toFixed(3)}</b></span>`;
+  $('lgChips').innerHTML=`<span>samples <b>${M.toLocaleString()}</b></span><span>this b₁ <b>${cur&&M?sg(lb,2):'–'}</b></span><span>odds ratio <b>${cur&&M?Math.exp(lb).toFixed(2):'–'}</b></span><span>mean <b>${M?sg(mean,2):'–'}</b></span><span>SD <b>${M>1?sd.toFixed(3):'–'}</b></span><span>SE from theory <b>${se.toFixed(3)}</b></span>${past?`<span>past the wall <b>${past}</b></span>`:''}`;
   const el=$('lgSay');if(running)return;if(M<20){el.textContent='';return}
   el.textContent=`After ${M.toLocaleString()} samples, the slopes average ${sg(mean,2)} with an SD of ${sd.toFixed(3)}. The true slope is ${beta.toFixed(2)}, and theory predicts a standard error of ${se.toFixed(3)} for large samples.`}
 // ---- controls
-function clear(){hist.fill(0);slopes=[];ghosts=[];cur=null;fresh=[];pulses=[];flashes=[];chips();kick()}
+function clear(){hist.fill(0);past=0;slopes=[];ghosts=[];cur=null;fresh=[];pulses=[];flashes=[];chips();kick()}
 function setRun(on){running=on;$('lgRun').setAttribute('aria-pressed',on);if(!on)chips();if(on){wait=0;if(!cur||cur.ph==='done')start();kick()}}
 $('lgOne').addEventListener('click',()=>{setRun(false);if(cur&&cur.ph!=='done'&&speed!==3)return;if(speed===3){cur=quick();record(cur);kick();return}start()});
 $('lgRun').addEventListener('click',()=>setRun(!running));
