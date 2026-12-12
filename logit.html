@@ -1160,6 +1160,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
 <style>
 #logit3d .g3wrap{position:relative;margin:10px -16px 0;background:#161B21;clip-path:var(--rs-chamfer,none);overflow:hidden}
 #logit3d canvas{display:block;width:100%;height:clamp(300px,min(70vh,82vw),620px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+@media (max-width:560px){#logit3d canvas{height:clamp(360px,min(80vh,98vw),620px)}}
 #logit3d canvas.drag{cursor:grabbing}
 #logit3d .g3cam{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #logit3d .g3cam button{padding:5px 10px;font:500 13px var(--font-body);background:rgba(38,46,54,.92)!important;color:#E9EDF1!important;border:1px solid rgba(255,255,255,.22)!important}
