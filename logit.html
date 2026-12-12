@@ -1159,7 +1159,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
 <main class="wrap">
 <style>
 #logit3d .g3wrap{position:relative;margin:10px -16px 0;background:#161B21;clip-path:var(--rs-chamfer,none);overflow:hidden}
-#logit3d canvas{display:block;width:100%;height:clamp(360px,min(70vh,108vw),620px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#logit3d canvas{display:block;width:100%;height:clamp(300px,min(70vh,82vw),620px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #logit3d canvas.drag{cursor:grabbing}
 #logit3d .g3cam{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #logit3d .g3cam button{padding:5px 10px;font:500 13px var(--font-body);background:rgba(38,46,54,.92)!important;color:#E9EDF1!important;border:1px solid rgba(255,255,255,.22)!important}
@@ -1231,7 +1231,7 @@ const WALLX=HX+.9,BMAX=2,NB=33,OUT=3.2,KW=1.5;
 const binOf=b=>Math.max(0,Math.min(NB-1,Math.floor((b+BMAX)/(2*BMAX)*NB)));
 const binMid=i=>-BMAX+(i+.5)*2*BMAX/NB;
 const zOfB=b=>KW*Math.max(-BMAX,Math.min(BMAX,b));
-let WA=0,CA=1,SA=0;const UT=OUT+.35;   // the wall's lean: 0 lies flat on the floor, 90 degrees stands upright. u is distance up its face
+const CA=1,SA=0,UT=OUT+.35;   // the wall lies flat at the floor's right edge; u is distance out from its foot
 const Wp=(u,z,n=0)=>P(WALLX+u*CA-n*SA,u*SA+n*CA,z);                // n lifts a point off the face
 const pz=p=>(p-.5)*2*G;                         // a probability drawn on the floor
 const lg=v=>v>30?1:v<-30?0:1/(1+Math.exp(-v));
@@ -1256,14 +1256,14 @@ function cols(){const cb=document.documentElement.getAttribute('data-cb')==='1';
   C=cb?{pt:'#7C9BE0',p0:'#C9D0D7',ln:'#D9B24A',fl:'#5DA9D6'}:{pt:'#3FA9A6',p0:'#C9D0D7',ln:'#C58ABB',fl:'#D9B24A'};
   fig.style.setProperty('--g3pt',C.pt);fig.style.setProperty('--g3p0',C.p0);fig.style.setProperty('--g3ln',C.ln);font=getComputedStyle(document.body).fontFamily||'sans-serif'}
 // ---- camera
-const HOME_L={yaw:0,pitch:.66},HOME_P={yaw:-1.45,pitch:1};
+const HOME_L={yaw:0,pitch:.66},HOME_P={yaw:0,pitch:.8};
 let cam={yaw:-.2,pitch:.6,zoom:1,px:0,py:0},camTo=null,Wc=0,Hc=0,dpr=1,S=1,O={x:0,y:0};
 const D=26,CY=1.9,TX=1.2;
 function home(){return Wc/Hc<1?HOME_P:HOME_L}
 function prj(x,y,z){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
   const X=x-TX,Y=y-CY,Z=z;const x1=X*cy-Z*sy,z1=-(X*sy+Z*cy);const y2=Y*cp-z1*sp,zc=z1*cp+Y*sp;const f=D/(D-zc);
   return{x:x1*f,y:-y2*f,f,d:zc}}
-const BOX=[[-HX-.9,0,-HZ],[HX,0,-HZ],[-HX-.9,0,HZ],[HX,0,HZ],[WALLX+OUT,0,-KW*BMAX],[WALLX+OUT,0,KW*BMAX],[WALLX+UT+.8,0,KW*BMAX+1.6],[WALLX+UT+.8,0,-KW*BMAX],[WALLX+.6,UT*.85,KW*BMAX+1.6],[WALLX+.6,UT*.85,-KW*BMAX],[WALLX-.6,0,KW*BMAX+1],[0,0,-HZ-1],[-RL,TY+.35,-.4],[RL,TY+.35,.4],[-RL,TY+.35,.4],[RL,TY+.35,-.4]];
+const BOX=[[-HX-1.6,0,-HZ],[HX,0,-HZ],[-HX-1.6,0,HZ],[HX,0,HZ],[WALLX+OUT,0,-KW*BMAX],[WALLX+OUT,0,KW*BMAX],[WALLX+UT+.9,0,KW*BMAX+1.5],[WALLX+UT+.9,0,-KW*BMAX],[WALLX-.6,0,KW*BMAX+1],[0,0,-HZ-1],[-RL,TY+.35,-.4],[RL,TY+.35,.4],[-RL,TY+.35,.4],[RL,TY+.35,-.4]];
 function fit(){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of BOX){const p=prj(...q);a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.y);d=Math.max(d,p.y)}
   const m=8,s0=Math.min((Wc-2*m)/(b-a),(Hc-2*m-30)/(d-c));S=s0*cam.zoom;
   O.x=Wc/2-(a+b)/2*S+cam.px;O.y=(Hc-30)/2-(c+d)/2*S+cam.py}
@@ -1293,7 +1293,7 @@ function tick(now){raf=0;const dt0=Math.min(.05,(now-last)/1000);last=now;const 
   if(speed===3&&running){wait-=dt0;busy=true;if(wait<=0){cur=quick();record(cur);wait=.09}}
   else if(cur&&cur.ph!=='done'){busy=true;cur.t+=dt;stepSample(cur,dt)}
   else if(running){busy=true;wait-=dt0;if(wait<=0)start()}
-  draw();if(busy)raf=requestAnimationFrame(tick)}
+  draw();if(busy&&!raf)raf=requestAnimationFrame(tick)}   // only one loop, even if a step inside already asked for a frame
 function stepSample(s,dt){
   if(s.ph==='fall'){let all=true;
     for(const m of s.ms){if(s.t<m.t0){all=false;continue}m.on=true;if(m.land){if(m.land<1)m.land=Math.min(1,m.land+dt*5);continue}all=false;
@@ -1326,8 +1326,7 @@ function draw(){
   if(!bg||bg.width!==w||bg.height!==h){bg=document.createElement('canvas');bg.width=w;bg.height=h;const b=bg.getContext('2d');const g=b.createRadialGradient(w*.45,h*.45,10,w*.5,h*.5,Math.max(w,h)*.75);g.addColorStop(0,'#222A33');g.addColorStop(1,'#14181D');b.fillStyle=g;b.fillRect(0,0,w,h)}
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bg,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
   fit();ctx.textBaseline='middle';
-  {let best=0,bl=-1;const o=prj(WALLX,0,0);for(let a=0;a<=80;a+=5){const r=a*Math.PI/180,q=prj(WALLX+Math.cos(r),Math.sin(r),0),l=Math.hypot(q.x-o.x,q.y-o.y)*(1+a/900);if(l>bl){bl=l;best=r}}
-   const k=WA===0&&!drawn?1:.18;WA+=(best-WA)*k;CA=Math.cos(WA);SA=Math.sin(WA);drawn=true;if(Math.abs(best-WA)>.003)kick()}
+
   // floor
   const c=[P(-HX,0,-HZ),P(HX,0,-HZ),P(HX,0,HZ),P(-HX,0,HZ)];
   const d=[P(-HX,-.18,-HZ),P(HX,-.18,-HZ),P(HX,-.18,HZ)];

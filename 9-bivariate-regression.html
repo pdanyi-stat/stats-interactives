@@ -1365,7 +1365,7 @@ function tick(now){raf=0;const dt0=Math.min(.05,(now-last)/1000);last=now;const 
   if(speed===3&&running){wait-=dt0;busy=true;if(wait<=0){cur=quick();cur.flashT=0;record(cur.b);wait=.09}}
   else if(cur&&cur.ph!=='done'){busy=true;cur.t+=dt;stepSample(cur,dt)}
   else if(running){busy=true;wait-=dt0;if(wait<=0)start()}
-  draw();if(busy)raf=requestAnimationFrame(tick)}
+  draw();if(busy&&!raf)raf=requestAnimationFrame(tick)}   // only one loop, even if a step inside already asked for a frame
 function stepSample(s,dt){
   if(s.ph==='fall'){let all=true;
     for(const m of s.ms){if(s.t<m.t0){all=false;continue}m.on=true;if(m.land){if(m.land<1)m.land=Math.min(1,m.land+dt*5);continue}all=false;
