@@ -1198,7 +1198,7 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
   <div class="fighead"><h2>S-curves from many samples</h2></div>
   <div class="lede">
     <p>In ordinary regression, Y can take any value. In logistic regression, Y is yes or no, so the model predicts the probability that Y = 1, and that probability bends into an S-shaped curve instead of a straight line. This board makes such data. Each marble drops from a nozzle somewhere along X, lands on a roof-shaped ridge, and rolls off one side or the other, so it ends up in the back gutter (Y = 1) or the front gutter (Y = 0). A drop of marbles makes one sample, and we fit a logistic curve through it.</p>
-    <p>The slider sets the true slope, b₁, which is how much the log-odds of Y = 1 change for each step of one in X. At 0 the ridge sits straight and every marble has an even chance of either gutter, which is the world H₀ describes, yet every sample still shows some slope. The dashed tangent marks where each curve is steepest, and where the curve crosses p = .5 the probability climbs by b₁/4 for each step of one in X. The slope of each fitted curve then stacks up as a slab on the wall to the right, and many samples build the sampling distribution of b₁.</p>
+    <p>The slider sets the true slope, b₁, which is how much the log-odds of Y = 1 change for each step of one in X. At 0 the ridge sits straight and every marble has an even chance of either gutter, which is the world H₀ describes, yet every sample still shows some slope. The dashed tangent marks where each curve is steepest, and where the curve crosses p = .5 the probability climbs by b₁/4 for each step of one in X. The slope of each fitted curve then stacks up as a slab beside the board on the right, and many samples build the sampling distribution of b₁.</p>
   </div>
   <div class="g3top">
     <div class="btns"><button class="primary" id="lgOne">One sample</button><button id="lgRun" aria-pressed="false">Run</button><button id="lgHund" aria-label="Add 100 samples">+100</button><button id="lgClr">Clear</button></div>
@@ -1209,13 +1209,13 @@ html.rs .mast .mhd:not(.sh){font-size:13px}
     <div class="ctl"><label class="lab" for="lgN">Marbles, n<b id="lgNv">40</b></label><input type="range" id="lgN" min="20" max="100" step="4" value="40"></div>
   </div>
   <div class="g3wrap" id="lgWrap">
-    <canvas id="lgCv" role="img" aria-label="A three-dimensional Galton board for logistic regression. Marbles drop from nozzles along X onto a roof-shaped ridge and roll into a Y equals 1 gutter or a Y equals 0 gutter, a logistic curve is fit to each sample, and the slopes stack up on a wall to the right."></canvas>
+    <canvas id="lgCv" role="img" aria-label="A three-dimensional Galton board for logistic regression. Marbles drop from nozzles along X onto a roof-shaped ridge and roll into a Y equals 1 gutter or a Y equals 0 gutter, a logistic curve is fit to each sample, and the slopes stack up beside the board on the right."></canvas>
     <div class="g3cam"><button type="button" id="lgTop" aria-pressed="false">View from above</button><button type="button" id="lgHome">Reset view</button><button type="button" class="zb" id="lgOut" aria-label="Zoom out">−</button><button type="button" class="zb" id="lgIn" aria-label="Zoom in">+</button></div>
   </div>
   <div class="key"><span><i class="g3s pt"></i>Y = 1</span><span><i class="g3s p0"></i>Y = 0</span><span><i class="g3s ln"></i>this sample's curve</span><span><i class="g3s tg"></i>its steepest tangent</span><span><i class="g3s gh"></i>earlier curves</span><span><i class="g3s tr"></i>true curve</span><span><i class="g3s sl"></i>stacked slopes</span><span><i class="g3s cu"></i>theory</span></div>
   <p class="g3stat" id="lgChips"></p>
   <p class="sr" id="lgSay" aria-live="polite"></p>
-  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Raise n and the pile narrows. With a small n the pile runs a little wider than the curve, and with a strong slope it also leans to the right, because theory's bell is a large-sample shape. A slope past ±2 is counted in the numbers below the board but not stacked on the wall. Each curve is fit by maximum likelihood with Firth's small-sample correction, which keeps the fit finite when one gutter catches every marble on one side. <span id="lgHint"></span></figcaption>
+  <figcaption>Press <b>+100</b> a few times with the true slope at 0, and the pile centers on 0. Raise n and the pile narrows. With a small n the pile runs a little wider than the curve, and with a strong slope it also leans to the right, because theory's bell is a large-sample shape. A slope past ±1.5 is counted in the numbers below the board but not stacked. Each curve is fit by maximum likelihood with Firth's small-sample correction, which keeps the fit finite when one gutter catches every marble on one side. <span id="lgHint"></span></figcaption>
 </figure>
 <script>
 (()=>{
@@ -1227,10 +1227,10 @@ const rnd=()=>{if(pi>=pool.length){crypto.getRandomValues(pool);pi=0}return pool
 // ---- the board. X runs along the floor, the Y = 1 gutter is at the back and the Y = 0 gutter at the front.
 const HX=6,HZ=3.4,G=2.7,XS=2,NN=21,NOZ=Array.from({length:NN},(_,i)=>-HX*.88+i*(HX*1.76)/(NN-1)),JIT=.11;
 const RA=2.35,RB=1.75,RW=.45,RL=HX*.94,TY=4.3,NZ=3.55;
-const WALLX=HX+.5,BMAX=1.5,NB=41,OUT=3.2;
+const WALLX=HX+1,BMAX=1.5,NB=41,OUT=2.6;
 const binOf=b=>Math.max(0,Math.min(NB-1,Math.floor((b+BMAX)/(2*BMAX)*NB)));
 const binMid=i=>-BMAX+(i+.5)*2*BMAX/NB;
-const zOfB=b=>(Math.max(-BMAX,Math.min(BMAX,b))/4)*(WALLX/XS)*2*G;   // where a tangent of slope b1/4 through (X = 0, p = .5) meets the wall: linear in b1
+const zOfB=b=>Math.max(-BMAX,Math.min(BMAX,b))/BMAX*HZ*.92;   // a plain b1 ruler along the floor's right edge, the same length as the floor is deep
 const CA=1,SA=0,UT=OUT+.35;   // the wall lies flat at the floor's right edge; u is distance out from its foot
 const Wp=(u,z,n=0)=>P(WALLX+u*CA-n*SA,u*SA+n*CA,z);                // n lifts a point off the face
 const pz=p=>(p-.5)*2*G;                         // a probability drawn on the floor
@@ -1278,7 +1278,7 @@ function makeSample(){const ms=[];
   const f=solve(ms);return{ms,b0:f.b0,b:f.b1,t:0,ph:'fall',sw:0,gl:0,fade:1}}
 function quick(){const ms=[];for(let k=0;k<n;k++){const d=draw1(),side=d.y?1:-1;ms.push({...d,p:{x:Math.max(-HX+.3,Math.min(HX-.3,d.w+(rnd()-.5)*.3)),y:.17,z:side*G+(rnd()-.5)*.55},on:true,land:1,w2:99,wp:[],trail:[]})}
   const f=solve(ms);return{ms,b0:f.b0,b:f.b1,t:0,ph:'done',sw:1,gl:1,fade:1}}
-function record(s,delay=0){const b=s.b;slopes.push(b);if(Math.abs(b)>BMAX)past++;else{const i=binOf(b);hist[i]++;fresh.push({i,k:hist[i]-1,t:-delay})}ghosts.push({b0:s.b0,b1:b});if(ghosts.length>30)ghosts.shift();chips()}
+function record(s,delay=0){const b=s.b;slopes.push(b);if(Math.abs(b)>BMAX)past++;else{const i=binOf(b);hist[i]++;fresh.push({i,k:hist[i]-1,t:-delay,b})}ghosts.push({b0:s.b0,b1:b});if(ghosts.length>30)ghosts.shift();chips()}
 // the steepest point of a curve, where p = .5, kept on the floor
 const mid=s=>Math.abs(s.b)>1e-6?Math.max(-HX/XS,Math.min(HX/XS,-s.b0/s.b)):0;
 // ---- timing, in seconds at slow speed
@@ -1344,13 +1344,14 @@ function draw(){
   seg(Wp(UT,zOfB(-BMAX)),Wp(UT,zOfB(BMAX)),'rgba(255,255,255,.4)',1.1);
   seg(Wp(0,0,.01),Wp(UT,0,.01),'rgba(255,255,255,.3)',1,[4,5]);
   const fs=Math.max(10,Math.min(13,S*.34));
-  for(let t=-1.5;t<=1.501;t+=.5){const z=zOfB(t),zero=Math.abs(t)<.01;
+  const lstep=Wc<560?1:.5;
+  for(let t=-1.5;t<=1.501;t+=.5){const z=zOfB(t),zero=Math.abs(t)<.01,lab=Math.abs(t/lstep-Math.round(t/lstep))<.01;
     seg(P(WALLX,0,z),P(WALLX-.18,0,z),'rgba(255,255,255,.75)',1.2);seg(Wp(UT,z),Wp(UT+.18,z),'rgba(255,255,255,.45)',1.2);
     ctx.font=`${zero?700:500} ${fs}px ${font}`;ctx.fillStyle=zero?'#F4F6F8':'#C9D0D7';ctx.textAlign='center';
-    let q=P(WALLX-.42,0,z);ctx.fillText(zero?'0':(t>0?'+':'−')+Math.abs(t),q.x,q.y);
+    if(!lab)continue;let q=P(WALLX-.55,0,z);ctx.fillText(zero?'0':(t>0?'+':'−')+Math.abs(t),q.x,q.y);
     q=Wp(UT+.5,z);ctx.fillText(zero?'1':Math.exp(t).toFixed(2),q.x,q.y)}
   ctx.font=`500 ${fs}px ${font}`;ctx.fillStyle='#C9D0D7';ctx.textAlign='center';
-  p=P(WALLX-.42,0,zOfB(-BMAX)-.75);ctx.fillText('b₁',p.x,p.y);p=Wp(UT+.5,zOfB(-BMAX)-.75);ctx.fillText('odds ratio',p.x,p.y);
+  p=P(WALLX-.55,0,zOfB(-BMAX)-.75);ctx.fillText('b₁',p.x,p.y);p=Wp(UT+.5,zOfB(-BMAX)-.75);ctx.textAlign='right';ctx.fillText('odds ratio',Math.min(p.x+ctx.measureText('odds ratio').width/2,Wc-6),p.y);
   // curves from earlier samples, and the true curve
   ghosts.forEach((g,i)=>path(curve(g.b0,g.b1,-HX,HX,.01),`rgba(200,208,216,${(.07+.2*i/ghosts.length).toFixed(3)})`,1.2));
   path(curve(0,beta,-HX,HX,.012),'rgba(255,255,255,.55)',1.3,[6,5]);
@@ -1367,16 +1368,16 @@ function draw(){
       ball(q.x,q.y-r*.1,r,sq,m.y?C.pt:C.p0);ctx.globalAlpha=1}
     if(s.ph!=='fall'){const sw=1-Math.pow(1-s.sw,3);glowPath(curve(s.b0,s.b,-HX,-HX+2*HX*sw,.03),C.ln,3);
       if(s.sw>=1){const xm=mid(s)*XS,a=Math.min(1,(s.ph==='fit'?s.t-T_SWEEP:T_HOLD)/.3),half=1.6;
-        // the tangent at the steepest point on the floor, with slope b1·p(1 − p). It then slides to the center (X = 0, p = .5),
-        // turns to slope b1/4, and reaches out to the wall: its tip marks b1, and the tile lands there.
+        // the tangent at the steepest point on the floor, with slope b1·p(1 − p). It then slides to the center (X = 0, p = .5)
+        // and turns to slope b1/4, staying on the floor. The tile lands on the ruler at b1.
         const p0=lg(s.b0+s.b*xm/XS),k0=s.b*p0*(1-p0),u=s.gl,cx=xm*(1-u),cp=p0+(.5-p0)*u,kk=k0+(s.b/4-k0)*u;
         const zAt=x=>pz(cp+kk*(x-cx)/XS);
-        let xL=cx-half*(1-u)-(HX+cx)*u,xR=cx+half+(WALLX-cx-half)*u;
-        if(Math.abs(kk)>1e-9){const lim=(sg)=>cx+((sg*HZ)/(2*G)+.5-cp)*XS/kk;const a1=lim(1),a2=lim(-1),lo=Math.min(a1,a2);xL=Math.max(xL,lo)}
+        let xL=cx-half*(1-u)-(HX+cx)*u,xR=cx+half+(HX-cx-half)*u;
+        if(Math.abs(kk)>1e-9){const lim=(sg)=>cx+((sg*HZ)/(2*G)+.5-cp)*XS/kk;const a1=lim(1),a2=lim(-1);xL=Math.max(xL,Math.min(a1,a2));xR=Math.min(xR,Math.max(a1,a2))}
         if(u>0){glowPath([P(xL,.04,zAt(xL)),P(xR,.04,zAt(xR))],C.ln,2.2)}
         else{ctx.globalAlpha=Math.max(0,a);path([P(xL,.035,zAt(xL)),P(xR,.035,zAt(xR))],'#F4F6F8',1.6,[6,4]);ctx.globalAlpha=1}
         const c0=P(cx,.045,pz(cp));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c0.x,c0.y,3.2,0,7);ctx.fill();ctx.strokeStyle=C.ln;ctx.lineWidth=1.5;ctx.stroke();
-        if(u>.98&&Math.abs(s.b)<=BMAX){const q=P(WALLX,.05,zOfB(s.b));ctx.save();ctx.globalCompositeOperation='lighter';const r=Math.max(7,.4*S*q.f);const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r);g.addColorStop(0,rgba(C.ln,.9));g.addColorStop(1,rgba(C.ln,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill();ctx.restore()}}}}
+      }}}
   // the ridge and the falling marbles, far ones first
   const pa=1-.7*Math.max(0,Math.min(1,(cam.pitch-.7)/.6));const q=[],NS=12;
   for(let k=0;k<NS;k++){const x0=-RL+2*RL*k/NS,x1=-RL+2*RL*(k+1)/NS;for(const side of [-1,1])q.push({d:prj((x0+x1)/2,(RA+RB)/2,side*RW/2+crest((x0+x1)/2)/2).d,k:0,x0,x1,side})}
@@ -1411,7 +1412,10 @@ function drawWall(){const bwz=zOfB(2*BMAX/NB)-zOfB(0),mx=Math.max(1,...hist),st=
   for(let i=0;i<NB;i++){const c=hist[i];if(!c)continue;const z=zOfB(binMid(i)),f=fr[i];
     let len=c*st,newL=0,glow=0,drop=0;if(f&&f.k===c-1){const t=Math.min(1,f.t/.45);newL=st;len-=st;glow=Math.max(0,1-f.t/1.5);drop=t<1?(1-t)*(1-t)*1.2:0}
     if(len>0){tile(0,len,z-hw,z+hw,'#A3ACB6','#6E7781');if(st>.06)for(let k=1;k*st<len-1e-6;k++)seg(Wp(k*st,z-hw,T),Wp(k*st,z+hw,T),'rgba(20,24,28,.5)',1)}
-    if(newL)tile(len+drop,len+drop+newL,z-hw,z+hw,mixc('#A3ACB6',C.ln,glow),mixc('#6E7781',C.ln,glow*.8))}
+    if(newL){tile(len+drop,len+drop+newL,z-hw,z+hw,mixc('#A3ACB6',C.ln,glow),mixc('#6E7781',C.ln,glow*.8));
+      if(glow>0){const a=P(HX,.04,zOfB(f.b)),b=Wp(len+drop+newL*.5,z,T);ctx.save();ctx.globalCompositeOperation='lighter';
+        ctx.strokeStyle=rgba(C.ln,(glow*.8).toFixed(3));ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        const r=Math.max(6,.3*S*a.f);const g=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,r);g.addColorStop(0,rgba(C.ln,.9*glow));g.addColorStop(1,rgba(C.ln,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(a.x,a.y,r,0,7);ctx.fill();ctx.restore()}}}
   if(slopes.length>=30){const se=seH(),M=slopes.length,bw=2*BMAX/NB,pk=M*bw/(se*Math.sqrt(2*Math.PI));ctx.beginPath();
     for(let k=0;k<=120;k++){const b=-BMAX+k/120*2*BMAX,v=pk*Math.exp(-.5*((b-beta)/se)**2)*st;const q=Wp(v,zOfB(b),T+.02);k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}
     ctx.strokeStyle='#F4F6F8';ctx.lineWidth=2;ctx.stroke()}}
@@ -1424,7 +1428,7 @@ function box(x0,x1,z0,z1,h,top,front,side){const a=P(x0,h,z0),b=P(x1,h,z0),c=P(x
 const sg=(v,k=3)=>{const t=Math.abs(v).toFixed(k);return(+t===0?'':v>0?'+':'−')+t};
 function chips(){const M=slopes.length,se=seH();let mean=0,sd=0;if(M){mean=slopes.reduce((a,b)=>a+b,0)/M;if(M>1)sd=Math.sqrt(slopes.reduce((a,b)=>a+(b-mean)**2,0)/(M-1))}
   const lb=M?slopes[M-1]:0;
-  $('lgChips').innerHTML=`<span>samples <b>${M.toLocaleString()}</b></span><span>this b₁ <b>${cur&&M?sg(lb,2):'–'}</b></span><span>odds ratio <b>${cur&&M?Math.exp(lb).toFixed(2):'–'}</b></span><span>mean <b>${M?sg(mean,2):'–'}</b></span><span>SD <b>${M>1?sd.toFixed(3):'–'}</b></span><span>SE from theory <b>${se.toFixed(3)}</b></span>${past?`<span>past the wall <b>${past}</b></span>`:''}`;
+  $('lgChips').innerHTML=`<span>samples <b>${M.toLocaleString()}</b></span><span>this b₁ <b>${cur&&M?sg(lb,2):'–'}</b></span><span>odds ratio <b>${cur&&M?Math.exp(lb).toFixed(2):'–'}</b></span><span>mean <b>${M?sg(mean,2):'–'}</b></span><span>SD <b>${M>1?sd.toFixed(3):'–'}</b></span><span>SE from theory <b>${se.toFixed(3)}</b></span>${past?`<span>off the scale <b>${past}</b></span>`:''}`;
   const el=$('lgSay');if(running)return;if(M<20){el.textContent='';return}
   el.textContent=`After ${M.toLocaleString()} samples, the slopes average ${sg(mean,2)} with an SD of ${sd.toFixed(3)}. The true slope is ${beta.toFixed(2)}, and theory predicts a standard error of ${se.toFixed(3)} for large samples.`}
 // ---- controls
