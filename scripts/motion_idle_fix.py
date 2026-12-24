@@ -38,6 +38,20 @@ OBS_NEW = """rsMO=new MutationObserver(later);rsMO.observe(document.body,{subtre
 PAIRS = [("edge", EDGE_OLD, EDGE_NEW), ("spread", SPREAD_OLD, SPREAD_NEW),
          ("later", LATER_OLD, LATER_NEW), ("observer", OBS_OLD, OBS_NEW)]
 
+# A second pair, for drawing code that rewrites a class with the value it
+# already had. The jelly-bean run did that 150 times, and each batch woke a
+# whole-page chamfer pass. The observer now ignores a record that changed
+# nothing.
+LATER2_OLD = """let et=0,rsMO=null;const later=()=>{cancelAnimationFrame(et);et=requestAnimationFrame(()=>{et=0;edges();if(rsMO)rsMO.takeRecords()})};"""
+LATER2_NEW = """let et=0,rsMO=null;const rsSame=r=>r.type==='attributes'&&r.oldValue!==null&&r.oldValue===r.target.getAttribute(r.attributeName);
+const later=recs=>{if(recs&&recs.length&&recs.every(rsSame))return;cancelAnimationFrame(et);et=requestAnimationFrame(()=>{et=0;edges();if(rsMO)rsMO.takeRecords()})};"""
+
+OBS2_OLD = """rsMO=new MutationObserver(later);rsMO.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});"""
+OBS2_NEW = """rsMO=new MutationObserver(later);rsMO.observe(document.body,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});"""
+
+PAIRS += [("later ignores no-op records", LATER2_OLD, LATER2_NEW),
+          ("observer keeps old values", OBS2_OLD, OBS2_NEW)]
+
 total = 0
 for path in sorted(glob.glob("*.html")):
     src = open(path, encoding="utf8").read()
