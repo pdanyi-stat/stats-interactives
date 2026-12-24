@@ -8,7 +8,7 @@
 html.presenting .pv-bar{display:flex}
 html.presenting .topnav,html.presenting .rule,html.presenting header.mast,html.presenting .modnav{display:none!important}
 html.presenting body{padding-bottom:70px}
-html.presenting main{max-width:min(980px,96vw)!important;margin:0 auto!important;padding-top:14px!important}
+html.presenting main{max-width:min(980px,96vw)!important;margin:var(--pv-mt,0) auto 0!important;padding-top:14px!important}
 html.presenting main .part{margin-top:0!important}
 .instr{margin:36px 0 8px;border-top:1px solid var(--line,#d8d4c8);font:500 13px var(--font-body,system-ui);color:var(--ink-2,#555)}
 .instr summary{cursor:pointer;list-style:none;padding:10px 2px;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--ink-3,var(--ink-2,#666))}
@@ -24,6 +24,13 @@ html.presenting main .part{margin-top:0!important}
 .instr-pdf::before{content:"⤓";font-size:14px;margin-right:6px;color:var(--mc,#004C97)}
 @media (max-width:760px){.instr:not(.has-lab){display:none}.instr .pv-open,.instr .pv-open+p{display:none}.instr-item:has(.pv-open){display:none}}
 @media print{.pv-bar,.instr{display:none!important}}
+
+.pv-head{display:none;position:fixed;left:0;right:0;top:0;z-index:79;height:30px;box-sizing:border-box;padding:7px 18px 6px;align-items:baseline;gap:12px;background:var(--surface,#fff);border-bottom:1px solid var(--line,#d8d4c8)}
+html.presenting .pv-head.on{display:flex}
+.pv-head .pv-kick{font:600 13px/1.2 "IBM Plex Sans",var(--font-body,system-ui);color:var(--mci,var(--mc,#b34e43));flex:0 0 auto}
+.pv-head .pv-title{font:600 13px/1.2 var(--font-body,system-ui);color:var(--ink-2,#555);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pv-bar .pv-full{min-width:42px;font-size:15px}
+@media print{.pv-head{display:none!important}}
 
 .pv-top{margin-left:auto;font:500 12px/1 RvMono,var(--font-mono,monospace);letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .pv-top:hover,.pv-top:focus-visible{background:var(--ink,#1b1813);color:var(--surface,#fff)}
