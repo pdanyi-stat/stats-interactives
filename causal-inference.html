@@ -1286,7 +1286,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="rs-n dcard">
     <div class="ci-call">
-      <p><b>A few things to carry forward about controls.</b></p>
+      <p><b>A few things to remember about controls.</b></p>
       <ul>
         <li>To control for something we must have measured it, which is cumbersome, so we control only for variables we suspect are rival explanations or strongly shape the outcome.</li>
         <li>A rival we never thought of, or never measured, stays in the comparison untouched.</li>
@@ -1340,7 +1340,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="rs-n dcard">
     <div class="ci-call">
-      <p><b>A few things to carry forward about experiments.</b></p>
+      <p><b>A few things to remember about experiments.</b></p>
       <ul>
         <li>Experiments are far better at controlling for rivals, because we don't have to identify or measure the other variables that might matter.</li>
         <li>That makes them efficient, but they are limited in where we can use them.</li>
@@ -1466,9 +1466,9 @@ const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 
     });
     rw.disabled = false;
     const here = picked ? 'with the reminder' : 'without the reminder', there = picked ? 'without it' : 'with it';
-    say(sayEl, `<p>${v ? 'The voter voted' : 'The voter stayed home'} in the world ${here}. <b>Did the reminder make the difference?</b> To know, we would need the same voter at the same moment ${there}, and that world never happened. The other door stays shut for good.</p>`);
+    say(sayEl, `<p>${v ? 'The voter voted' : 'The voter stayed home'} in the world ${here}. <b>Did the reminder make the difference?</b> To know, we would need the same voter at the same moment ${there}, and that world never happened, so we have no way to find out.</p>`);
   }));
-  rw.addEventListener('click', () => say(sayEl, '<p><b>Time runs only once.</b> Even if we asked the same voter again at the next election, the voter would remember this one, the candidates and the news would be different, and so would the voter. A later look is a different unit in a different moment, not the missing world.</p>', 'bad'));
+  rw.addEventListener('click', () => say(sayEl, '<p><b>We cannot go back in time.</b> Even if we asked the same voter again at the next election, the voter would remember this one, the candidates and the news would be different, and so would the voter, so a later look gives us a different unit at a different moment.</p>', 'bad'));
   $('#drNew').addEventListener('click', reset);
   reset();
 })();
@@ -1601,7 +1601,7 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
             '<b>You sent the mailer to Voter 2.</b> Voter 2 stayed home and Voter 1 voted anyway, so the mailer seems to backfire.'] };
   const VERDICT = {
     rat: '<p class="ok"><b>The two tests agree.</b> Rats from the same inbred strain, raised alike, are interchangeable, so either rat can stand in for the other\'s missing world. That is unit homogeneity.</p>',
-    voter: '<p class="ok"><b>The same mailer got two opposite verdicts.</b> Voter 1 votes in every election and Voter 2 never does, so whichever one we treat decides the answer. The voters were never interchangeable, and no swap can fix that.</p>' };
+    voter: '<p class="ok"><b>The same mailer got two opposite verdicts.</b> Voter 1 votes in every election and Voter 2 never does, so whichever one we treat decides the answer. The voters were never interchangeable, so swapping them does not help.</p>' };
   const render = () => {
     log.innerHTML = [0, 1].filter(k => done[k]).map(k => `<p>${LINES[unit][k]}</p>`).join('') + (done[0] && done[1] ? VERDICT[unit] : '');
   };
@@ -2268,7 +2268,7 @@ deck($('#pkDeck'), [['stat', 'Statistical controls'], ['exp', 'An experiment'], 
   { q: 'How did one governor push a sweeping tax reform through a hostile legislature?', right: 'trace', why: 'Process tracing fits, because this is one case and the question asks how the outcome came about, step by step.' },
   { q: 'Does learning about a candidate\'s military service change how voters rate her?', right: 'exp', why: 'A survey experiment fits, since we can randomly show half of the respondents a profile that mentions her service and the other half one that doesn\'t.' },
   { q: 'Did counties that lost their local newspaper see turnout fall in 2026?', right: 'stat', why: 'Statistical controls fit, because the closures already happened and no one assigned them. We compare counties while holding rivals such as population and income constant.' },
-  { q: 'Why did one city\'s police reform survive a change of mayor when the reforms in similar cities did not?', right: 'trace', why: 'Process tracing fits, because the question is about how events unfolded in one case, compared with a few others, and the evidence lives in the steps.' }],
+  { q: 'Why did one city\'s police reform survive a change of mayor when the reforms in similar cities did not?', right: 'trace', why: 'Process tracing fits, because the question is about how events unfolded in one case, compared with a few others, and the evidence comes from each step.' }],
   (k, it) => k === 'exp' ? 'An experiment would need us to assign the cause at random, which isn\'t possible or ethical here.'
     : k === 'trace' ? 'Process tracing suits one case or a few followed step by step, but this question is about many cases.'
     : it.right === 'exp' ? 'Controls could work, but here we can assign the treatment ourselves, and random assignment also handles the rivals we never measured.'

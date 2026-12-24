@@ -1662,7 +1662,7 @@ function renderDesc(){
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. The median is ${catLab(D.med)}, and the most common category is ${catLab(D.mode)}.`;
     if(st.dv==='news') s+=` Only ${pc((D.cnt.get(0)||0)/D.n,0)} of these counties are news deserts, but nearly half have just one outlet left.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical county.`:'The mean and median tell a similar story.'}`;
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical county.`:'The mean and median are close together.'}`;
     if(st.dv==='pop_k'){const mx=V.src.indexOf(D.max);s+=` The largest county, ${NM[mx]}, has ${com(Math.round(D.max))} thousand people, so the chart puts every county of a million or more into its last bar. Half of the counties have fewer than ${f1(D.med)} thousand people.`;}
     if(st.dv==='turn_drop') s+=` Turnout fell in almost every county, since fewer people vote in a midterm than in a presidential year.`;}
   $('#say1').innerHTML=s;
@@ -1845,7 +1845,7 @@ function renderWorst(){
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>mean ${f1(g.p)} · 95% CI ${f1(g.lo)} to ${f1(g.hi)}`);});
   $('#sub5b').innerHTML=`This chart shows the mean of turnout26 for each group with its 95% confidence interval, sorted from lowest to highest. The dashed line is all counties (${f1(P)}).`;
   const dIx=idxAll(i=>DES[i]===1), oIx=idxAll(i=>DES[i]===0), sh=(ix,v)=>ix.filter(i=>PS[i]===v).length/ix.length;
-  $('#worst5').innerHTML=`News deserts don't sit at the bottom of the chart, and their mean is just above the middle. They are mostly very small counties, since ${pc(sh(dIx,1),0)} of them have fewer than 10,000 people, compared with ${pc(sh(oIx,1),0)} of the counties that still have local news, and the smallest counties turn out at some of the highest rates in the data. One-at-a-time tests can't say how news deserts compare with counties of the same size. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`News deserts don't sit at the bottom of the chart, and their mean is just above the middle. They are mostly very small counties, since ${pc(sh(dIx,1),0)} of them have fewer than 10,000 people, compared with ${pc(sh(oIx,1),0)} of the counties that still have local news, and the smallest counties turn out at some of the highest rates in the data. One-at-a-time tests can't say how news deserts compare with counties of the same size. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */

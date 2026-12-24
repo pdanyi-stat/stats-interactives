@@ -1172,11 +1172,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h4>What just happened</h4>
         <p class="pzlock" id="sdLock">Solve the puzzle, or press Show me, to open the explanation.</p>
         <div class="pzbody" id="sdBody" aria-hidden="true">
-          <p class="st">1. The mean only sees the total</p>
-          <p>Both classes add up to the same total, <b id="sdTot"></b> years spread over 11 people, so both have a mean of <b id="sdMn"></b>. The mean doesn't care whether those years come from people bunched close together or from people spread out between <span id="sdRg"></span>.</p>
+          <p class="st">1. The mean depends only on the total</p>
+          <p>Both classes add up to the same total, <b id="sdTot"></b> years spread over 11 people, so both have a mean of <b id="sdMn"></b>. The mean doesn't change whether those years come from people bunched close together or from people spread out between <span id="sdRg"></span>.</p>
           <p><button type="button" class="linkish" id="sdBand">Mark one SD on each side of each mean</button></p>
-          <p class="st">2. The SD sees the spread</p>
-          <p>In your version the SD of class <span id="sdW"></span> is <b id="sdS1"></b> and the SD of class <span id="sdN"></span> is <b id="sdS2"></b>, so the wider class's SD is <b id="sdX"></b> times as large. Two groups with the same average can be very different groups, and the SD is the number that tells them apart.</p>
+          <p class="st">2. The SD measures the spread</p>
+          <p>In your version the SD of class <span id="sdW"></span> is <b id="sdS1"></b> and the SD of class <span id="sdN"></span> is <b id="sdS2"></b>, so the wider class's SD is <b id="sdX"></b> times as large. Two groups with the same average can still be very different, and the SD helps us see how.</p>
           <p class="st">3. Back to the lesson</p>
           <p>Whenever we compare groups by their means, as we will with t tests in Module 8, we report the SDs too. The means tell us where each group's center sits, and the SDs tell us how far the people in each group typically are from that center.</p>
           <p class="pzfoot">The starting ages are the example ages from Part 2. An age you move becomes your own version, so it no longer matches the example.</p>
@@ -1883,7 +1883,7 @@ const R14={1:231,2:4,3:347},D14={1:332,2:12,3:246},GR=GRr,GD=GDr,NR=DATA.pw.n_re
 const CL=[
  {who:'Aunt Sue on Republicans (claim 1)',what:'Republicans have been overrun by a small, super-conservative faction.',k14:['wrong'],k24:['partly'],
   e14:`The claim doesn't hold. ${PCT(R14,['3'])} of Republicans wanted their leaders more conservative. That's a majority, and both the median and the mode are “more conservative,” so these voters are the bulk of the party rather than a faction. The skew is negative (−.408), so the distribution leans toward “more conservative,” with the moderates as the smaller group.`,
-  e24:`The claim partly holds. In Gallup only ${PCT(GR,['3'])} of Republicans want the party more conservative, so the push for more is now a minority, closer to Sue's “faction.” But the ANES shows the rank and file are conservative across the board, since ${PCT(NR,['6','7'])} place themselves at 6 or 7, the median is 6, and only ${PCT(NR,['1','2','3'])} are on the liberal side. Conservatives aren't a small faction, because they're most of the party. What's small is the group that wants the party to move further.`},
+  e24:`The claim partly holds. In Gallup only ${PCT(GR,['3'])} of Republicans want the party more conservative, so the push for more is now a minority, closer to Sue's “faction.” But the ANES shows the rank and file are conservative across the board, since ${PCT(NR,['6','7'])} place themselves at 6 or 7, the median is 6, and only ${PCT(NR,['1','2','3'])} are on the liberal side. Conservatives aren't a small faction, because they're most of the party, but the group that wants the party to move further is small.`},
  {who:'Uncle Jim on Republicans (claim 2)',what:'Republicans in general want far more conservative leadership.',k14:['right'],k24:['wrong','partly'],
   e14:`The claim holds. ${PCT(R14,['3'])} wanted more conservative leaders against ${PCT(R14,['1'])} who wanted more moderate ones, and the median sits at “more conservative.”`,
   e24:`The claim no longer holds. In Gallup the mode and the median are “stay the same” (${PCT(GR,['2'])}), and only ${PCT(GR,['3'])} want more conservative, about the same as want more moderate (${PCT(GR,['1'])}). The skew is close to 0 (${D.sp(-DATA.pw.g_rep.skew,3)} after recoding), so answers balance around the middle. Republicans are conservative (ANES median 6), but most are content with where the party is. If you said “partly,” that's fair, since Jim is right that Republicans are conservative but wrong that they want much more of it.`},

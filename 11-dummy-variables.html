@@ -1366,7 +1366,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       <h4>What just happened</h4>
       <p class="pzlock" id="dmLock">Solve the puzzle, or press Show me, to open the explanation.</p>
       <div class="pzbody" id="dmBody" aria-hidden="true">
-        <p class="st">1. A coefficient is a gap, not a level</p>
+        <p class="st">1. A coefficient is a gap from the reference</p>
         <p>With the Northeast as the reference, the constant is the Northeast's average, which is <b id="dmR"></b>% in your version, and each coefficient is how far a region's average sits above or below it. Your Midwest averages <b id="dmM"></b>% and your West averages <b id="dmW"></b>%, so their coefficients are 0 and +5 even though neither region's own average is anywhere near 0 or 5.</p>
         <p><button type="button" class="linkish" id="dmLv">Label each region's own average</button></p>
         <p class="st">2. Two ways to reach the goal</p>
@@ -1403,7 +1403,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       </details>
       <details data-ds="house">
         <summary>The rinc coefficient is −21.4 in Part 2 but only −2.5 in Part 3. Why?</summary>
-        <p>Part 3 holds PVI constant. Republican incumbents mostly hold Republican-leaning districts (an average PVI of about R+12, against about D+8 for the other seats), and PVI strongly predicts the Democratic share. Leaving PVI out let the district's lean pose as an incumbency effect. Bivariate gap = gap holding PVI constant + (PVI's slope × the difference in PVI).</p>
+        <p>Part 3 holds PVI constant. Republican incumbents mostly hold Republican-leaning districts (an average PVI of about R+12, against about D+8 for the other seats), and PVI strongly predicts the Democratic share. Leaving PVI out made the district's lean look like an incumbency effect. Bivariate gap = gap holding PVI constant + (PVI's slope × the difference in PVI).</p>
       </details>
       <details data-ds="states" hidden>
         <summary>The constant in ŷ = 4.32·South + 47.56 is 47.56. What is it?</summary>
@@ -2117,7 +2117,7 @@ function renderFL(){
   let h='', stata='';
   const nav=`<div class="row" style="margin-top:10px;gap:8px">${FSTEPS.findIndex(z=>z[0]===v)>0?'<button id="flPrev">← Back</button>':''}${FSTEPS.findIndex(z=>z[0]===v)<FSTEPS.length-1?'<button class="primary" id="flNext">Next step →</button>':''}</div>`;
   if(v==='look') h=`<h4>1. Always look at your data</h4><p class="say" style="margin:0">We have the same ${N.toLocaleString('en-US')} respondents as the worked example, and now we also know each one's gender, which shows that ${pw}% are women. As before, thermometer answers bunch at round numbers, so one dot can hide dozens of people.</p>`;
-  if(v==='bin') h=`<h4>2. Bin the dots</h4><p class="say" style="margin:0">Group nearby answers into bins and shade each bin by how many respondents fall in it, so darker means more people. Gender doesn't change the dots. It changes the line we fit through them, which is the next step.</p>`;
+  if(v==='bin') h=`<h4>2. Bin the dots</h4><p class="say" style="margin:0">Group nearby answers into bins and shade each bin by how many respondents fall in it, so darker means more people. Gender doesn't change the dots, but it does change the line we fit through them, which is the next step.</p>`;
   if(v==='lines') h=`<h4>3. Add the regression lines</h4><p class="say" style="margin:0">With a female dummy in the model, there are two lines with the same slope, one for women and one for men. Holding feelings toward the ${P.label} constant, women rate ${nm} <b>${Math.abs(b2).toFixed(2)} points ${b2>=0?'warmer':'cooler'}</b> than men (p ${pvs(f.p[1])}). If gender made no difference (H₀: β₂ = 0), a gap this large or larger would turn up ${prd(f.p[1])}, so we <b>${f.p[1]<0.05?'reject H₀':'fail to reject H₀'}</b>.</p><p class="say">The party slope barely moves, going from <b>${s3(F.b0)}</b> in the worked example to <b>${s3(b1)}</b> holding gender constant.</p>`;
   if(v==='predict'){ const xv=pickX(), yv=pred(xv,fl.sex);
     h=`<h4>4. Predict a value</h4><div class="row" style="gap:8px 12px"><select id="flPick" aria-label="X value"><option value="mean">the average (${mx.toFixed(2)})</option><option value="max">the most extreme (100)</option><option value="min">the coldest (0)</option><option value="custom">a value I choose</option></select><div class="seg" role="radiogroup" aria-label="Gender" id="flSex"></div></div>

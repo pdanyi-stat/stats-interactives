@@ -1656,7 +1656,7 @@ function renderDesc(){
   let s='';
   if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. The median is ${catLab(D.med)}, and the most common answer is ${catLab(D.mode)}.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical respondent.`:'The mean and median tell a similar story.'}`;
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical respondent.`:'The mean and median are close together.'}`;
     if(st.dv==='rep'||st.dv==='dem') s+=` A party thermometer spreads widely because each party's own supporters rate it warmly and the other side rates it coldly, and ${pc(D.cnt.get(0)/D.n,0)} of respondents gave this party a 0.`;
     if(st.dv==='thermgap') s+=` Only ${pc((D.cnt.get(0)||0)/D.n,0)} of respondents rate the parties exactly the same, while ${pc(D.x.filter(v=>v>=75).length/D.n,0)} rate them 75 points or more apart.`;}
   $('#say1').innerHTML=s;
@@ -1833,7 +1833,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,f1(g.p),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>mean ${f1(g.p)} · 95% CI ${f1(g.lo)} to ${f1(g.hi)}`);});
   const ga=s=>mean(idxAll(i=>STR[i]===s&&A[i]!==null).map(i=>A[i]));
-  $('#worst5').innerHTML=`Leaners sit next to the weak partisans, far above the pure independents and far below the strong partisans. Age runs through the comparison too, since leaners average ${f1(ga(1))} years old and weak partisans ${f1(ga(2))}, and older respondents rate the parties farther apart. One-at-a-time tests can't say how leaners compare once age is held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Leaners sit next to the weak partisans, far above the pure independents and far below the strong partisans. Age runs through the comparison too, since leaners average ${f1(ga(1))} years old and weak partisans ${f1(ga(2))}, and older respondents rate the parties farther apart. One-at-a-time tests can't say how leaners compare once age is held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */

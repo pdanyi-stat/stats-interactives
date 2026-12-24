@@ -1286,7 +1286,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h3>Its limits</h3>
         <ul>
           <li><b>Impossible predictions.</b> A straight line can run above 1 or below 0, as you'll see in Step 8.</li>
-          <li><b>Bent reality.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
+          <li><b>Curved relationships.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
           <li><b>Standard errors.</b> When Y can only be 0 or 1, the errors can't spread evenly, so published work usually reports “robust” standard errors. Here they barely change anything, so the page shows the ordinary ones you know.</li>
         </ul>
         <h3>How to read Steps 6–8</h3>
@@ -1689,7 +1689,7 @@ function renderDesc(){
   if(V.lev==='nom'){s=`<b>For a nominal variable, use the mode.</b> The categories have no order. Because it's coded 0/1, the mean (${D.m.toFixed(3).replace(/^0/,'')}) equals the share coded 1, which is ${pc(D.m)} ${st.dv==='survived'?'survived':'were female'}.`;}
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. Skew here is computed on the codes, and it shows ${skewWord(D.sk)}${D.sk<0?', with the tail toward the low codes':D.sk>0?', with the tail toward the high codes':''}.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(2))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical passenger.`:'The mean and median tell a similar story.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;}
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(2))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical passenger.`:'The mean and median are close together.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;}
   $('#say1').innerHTML=s;
 }
 selb('#dv1',Object.entries(DV1).map(([k,v])=>[k,v.lab]),st.dv,v=>{st.dv=v;renderDesc();});
@@ -1874,7 +1874,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,pc(g.p,0),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>survived ${pc(g.p)} · 95% CI ${pc(Math.max(0,g.lo))} to ${pc(Math.min(1,g.hi))}`);});
   const lm=ys(idx(i=>F[i]===0&&C[i]===3)), fw=ys(idx(i=>F[i]===1&&C[i]===1));
-  $('#worst5').innerHTML=`Going test by test, the worst off was a <b>man</b> in the <b>lower class</b>, <b>elderly</b> and <b>traveling alone</b>, who rode for free. Each of those groups survived well below the ship's 38.2%. But the groups overlap, since most lower-class passengers were men and most men traveled alone. Lower-class men survived at <b>${pc(mean(lm))}</b> (n = ${lm.length}), while first-class women survived at <b>${pc(mean(fw))}</b> (n = ${fw.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Going test by test, the worst off was a <b>man</b> in the <b>lower class</b>, <b>elderly</b> and <b>traveling alone</b>, who rode for free. Each of those groups survived well below the ship's 38.2%. But the groups overlap, since most lower-class passengers were men and most men traveled alone. Lower-class men survived at <b>${pc(mean(lm))}</b> (n = ${lm.length}), while first-class women survived at <b>${pc(mean(fw))}</b> (n = ${fw.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */
@@ -1927,7 +1927,7 @@ function renderReg6b(){
   $('#calc6').innerHTML=`ŷ = ${sgnf(b,4)} × ${px} + ${c0.toFixed(3)} = <b>${py.toFixed(3)}</b>`;
   $('#pred6').innerHTML=`A ${px}-year-old has a predicted probability of surviving of <b>${pc(py)}</b>. Moving from the mean age (${am.toFixed(1)}) to the oldest passenger (${amax}) predicts a change of ${sgnf(b,4)} × ${(amax-am).toFixed(1)} = <b>${(y2-y1<0?'−':'+')+pts(y2-y1)} points</b>.`;
   const ci=[b-f.tc*f.se[0],b+f.tc*f.se[0]];
-  $('#sig6').innerHTML=`H₀ says the slope is 0. Sig. = <b>${sig(f.p[0])}</b>, so if age had no effect, a slope this steep or steeper would turn up ${pRead(f.p[0])}. Its 95% CI (${sgnf(ci[0],4)} to ${sgnf(ci[1],4)}) includes 0, so we <b>fail to reject H₀</b> at .05. Hold on to that, because Step 7 changes the picture.`;
+  $('#sig6').innerHTML=`H₀ says the slope is 0. Sig. = <b>${sig(f.p[0])}</b>, so if age had no effect, a slope this steep or steeper would turn up ${pRead(f.p[0])}. Its 95% CI (${sgnf(ci[0],4)} to ${sgnf(ci[1],4)}) includes 0, so we <b>fail to reject H₀</b> at .05. Hold on to that, because the slope changes in Step 7.`;
   const L=anova(f,'. regress survived age'); L.push(crow('age',f,0,'b1'),crow('_cons',f,1,''),'-'.repeat(78)); $('#o6b').innerHTML=L.join('\n');
 }
 function setX6(v){if(!isFinite(v))return;st.x6=Math.max(0,Math.min(80,Math.round(v)));$('#x6').value=st.x6;$('#x6r').value=st.x6;renderReg6b();}
@@ -1955,7 +1955,7 @@ function renderCtl(){
   $('#chips7').innerHTML=`<span class="chip"><span>Mean age is <b>${age(1).toFixed(1)}</b> in first class, <b>${age(2).toFixed(1)}</b> in middle and <b>${age(3).toFixed(1)}</b> in lower</span></span><span class="chip"><span>Survival is <b>${pc(sv(1),0)}</b> in first class, <b>${pc(sv(2),0)}</b> in middle and <b>${pc(sv(3),0)}</b> in lower</span></span>`;
   const f=cur.f,b=f.b[0],a0=M[0].f.b[0];
   let s=`<b>This model:</b> age slope ${sgnf(b,4)}${cur.s||cur.c?' holding '+[cur.s?'sex':'',cur.c?'class':''].filter(Boolean).join(' and ')+' constant':''}, Sig. = ${sig(f.p[0])} → <b>${f.p[0]<0.05?'reject H₀':'fail to reject H₀'}</b>. Each extra year changes the predicted chance of surviving by ${sgnf(b*100,2)} points (${sgnf(b*1000,1)} per decade). R² = ${f.r2.toFixed(3)}. `;
-  s+=cur.c?`<br><br>The slope grew from ${sgnf(a0,4)} because older passengers were concentrated in first class, which survived far more often. Without class in the model, age borrowed first class's advantage, which masked age's own negative effect. Hold class constant and the effect of age shows.`
+  s+=cur.c?`<br><br>The slope grew from ${sgnf(a0,4)} because older passengers were concentrated in first class, which survived far more often. Without class in the model, age borrowed first class's advantage, which masked age's own negative effect. When we hold class constant, the effect of age shows.`
     :`<br><br>Turn on <b>Control for class</b> and watch the slope. Older passengers were concentrated in first class, which survived far more often.`;
   $('#say7').innerHTML=s;
   const nm=fit7(st.cf7,st.cc7).names, L=anova(f,(st.cc7?'. generate first = (pclass == 1)\n. generate middle = (pclass == 2)\n':'')+'. regress survived '+nm.join(' '));

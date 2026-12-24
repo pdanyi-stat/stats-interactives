@@ -1657,7 +1657,7 @@ function renderDesc(){
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. Skew here is computed on the codes, and it shows ${skewWord(D.sk)}.`;}
   else if(V.lev==='int7'){s=`<b>We treat this seven-point scale as interval-level, so the mean is allowed.</b> The mean (${f2(D.m)}) sits just below the median (${fmtv(D.med)}). The skewness statistic of ${sgnf(D.sk,2)} says the scale is close to symmetric, with a slightly longer tail toward “fewer services.” The SD of ${f2(D.s)} says a typical respondent sits almost two scale points from the mean, so opinion is spread across the whole scale.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical respondent.`:'The mean and median tell a similar story.'}`;}
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical respondent.`:'The mean and median are close together.'}`;}
   $('#say1').innerHTML=s;
 }
 selb('#dv1',Object.entries(DV1).map(([k,v])=>[k,v.lab]),st.dv,v=>{st.dv=v;renderDesc();});
@@ -1834,7 +1834,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,g.p.toFixed(1),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>mean ${f2(g.p)} · 95% CI ${f2(g.lo)} to ${f2(g.hi)}`);});
   const colD=mean(idx(i=>PT[i]===1&&COL[i]!==null).map(i=>COL[i])), colR=mean(idx(i=>PT[i]===3&&COL[i]!==null).map(i=>COL[i]));
-  $('#worst5').innerHTML=`Going test by test, Democrats, Black respondents and adults under 30 sit highest, and Republicans sit lowest by a wide margin. But the traits overlap. Black respondents and young adults are more often Democrats, and college graduates are more often Democrats too, since ${pc(colD,0)} of Democrats here have a bachelor's degree compared with ${pc(colR,0)} of Republicans. One-at-a-time tests can't say which trait matters once the others are held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Going test by test, Democrats, Black respondents and adults under 30 sit highest, and Republicans sit lowest by a wide margin. But the traits overlap. Black respondents and young adults are more often Democrats, and college graduates are more often Democrats too, since ${pc(colD,0)} of Democrats here have a bachelor's degree compared with ${pc(colR,0)} of Republicans. One-at-a-time tests can't say which trait matters once the others are held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */
@@ -1912,7 +1912,7 @@ function renderCtl(){
   $('#chips7').innerHTML=`<span class="chip"><span><b>${pc(cs(1),0)}</b> of Democrats have a bachelor's degree, compared with <b>${pc(cs(3),0)}</b> of Republicans and <b>${pc(cs(2),0)}</b> of Independents</span></span><span class="chip"><span>Democrats average <b>${f2(pm(1))}</b> on the scale, Independents <b>${f2(pm(2))}</b> and Republicans <b>${f2(pm(3))}</b></span></span>`;
   const f=cur.f,b=f.b[0],a0=M[0].f.b[0];
   let s=`<b>This model</b> gives a college slope of ${sgnf(b,3)}${cur.a||cur.c?', holding '+[cur.c?'party':'',cur.a?'age':''].filter(Boolean).join(' and ')+' constant':''}, with Sig. = ${sig(f.p[0])}, so we <b>${f.p[0]<0.05?'reject H₀':'fail to reject H₀'}</b>. R² = ${f.r2.toFixed(3)}. `;
-  s+=cur.c?`<br><br>The slope moved from ${sgnf(a0,3)} to ${sgnf(b,3)} because college graduates are more often Democrats, and Democrats want more services. Without party in the model, college borrowed the Democrats' higher scores. Hold party constant and the college effect within each party shows, and it runs toward fewer services.`
+  s+=cur.c?`<br><br>The slope moved from ${sgnf(a0,3)} to ${sgnf(b,3)} because college graduates are more often Democrats, and Democrats want more services. Without party in the model, college borrowed the Democrats' higher scores. When we hold party constant, the college effect within each party shows, and it runs toward fewer services.`
     :`<br><br>Turn on <b>Control for party</b> and watch the slope. College graduates are more often Democrats, and Democrats want more services.`;
   $('#say7').innerHTML=s;
   const nm=fit7(st.cf7,st.cc7).names, L=anova(f,(st.cc7?'. generate ind = (party3 == 2)\n. generate rep = (party3 == 3)\n':'')+'. regress services '+nm.join(' '));

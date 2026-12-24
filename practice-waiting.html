@@ -1286,7 +1286,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h3>Its limits</h3>
         <ul>
           <li><b>Impossible predictions.</b> A straight line can run above 1 or below 0. In Step 8 the lowest line comes close to 0 for the oldest voters.</li>
-          <li><b>Bent reality.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
+          <li><b>Curved relationships.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
           <li><b>Standard errors.</b> When Y can only be 0 or 1, the errors can't spread evenly, so published work usually reports “robust” standard errors. Here they barely change anything, so the page shows the ordinary ones you know.</li>
         </ul>
         <h3>How to read Steps 6–8</h3>
@@ -1683,7 +1683,7 @@ function renderDesc(){
       :`<b>For a nominal variable, use the mode.</b> The categories have no order, so a median or a mean of the codes would mean nothing. The most common category is ${catLab(D.mode).toLowerCase()==='south'?'the South':catLab(D.mode).toLowerCase()}, which holds ${pc(D.mc/D.n)} of voters.`;}
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. Skew here is computed on the codes, and it shows ${skewWord(D.sk)}${D.sk<0?', with the tail toward the low codes':D.sk>0?', with the tail toward the high codes':''}.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(2))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical voter.`:'The mean and median tell a similar story.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(2))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical voter.`:'The mean and median are close together.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;
     if(st.dv==='minutes') s+=` Only the ${D.n} voters who waited and gave a time are here, and ${D.x.filter(v=>v>=240).length} of them reported four hours or more.`;}
   $('#say1').innerHTML=s;
 }
@@ -1861,7 +1861,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,pc(g.p,0),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>waited ${pc(g.p)} · 95% CI ${pc(Math.max(0,g.lo))} to ${pc(Math.min(1,g.hi))}`);});
   const us=ys(idx(i=>CM[i]===3&&SO[i]===1)), rn=ys(idx(i=>CM[i]===1&&SO[i]===0));
-  $('#worst5').innerHTML=`Going test by test, the voter most likely to wait was <b>young</b>, <b>urban</b> and <b>Southern</b>. Each of those groups waited more often than the ${pc(P)} of all in-person voters. But the groups overlap, since a young urban voter in the South counts in all three. Urban voters in the South waited at <b>${pc(mean(us))}</b> (n = ${us.length}), while rural voters outside the South waited at <b>${pc(mean(rn))}</b> (n = ${rn.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Going test by test, the voter most likely to wait was <b>young</b>, <b>urban</b> and <b>Southern</b>. Each of those groups waited more often than the ${pc(P)} of all in-person voters. But the groups overlap, since a young urban voter in the South counts in all three. Urban voters in the South waited at <b>${pc(mean(us))}</b> (n = ${us.length}), while rural voters outside the South waited at <b>${pc(mean(rn))}</b> (n = ${rn.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */
@@ -1913,7 +1913,7 @@ function renderReg6b(){
   $('#calc6').innerHTML=`ŷ = ${sgnf(b,4)} × ${px} + ${c0.toFixed(3)} = <b>${py.toFixed(3)}</b>`;
   $('#pred6').innerHTML=`A ${px}-year-old has a predicted probability of waiting of <b>${pc(py)}</b>. Moving from the mean age (${am.toFixed(1)}) to the oldest voter (${amax}) predicts a change of ${sgnf(b,4)} × ${(amax-am).toFixed(1)} = <b>${(y2-y1<0?'−':'+')+pts(y2-y1)} points</b>.`;
   const ci=[b-f.tc*f.se[0],b+f.tc*f.se[0]], rej=f.p[0]<0.05;
-  $('#sig6').innerHTML=`H₀ says the slope is 0. Sig. = <b>${sig(f.p[0])}</b>, so if age had no effect, a slope this steep or steeper would turn up ${pRead(f.p[0])}. Its 95% CI (${sgnf(ci[0],4)} to ${sgnf(ci[1],4)}) ${rej?'excludes 0, so we <b>reject H₀</b>':'includes 0, so we <b>fail to reject H₀</b> at .05'}. Compare the t test in Step 5 on voters under 40 against voters 65 and older, which found a clear gap. Comparing the two age extremes can show a difference that a straight line through every age only hints at.`;
+  $('#sig6').innerHTML=`H₀ says the slope is 0. Sig. = <b>${sig(f.p[0])}</b>, so if age had no effect, a slope this steep or steeper would turn up ${pRead(f.p[0])}. Its 95% CI (${sgnf(ci[0],4)} to ${sgnf(ci[1],4)}) ${rej?'excludes 0, so we <b>reject H₀</b>':'includes 0, so we <b>fail to reject H₀</b> at .05'}. Compare the t test in Step 5 on voters under 40 against voters 65 and older, which found a clear gap. Comparing the two age extremes can show a difference that a straight line through every age can miss.`;
   const L=anova(f,'. regress waited age'); L.push(crow('age',f,0,'b1'),crow('_cons',f,1,''),'-'.repeat(78)); $('#o6b').innerHTML=L.join('\n');
 }
 function setX6(v){if(!isFinite(v))return;st.x6=Math.max(18,Math.min(97,Math.round(v)));$('#x6').value=st.x6;$('#x6r').value=st.x6;renderReg6b();}
@@ -1941,7 +1941,7 @@ function renderCtl(){
   $('#chips7').innerHTML=`<span class="chip"><span>Rural voters are <b>${pc(rurSh(1),0)}</b> of in-person voters in the South and <b>${pc(rurSh(0),0)}</b> elsewhere</span></span><span class="chip"><span>The share who waited is <b>${pc(wr(1),0)}</b> for rural voters, <b>${pc(wr(2),0)}</b> for suburban and <b>${pc(wr(3),0)}</b> for urban</span></span>`;
   const f=cur.f,b=f.b[0],a0=M[0].f.b[0];
   let s=`<b>This model</b> gives a South slope of ${sgnf(b,4)}${cur.a||cur.c?', holding '+[cur.c?'community type':'',cur.a?'age':''].filter(Boolean).join(' and ')+' constant':''}, with Sig. = ${sig(f.p[0])}, so we <b>${f.p[0]<0.05?'reject H₀':'fail to reject H₀'}</b>. Living in the South changes the predicted chance of waiting by ${sgnf(b*100,1)} points. R² = ${f.r2.toFixed(3)}. `;
-  s+=cur.c?`<br><br>The slope grew from ${sgnf(a0,4)} because Southern in-person voters were more often rural, and rural voters waited least. Without community type in the model, the South borrowed rural voters' short lines, which hid part of its own effect. Hold community type constant and more of the South's effect shows.`
+  s+=cur.c?`<br><br>The slope grew from ${sgnf(a0,4)} because Southern in-person voters were more often rural, and rural voters waited least. Without community type in the model, the South borrowed rural voters' short lines, which hid part of its own effect. When we hold community type constant, more of the South's effect shows.`
     :`<br><br>Turn on <b>Control for community type</b> and watch the slope. Southern in-person voters were more often rural, and rural voters waited least.`;
   $('#say7').innerHTML=s;
   const nm=fit7(st.cf7,st.cc7).names, L=anova(f,(st.cc7?'. generate suburban = (community == 2)\n. generate urban = (community == 3)\n':'')+'. regress waited '+nm.join(' '));

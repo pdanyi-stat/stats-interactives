@@ -1178,7 +1178,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       <div class="h1"><span class="k">H₁<br>the research hypothesis</span><p>The two groups differ. In the example below, that means</p><p class="hx" id="h1x"></p></div>
       <div class="h0"><span class="k">H₀<br>the null hypothesis</span><p>There is no difference between the two groups. In the example below, that means</p><p class="hx" id="h0x"></p></div>
     </div>
-    <p class="hypq">Recall that we assume the truth of the null hypothesis and ask if we can reject it. Every panel on this page builds toward one question.</p>
+    <p class="hypq">Recall that we assume the truth of the null hypothesis and ask if we can reject it. Every panel on this page helps us answer one question.</p>
     <blockquote class="hypquote">“In a world where there is truly no difference between the two groups, how frequently would we obtain the difference in means we find?”</blockquote>
     <p class="hypq">If the answer is rarely, fewer than 5 times in 100 when α = .05, we reject H₀. Otherwise we fail to reject it. Either way the decision is about H₀, and we never accept either hypothesis.</p>
   </section>
@@ -1312,7 +1312,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       <li><b>Match your wording to the sign.</b> A p of .05 means about 5 times in 100, while p &lt; .05 means <i>fewer than</i> 5 times in 100.</li>
       <li><b>There are only two possible decisions, and both are about H₀.</b> If p &lt; α we reject H₀, and if p ≥ α we fail to reject H₀. We never “accept” anything, because failing to reject means the evidence was not strong enough, which is different from showing the groups are the same.</li>
       <li><b>p is not the chance that H₀ is true.</b> It's the chance of a result like ours <i>if</i> H₀ were true.</li>
-      <li><b>The .05 cutoff (α) is a convention we choose</b> rather than a law of nature. Set α to .01 above and the bar gets higher.</li>
+      <li><b>The .05 cutoff (α) is a convention we choose.</b> If you set α to .01 above, it becomes harder to reject H₀.</li>
       <li><b>The same logic applies in regression,</b> where H₀ says the slope is 0 and p is how often a slope at least this steep would turn up by chance.</li>
     </ul>
   </section>
@@ -1393,7 +1393,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       <h4>What just happened</h4>
       <p class="pzlock" id="ovLock">Solve the puzzle, or press Show me, to open the explanation.</p>
       <div class="pzbody" id="ovBody" aria-hidden="true">
-        <p class="st">1. Two different bars to clear</p>
+        <p class="st">1. The two checks use different cutoffs</p>
         <p>The overlap check sets the gap between the two means against both margins of error added together, which come to <b id="ovO"></b> signatures here. The t test sets the same gap against a lower bar, about 1.98 times the standard error of the difference, which comes to <b id="ovS"></b> signatures.</p>
         <p><button type="button" class="linkish" id="ovZone">Mark where each mean works</button></p>
         <p class="ovzsay" id="ovZsay" hidden>Each <span class="rs-w" data-w="c3">gold</span> strip shows where that group's mean could sit, with the other mean left where it is, so that both goals are met.</p>

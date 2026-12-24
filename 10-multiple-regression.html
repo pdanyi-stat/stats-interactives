@@ -1240,7 +1240,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <!-- D -->
   <figure class="rs-p" id="sec-build-a-bigger-model">
     <div class="fighead"><h2><span class="step">D</span>Build a bigger model</h2></div>
-    <p class="sub">Tick IVs to add them. R² can only go up when you add a variable, even a useless one, while adjusted R² charges a penalty for each IV and goes down when a variable doesn't earn its place. Try adding pure random noise.</p>
+    <p class="sub">Tick IVs to add them. R² can only go up when you add a variable, even a useless one, while adjusted R² charges a penalty for each IV and goes down when a variable doesn't add enough to offset it. Try adding pure random noise.</p>
     <div class="ivlist" id="ivlist"></div>
     <div class="grid2">
       <div>
@@ -1291,7 +1291,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h4>What just happened</h4>
         <p class="pzlock" id="pzLock">Solve the puzzle, or press Show me, to open the explanation.</p>
         <div class="pzbody" id="pzBody" aria-hidden="true">
-          <p class="st">1. Two things hide in the dashed line</p>
+          <p class="st">1. What goes into the dashed line</p>
           <p>The dashed line mixes two comparisons. One is the gap between the two kinds of counties, and in your version the <span id="pzHi"></span> counties sit higher and further right as a group. The other is the trend inside each group, as you go from less-educated to more-educated counties of the same kind.</p>
           <p><button type="button" class="linkish" id="pzAvg">Mark each group's average</button></p>
           <p class="st">2. Here they point in opposite directions</p>
@@ -1984,7 +1984,7 @@ function renderD(){
   fitBox.innerHTML=`<div class="fb"><div class="lab"><span>R²</span><b>${r2.toFixed(3)}</b></div><div class="track"><div class="fill" style="width:${Math.max(0,r2)*100}%"></div>${prev?`<span class="ghostmark" style="left:${Math.max(0,prev.r2)*100}%"></span>`:''}</div></div>
     <div class="fb"><div class="lab"><span>Adjusted R²</span><b>${adj.toFixed(3)}</b></div><div class="track"><div class="fill adj" style="width:${Math.max(0,adj)*100}%"></div>${prev?`<span class="ghostmark" style="left:${Math.max(0,prev.adj)*100}%"></span>`:''}</div></div>`;
   let say=`${ks.length} IV${ks.length===1?'':'s'}, n = ${N}.`;
-  if(prev){ const dr=r2-prev.r2, da=adj-prev.adj; const f4=v=>Math.abs(v)<0.001?Math.abs(v).toFixed(4):Math.abs(v).toFixed(3); say+=` Last change: R² ${dr>=0?'+':'−'}${f4(dr)}, adjusted R² ${da>=0?'+':'−'}${f4(da)}.`+(dr>0&&da<0?' The new variable didn’t earn its keep.':''); }
+  if(prev){ const dr=r2-prev.r2, da=adj-prev.adj; const f4=v=>Math.abs(v)<0.001?Math.abs(v).toFixed(4):Math.abs(v).toFixed(3); say+=` Last change: R² ${dr>=0?'+':'−'}${f4(dr)}, adjusted R² ${da>=0?'+':'−'}${f4(da)}.`+(dr>0&&da<0?' The new variable didn’t improve the fit enough to offset the penalty.':''); }
   say+=' The tick marks show the previous model.';
   $('#fitSay').textContent=say;
   if(!f){ box.innerHTML='<p class="say">Tick at least one IV.</p>'; $('#coefNote').textContent=''; return; }

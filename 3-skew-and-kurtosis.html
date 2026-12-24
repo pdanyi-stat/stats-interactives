@@ -1137,10 +1137,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h4>What just happened</h4>
         <p class="pzlock" id="skLock">Solve the puzzle, or press Show me, to open the explanation.</p>
         <div class="pzbody" id="skBody" aria-hidden="true">
-          <p class="st">1. The skew follows the tail, not the hump</p>
+          <p class="st">1. The skew follows the tail</p>
           <p>In your version the hump of the histogram still sits to the right of the middle of the 0 to 100 scale, where most counties are. The skewness is positive anyway, because the long thin stretch now points to the right, out toward <span id="skTail"></span>.</p>
           <p><button type="button" class="linkish" id="skLines">Mark the mean and the median</button></p>
-          <p class="st">2. The median holds still</p>
+          <p class="st">2. The median does not move</p>
           <p>The median is the 7th of the 13 counties in order, so a county can move anywhere on its own side of the median without changing it. The mean is a balance point, so it moved from 59.5% to <b id="skMn"></b>, toward the new tail.<span id="skMM"></span></p>
           <p class="st">3. Back to the lesson</p>
           <p>We name a skew by the direction its tail points, and we check that against the mean and the median, since a tail to the right usually pulls the mean above the median and a tail to the left pulls it below. A distribution can have its hump far to one side of the scale and still be skewed toward the other side, as the real PHOME counties show.</p>
@@ -1780,7 +1780,7 @@ function sbRender(){const pct=sbPct(),host=$('#sbSk'),W=D.W(host),H=250,L=40,R=8
   $('#sbMy').innerHTML=`Your distribution: mean <b>${st.m.toFixed(2)}</b>${close(st.m,.5,.1)?' ✓':''}, skewness <b>${st.sk.toFixed(2)}</b>${close(st.sk,3.84,.5)?' ✓':''}, kurtosis <b>${st.ku.toFixed(2)}</b>${close(st.ku,20.04,4)?' ✓':''}. The real ones are .50, 3.84 and 20.04.`;}
 ['#sbM','#sbS','#sbF'].forEach(id=>$(id).addEventListener('input',sbRender));
 $('#sbShow').addEventListener('click',()=>{shown=true;sbRender();$('#sbQw').hidden=false;
-  D.fb($('#sbFb'),'info',`The dashed outlines are the real percentages. In the real data, ${real[0].toFixed(0)}% of passengers had no siblings or spouses aboard and ${real[1].toFixed(0)}% had one. Everything from 2 to 8 together is ${(100-real[0]-real[1]).toFixed(0)}%. That is what a skewness of 3.8 looks like. It has a fat end at 0 and a long, thin tail to the right. The kurtosis of 20 comes from that tall peak at 0 plus the handful of passengers far out at 5 and 8.`);
+  D.fb($('#sbFb'),'info',`The dashed outlines are the real percentages. In the real data, ${real[0].toFixed(0)}% of passengers had no siblings or spouses aboard and ${real[1].toFixed(0)}% had one. Everything from 2 to 8 together is ${(100-real[0]-real[1]).toFixed(0)}%. With a skewness of 3.8, the distribution has a fat end at 0 and a long, thin tail to the right. The kurtosis of 20 comes from that tall peak at 0 plus the handful of passengers far out at 5 and 8.`);
   {const a=D.expand(SB),cats=Object.keys(SB).map(k=>({label:k,n:SB[k]}));D.drawers($('#sbOut'),{spssNote:'Analyze → Descriptive Statistics → Frequencies, sibsp, with Mean, Range, Skewness and Kurtosis under Statistics.',spss:D.spStats([{name:'sibsp',vals:a}],['n','mean','median','mode','skew','kurt','range','min','max'])+D.spFreq('How many siblings or spouses did the passenger have onboard',cats),stata:D.stTab('sibsp','sibsp',cats)+'\n\n'+D.stSum('sibsp','Siblings or spouses aboard',a)});}});
 $('#sbReset').addEventListener('click',()=>{$('#sbM').value=2;$('#sbS').value=1.5;$('#sbF').value=0;shown=false;$('#sbFb').className='fbk';$('#sbOut').innerHTML='';sbRender();});
 D.seg($('#sbQ'),[['a','Most passengers had none, and a few large families stretch the range'],['b','The data has errors'],['c','The mean is always lower than the range']],v=>{v==='a'?D.fb($('#sbFb2'),'ok','Over two thirds of passengers had 0, so the mean sits close to 0. The range runs to 8 only because of a few large families traveling together, and the 9 passengers with 8 siblings were all from a single family.'):D.fb($('#sbFb2'),'no','Look at where most of the passengers are in the real distribution.');},'');

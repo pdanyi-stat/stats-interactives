@@ -1344,7 +1344,7 @@ function going(){
   const [bd,br,c]=ols2(x1,x2,y); const rr=fit(x1,x2).r;
   $('#gf1').innerHTML=`<p>Feelings toward the two parties are related (r = ${(rr<0?'−':'')+Math.abs(rr).toFixed(2)}), since people who are warm toward Democrats tend to be cold toward Republicans. So each bivariate slope partly reflects the other party. Put both in one model (n = ${y.length.toLocaleString('en-US')}):</p>
     <div class="calc">ŷ = ${f3(bd)} × dem_therm + ${br.toFixed(3)} × rep_therm + ${c.toFixed(3)}</div>
-    <p>Holding Republican feelings constant, the Democratic slope shrinks from ${f3(r3(F.laura.dem.b1))} to <b>${f3(bd)}</b>. The Republican slope barely moves (${f3(r3(F.laura.rep.b1))} → <b>${br.toFixed(3)}</b>). Much of the apparent “hate” was really a lack of love for the First Lady's own party, which sharpens the conclusion. See <a href="10-multiple-regression.html">Module 10</a> for how holding a variable constant works.</p>`;
+    <p>Holding Republican feelings constant, the Democratic slope shrinks from ${f3(r3(F.laura.dem.b1))} to <b>${f3(bd)}</b>. The Republican slope barely moves (${f3(r3(F.laura.rep.b1))} → <b>${br.toFixed(3)}</b>). Much of the apparent “hate” was really a lack of love for the First Lady's own party. See <a href="10-multiple-regression.html">Module 10</a> for how holding a variable constant works.</p>`;
 }
 
 document.addEventListener('pointerdown',e=>{if(!(e.target instanceof SVGElement))hideTip();});

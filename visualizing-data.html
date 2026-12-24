@@ -1382,7 +1382,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h4>What just happened</h4>
         <p class="pzlock" id="axLock">Solve the puzzle, or press Show me, to open the explanation.</p>
         <div class="pzbody" id="axBody" aria-hidden="true">
-          <p class="st">1. Steepness lives in the axes</p>
+          <p class="st">1. The axes decide how steep a line looks</p>
           <p>The counts never changed, and in every version coups jump from 3 to 16 between 2020 and 2021. Your Y axis now spans <b id="axSp"></b> coups instead of 40, so the same jump of 13 fills <b id="axFill"></b> of the chart's height instead of a third of it.</p>
           <p><button type="button" class="linkish" id="axOrig">Show the original chart below yours</button></p>
           <div class="pzchart" id="axOrigC" hidden></div>
@@ -1520,7 +1520,7 @@ function renderA1b(){const host=$('#a1bc');if(!host)return;const W=boxW(host,620
     spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,10,20,30,40],null,st,'Value total');
     COUPS.yr.forEach((y,k)=>{if(y%10===0){el('line',{x1:xc(k),x2:xc(k),y1:P.y1,y2:P.y1+4,stroke:'#000'},P.svg);tx(P.svg,xc(k),P.y1+15,y,{'text-anchor':'middle','font-size':10,fill:'#000'});}});
     tx(P.svg,(P.x0+P.x1)/2,H-8,'year',{'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#000'});}
-  const S={bars:'Eighty bars in a row make the reader trace a skyline bar by bar. The cases are years in order, so the gaps between the bars break up the one thing we want to see, which is how the count changes over time.',
+  const S={bars:'Eighty bars in a row make the reader follow the tops of the bars one at a time. The cases are years in order, so the gaps between the bars break up the one thing we want to see, which is how the count changes over time.',
    line:'A line joins the years in order, so the climb to the peak of 34 coups in 1975, the slide to a handful a year in the 2010s and the jump back to 14 to 16 a year from 2021 to 2024 all read at a glance. In SPSS, go to <span class="menu">Graphs → Legacy Dialogs → Line</span>, choose <span class="menu">Simple</span> and <span class="menu">Values of individual cases</span>, put total in <span class="menu">Line Represents</span> and choose <span class="menu">Variable: year</span> for the category labels.',
    dec:'Coups also succeed less often than they used to. About half of the coups in the 1960s and 1970s took power, compared with under a third in the 2000s and the 2020s. Stacking percentages makes every decade the same height, so the eye compares shares instead of counts. This chart uses the event file, cline_coups.sav, with decade on the category axis and outcome in the stacks.'};
   $('#a1bs').innerHTML=S[stC.v];
@@ -1626,7 +1626,7 @@ function renderA3(){
     const cw=(P.x1-P.x0)/2,xc=k=>P.x0+cw*(k+.5);
     if(o==='cnt'){const ymax=750,ys=v=>P.y1-v/ymax*(P.y1-P.y0);G.forEach(([l,d],k)=>S.forEach(([s,key,c],j)=>{const bw=cw*.28,x=xc(k)+(j-1)*bw;el('rect',{x,y:ys(d[key]),width:bw,height:P.y1-ys(d[key]),fill:c,stroke:'#000'},P.svg);}));
       spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,ticks(0,ymax,5),com,st,'Count');
-      say='Counts make the men look like the bigger story, since 682 men died. But 843 men and 466 women were aboard, so the counts mix up who survived with how many of each sex were on the ship.';}
+      say='Counts draw our attention to the men, since 682 of them died. But 843 men and 466 women were aboard, so the counts mix up who survived with how many of each sex were on the ship.';}
     else{const ys=v=>P.y1-v/100*(P.y1-P.y0);G.forEach(([l,d],k)=>{const tot=d.surv+d.died;let base=0;S.forEach(([s,key,c])=>{const p=d[key]/tot*100;const bw=cw*.5;el('rect',{x:xc(k)-bw/2,y:ys(base+p),width:bw,height:ys(base)-ys(base+p),fill:c,stroke:'#000'},P.svg);tx(P.svg,xc(k),ys(base+p/2)+4,f1(p)+'%',{'text-anchor':'middle','font-size':10,fill:key==='died'?'#fff':'#000'});base+=p;});});
       spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,20,40,60,80,100],v=>v+'%',st,'Percent');
       say='Scaled to 100% within each sex, the bars show the column percentages of the crosstab. 72.7% of the women survived against 19.1% of the men, which is the comparison the hypothesis is about.';}
@@ -1810,7 +1810,7 @@ const STRIPS=[
    ['ref','Add the regression line','<b>Draw the regression line.</b> Click <span class="menu">Add Reference Line from Equation</span> and type -.393 * x + 89.177 in the <span class="menu">Custom Equation</span> box, and then click <span class="menu">Apply</span>.'],
    ['bg','Background fill','<b>Remove the background fill.</b> Double-click the gray plot area and set <span class="menu">Fill</span> to transparent.'],
    ['frame','Frame','<b>Remove the frame.</b> Set the frame\'s <span class="menu">Border</span> to transparent.'],
-   ['line','Line style','<b>Quiet the line.</b> Double-click the reference line and, on the <span class="menu">Lines</span> tab, change it from dashed to solid and pick a thinner weight, so it reads as one clean summary.'],
+   ['line','Line style','<b>Simplify the line.</b> Double-click the reference line and, on the <span class="menu">Lines</span> tab, change it from dashed to solid and pick a thinner weight, so it is easier to read.'],
    ['bold','Axis title font','<b>Unbold the axis titles.</b> On <span class="menu">Text Style</span>, set the style to Regular and the family to Calibri.']],
   all:'Every edit is made. The darkest dots show where most respondents sit, and the line shows the trend that the regression summarizes.',
   spss:'GRAPH\n  /SCATTERPLOT(BIVAR)=dem_therm WITH laura_bush_therm\n  /MISSING=LISTWISE.',
@@ -1866,7 +1866,7 @@ function renderB2(){const host=$('#b2c'),W=boxW(host,560),H=Math.round(Math.min(
     spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,ticks(lo,80,5),null,st,'Mean Percent Cared for at Home');catLabels(P,G.map(g=>g[0]),xc,st,false);
     const dataE=MEANH.no/MEANH.yes-1,shownE=(MEANH.no-lo)/(MEANH.yes-lo)-1,L=shownE/dataE;
     lf=`<span class="vb ${L<1.1?'ok':L<2?'care':'bad'}">Lie factor ${L.toFixed(2)}</span>In the data, the first mean is ${(dataE*100).toFixed(0)}% larger than the second. On the chart, the first bar is ${(shownE*100).toFixed(0)}% taller.`;
-    say=`Counties without a large city cared for ${f1(MEANH.no)}% of their patients at home on average, against ${f1(MEANH.yes)}% in the three counties with one. A bar's length is the whole of its message, so a bar chart's axis has to start at zero. Drag the start up and the gap swells while the data stay the same.`;
+    say=`Counties without a large city cared for ${f1(MEANH.no)}% of their patients at home on average, against ${f1(MEANH.yes)}% in the three counties with one. Readers compare bars by their length, so a bar chart's axis has to start at zero. If you drag the start up, the gap looks larger even though the data stay the same.`;
     menu='In the Chart Editor, double-click the Y axis and open the <span class="menu">Scale</span> tab. Make sure <span class="menu">Minimum</span> is 0 for a bar chart, and type 0 in the <span class="menu">Custom</span> box if SPSS picked something else.';}
   else if(t==='aspect'){sw.hidden=false;$('#b2sl').textContent='Chart height';r.min=20;r.max=140;r.step=5;r.value=st5.h;$('#b2rv').textContent=st5.h+'% of width';
     const W2=boxW(host,560),H2=Math.round(W2*st5.h/100)+60;const P=spFrame(host,W2,H2,{l:46,r:14,t:14,b:46},st);
@@ -1876,7 +1876,7 @@ function renderB2(){const host=$('#b2c'),W=boxW(host,560),H=Math.round(Math.min(
     spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,50,100],null,st,null);xAxisNum(P,xs,[0,250,500],null,st,'Lunatics Per County');
     const ang=Math.atan(Math.abs((ys(f.a+f.b*500)-ys(f.a))/(xs(500)-xs(0))))*180/Math.PI;
     lf=`<span class="vb ${ang>=30&&ang<=60?'ok':ang>=18&&ang<=72?'care':'bad'}">Line at ${ang.toFixed(0)}°</span>The data are the same at every setting, and the slope is always ${f.b.toFixed(3)} points per patient.`;
-    say='Stretch the chart tall and the fit line plunges, so the relationship looks dramatic. Squash it flat and the same line looks like almost nothing. William Cleveland (1993) suggests sizing a chart so the lines a reader has to judge sit near 45 degrees, where changes in slope are easiest to see. A chart that is much taller or flatter than that steers the reader without changing a single number.';
+    say='If you stretch the chart tall, the fit line looks steep and the relationship looks dramatic, and if you squash it flat, the same line looks like almost nothing. William Cleveland (1993) suggests sizing a chart so the lines a reader has to judge sit near 45 degrees, where changes in slope are easiest to see. A chart that is much taller or flatter than that steers the reader without changing a single number.';
     menu='In the Chart Editor, choose <span class="menu">Edit → Properties</span> and open <span class="menu">Chart Size</span>. Untick <span class="menu">Maintain aspect ratio</span> only if you have a reason, and check the shape before you paste the chart anywhere.';}
   else{sw.hidden=false;$('#b2sl').textContent='Right axis top';r.min=80;r.max=300;r.step=10;r.value=st5.r;$('#b2rv').textContent=st5.r+'%';
     const m={l:46,r:46,t:14,b:96};const P=spFrame(host,W,H+40,m,st);const it=LUN.slice().sort((a,b)=>b.nbr-a.nbr);const n=it.length,slot=(P.x1-P.x0)/n,xc=k=>P.x0+slot*(k+.5);
@@ -1889,7 +1889,7 @@ function renderB2(){const host=$('#b2c'),W=boxW(host,560),H=Math.round(Math.min(
     legendBox(P,[[SP.c[0],'Patients (left axis)'],['#B22','% at home (right axis)']],P.x0+8,P.y0+6);
     let cross=0;for(let k=1;k<n;k++){const d0=yl(it[k-1].nbr)-yr(it[k-1].phome),d1=yl(it[k].nbr)-yr(it[k].phome);if(d0*d1<0)cross++;}
     lf=`<span class="vb bad">No honest scale</span>The lines cross ${cross} time${cross===1?'':'s'} at this setting, and the crossings mean nothing, because each axis was set by hand.`;
-    say='A chart with two Y axes lets whoever sets the scales decide where the lines meet and which one looks bigger. Drag the right axis and watch the story change while the data stay put. Show the two variables against each other in a scatterplot instead, as in Part 3, or in two charts that share the X axis.';
+    say='A chart with two Y axes lets whoever sets the scales decide where the lines meet and which one looks bigger. Drag the right axis and the comparison changes even though the data stay the same. Show the two variables against each other in a scatterplot instead, as in Part 3, or in two charts that share the X axis.';
     menu='SPSS draws a dual-axis chart from <span class="menu">Graphs → Chart Builder → Dual Y Axes</span>. It is better left alone.';}
   $('#b2lf').innerHTML=lf;$('#b2s').innerHTML=say;$('#b2m').innerHTML=menu;}
 $('#b2r').addEventListener('input',e=>{const v=+e.target.value;if(st5.t==='trunc')st5.s=v;else if(st5.t==='aspect')st5.h=v;else st5.r=v;renderB2();});

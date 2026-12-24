@@ -1323,7 +1323,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h3>Its limits</h3>
         <ul>
           <li><b>Impossible predictions.</b> A straight line can run above 1 or below 0. In Steps 6 and 9, a county with no urban population gets a predicted probability below 0.</li>
-          <li><b>Bent reality.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
+          <li><b>Curved relationships.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
         </ul>
         <h3>How to read Steps 6–9</h3>
         <p>Interpret every slope as a change in the chance of an airport, in percentage points, and every prediction as a probability. The p-value logic is unchanged, since under H₀ the slope is 0.</p>
@@ -1791,7 +1791,7 @@ function renderDesc(){
       :`<b>For a nominal variable, use the mode.</b> The regions have no order, so a median or a mean of the codes would mean nothing. The most common region is ${catLab(D.mode)==='South'?'the South':'the '+catLab(D.mode)}, which holds ${pc(D.mc/D.n)} of the counties.`;}
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The groups are ordered, but the codes 1, 2 and 3 stand for uneven ranges, so the mean of the codes isn't meaningful. Most counties in 1920 were still mostly rural, and the median county falls in the ${catLab(D.med).toLowerCase()} group.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(1))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical county.`:'The mean and median tell a similar story.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(1))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical county.`:'The mean and median are close together.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;
     if(st.dv==='pop1920_k') s+=` The last bar holds the ${D.x.filter(v=>v>=300).length} counties with 300,000 people or more. The largest, Cook County, Illinois (Chicago), had just over 3 million people.`;
     if(st.dv==='pop_growth') s+=` The last bar holds the ${D.x.filter(v=>v>=260).length===0?'few':D.x.filter(v=>v>=250).length} counties that more than tripled. Negative values are counties that lost people during the 1920s.`;}
   $('#say1').innerHTML=s;
@@ -1856,7 +1856,7 @@ function renderCI(){
     `Margin of error: <span class="fm">z × SE = ${z[0]} × ${f(cur.se,cur.kse)} = ${f(cur.me,cur.kse)}</span>`,
     `Center it on the mean: <span class="fm">${f(cur.xb,cur.k)} ± ${f(cur.me,cur.kse)} = ${f(cur.lo,cur.kse)} to ${f(cur.hi,cur.kse)}</span>`
   ].map(s=>`<li>${s}</li>`).join('');
-  $('#say3').innerHTML=`<b>Read it this way.</b> We're ${st.lv3}% confident the true share with an airport, for ${cur.who}, is between ${pc(Math.max(0,cur.lo))} and ${pc(cur.hi)}. Strictly, the ${st.lv3}% belongs to the method, meaning that if you build intervals this way on many samples, about ${st.lv3}% of them capture the truth.${cur.lo<0?` The arithmetic runs below 0 (${pc(cur.lo)}), but a share can't be negative, so we report the interval from 0. With so few airports in this group, the z method strains at the edge.`:''}`;
+  $('#say3').innerHTML=`<b>Read it this way.</b> We're ${st.lv3}% confident the true share with an airport, for ${cur.who}, is between ${pc(Math.max(0,cur.lo))} and ${pc(cur.hi)}. Strictly, the ${st.lv3}% belongs to the method, meaning that if you build intervals this way on many samples, about ${st.lv3}% of them capture the truth.${cur.lo<0?` The arithmetic runs below 0 (${pc(cur.lo)}), but a share can't be negative, so we report the interval from 0. With so few airports in this group, the z method does not work as well near 0.`:''}`;
   const sm=all.slice().sort((a,b)=>a.n-b.n)[0], bg=all.slice().sort((a,b)=>b.n-a.n)[0];
   $('#note3').innerHTML=`Smaller groups get wider intervals. Compare ${sm.who} (n = ${com(sm.n)}), at ±${pts(sm.me)} points, with ${bg.who} (n = ${com(bg.n)}), at ±${pts(bg.me)} points. We use z, as in class.`;
 }
@@ -1965,7 +1965,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,pc(g.p,0),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>airport ${pc(g.p)} · 95% CI ${pc(Math.max(0,g.lo))} to ${pc(Math.min(1,g.hi))}`);});
   const uw=ys(idx(i=>UG[i]===3&&RG[i]===4)), rs=ys(idx(i=>UG[i]===1&&RG[i]===3));
-  $('#worst5').innerHTML=`Going test by test, the county most likely to get an airport was <b>urban</b>, <b>large</b> and <b>Western</b>. Each of those groups beat the ${pc(P)} of all counties. But the groups overlap, since a big city county in the West counts in all three. Western counties over 50% urban got airports at <b>${pc(mean(uw))}</b> (n = ${uw.length}), while Southern counties under 25% urban got them at <b>${pc(mean(rs))}</b> (n = ${rs.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Going test by test, the county most likely to get an airport was <b>urban</b>, <b>large</b> and <b>Western</b>. Each of those groups beat the ${pc(P)} of all counties. But the groups overlap, since a big city county in the West counts in all three. Western counties over 50% urban got airports at <b>${pc(mean(uw))}</b> (n = ${uw.length}), while Southern counties under 25% urban got them at <b>${pc(mean(rs))}</b> (n = ${rs.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ---- 5c: did airports cause growth? ---- */

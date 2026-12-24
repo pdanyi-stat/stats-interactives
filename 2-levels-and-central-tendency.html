@@ -1117,10 +1117,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   </section>
 
 
-  <div class="phase" role="note"><p class="phk">Step 4 of 4</p><p class="pht">Why some measures mislead</p><p class="phd">Finally we apply all three measures to real variables and see which numbers hold up.</p></div>
+  <div class="phase" role="note"><p class="phk">Step 4 of 4</p><p class="pht">Why some measures mislead</p><p class="phd">Finally we apply all three measures to real variables and see which ones are worth reading.</p></div>
 
   <section class="part" id="sec-for-nominal-variables"><p class="kick">Part 11</p><h2>For nominal variables, only the mode works</h2>
-    <p>Here is the same distribution three times, once for each measure. Pick a variable, and then reorder the categories to see which numbers survive the change.</p></section>
+    <p>Here is the same distribution three times, once for each measure. Pick a variable, and then reorder the categories to see which numbers stay the same.</p></section>
   <section class="rs-p dcard tgc" id="tgN" data-ds="titanic.sav"></section>
 
   <!-- 5 NOMINAL -->
@@ -1189,9 +1189,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
 
   <!-- PRACTICE: PUT IT TO WORK -->
-  <div class="phase" role="note"><p class="phk">Practice</p><p class="pht">Put it to work</p><p class="phd">Now we use what the whole page covered to give real advice.</p></div>
+  <div class="phase" role="note"><p class="phk">Practice</p><p class="pht">Put it to work</p><p class="phd">Now we use what we have covered on this page to advise a candidate.</p></div>
   <section class="part" id="sec-advise-a-candidate"><p class="kick">Part 16</p><h2>Advise a candidate on the big three issues</h2>
-    <p>This one asks more of you than finding the tallest bar. The mode tells you the most common answer, but a campaign also needs to know how many people sit on each side and how many sit on the other.</p></section>
+    <p>The mode tells you the most common answer, but a campaign also needs to know how many people are on one side of an issue and how many are on the other.</p></section>
   <section class="rs-p dcard" id="bt" data-ds="ANES_2020_Issues_F26.sav">
     <h3>Advise a candidate on the big three issues (2020 ANES)</h3>
     <p class="p">Now consider that you are advising a presidential candidate, and you have survey data on the policy preferences of potential voters from the 2020 ANES. For the speech that launches the campaign, the candidate wants you to zero in on a “big three” issues, so the candidacy can be framed around a message voters can easily digest. Tap an issue to see its bar chart, then pick three issues and the position you would suggest on each.</p>
@@ -2012,7 +2012,7 @@ function judge(p){const it=ISS[p.i],P=POS[it.k],me=P.find(q=>q[0]===p.p),side=pc
   return {g,t:name+t};}
 $('#btCheck').addEventListener('click',()=>{const r=picks.map(judge),n2=r.filter(x=>x.g===2).length;
   const lead=['None of your picks rests on a clear majority with few voters on the other side.','Only one of your picks rests on a clear majority with few voters on the other side.','Two of your picks rest on clear majorities, and the third is weaker.','All three of your picks rest on clear majorities, and few voters are on the other side.'][n2];
-  D.fb($('#btFb'),'info',lead+'<ol class="btlist">'+r.map(x=>'<li>'+x.t+'</li>').join('')+'</ol>There is no single right answer, because a real campaign also weighs its own party and base. What the bar charts let you do is see where a clear majority sits on one side and few people sit on the other.');});
+  D.fb($('#btFb'),'info',lead+'<ol class="btlist">'+r.map(x=>'<li>'+x.t+'</li>').join('')+'</ol>There is no single right answer, because a real campaign also weighs its own party and base. The bar charts let you see where a clear majority sits on one side and few people sit on the other.');});
 upd();
 })();
 (function(){const RG=Object.entries(DATA.world.regime);D.drawers($('#rgOut'),{spss:D.spFreq('Regime types',RG.map(r=>({label:r[0],n:r[1]})),[{label:'System',n:191-D.sum(RG.map(r=>r[1]))}]),spssNote:'Analyze → Descriptive Statistics → Frequencies, regime_type3. The mode is the row with the largest Frequency.',stata:D.stTab('regime_type3','Regime types',RG.map(r=>({label:r[0],n:r[1]}))),stataNote:false});D.hist($('#rgChart'),{ylab:'↑ Countries',cats:RG.map(r=>({label:r[0],n:r[1]})),h:190,barTap:i=>{i===0?D.fb($('#rgFb'),'ok',`The mode is “Dictatorship” (${RG[0][1]} of ${D.sum(RG.map(r=>r[1]))} countries). Note that if you combined the two kinds of democracy (${RG[1][1]+RG[2][1]}), they'd outnumber dictatorships, which is why it matters how categories are drawn.`):D.fb($('#rgFb'),'no',`That bar has ${RG[i][1]} countries. The mode is the tallest bar.`);},aria:'Regime types'});})();
@@ -2268,7 +2268,7 @@ function between(m,labs){const i=Math.floor(m)-1,f=m-Math.floor(m);if(f<0.05)ret
     H(P('md'),{lines:[{x:md,cls:'medl',label:'median '+v.f(md)}]});badge(P('md'),'u','Works');
     P('md').querySelector('.say').innerHTML=cur==='age'?`Half the passengers with a known age were younger than <b>${v.f(md)}</b> and half were older.`:`Half the passengers paid less than <b>${v.f(md)}</b> and half paid more.`;
     H(P('mn'),{lines:[{x:me,cls:'meanl',label:'mean '+v.f(me)},{x:md,cls:'medl',label:'median '+v.f(md),dy:16}]});
-    if(cur==='age'){badge(P('mn'),'u','Works');P('mn').querySelector('.say').innerHTML=`The mean age is <b>${v.f(me)}</b>, close to the median of ${v.f(md)}, because ages have only a short tail. Here the mean and the median tell the same story.`;}
+    if(cur==='age'){badge(P('mn'),'u','Works');P('mn').querySelector('.say').innerHTML=`The mean age is <b>${v.f(me)}</b>, close to the median of ${v.f(md)}, because ages have only a short tail. Either one is a fair summary here.`;}
     else{badge(P('mn'),'m','Use with care');P('mn').querySelector('.say').innerHTML=`The mean fare is <b>${v.f(me)}</b>, more than twice the median of ${v.f(md)}. A few first-class tickets above £200 pull the mean toward the tail, so the median is the better picture of what a typical passenger paid.`;}}
   draw();
 })();
