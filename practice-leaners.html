@@ -1338,7 +1338,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <!-- ============ 8 DUMMIES ============ -->
   <section class="part" id="s8" aria-labelledby="h8">
     <p class="kick">Step 8 (Module 11)</p>
-    <h2 id="h8">From strength dummies to strength, sex and age together</h2>
+    <h2 id="h8">From strength dummies to strength, sex, and age together</h2>
     <p class="lede">Party strength has four categories, so it gets three dummies. The category left out is the reference, so the constant is its mean and each coefficient is a gap from it. Then we add female and age, and each dummy shifts a line up or down, which gives eight parallel lines, one for each combination of strength and sex.</p>
     <a class="refresh" href="11-dummy-variables.html">Refresh: Module 11</a>
   </section>
@@ -1357,7 +1357,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="oR8"></pre></section>
   </figure>
   <figure class="rs-p">
-    <div class="fighead"><h2><span class="step">8b</span>Strength, sex and age together make parallel lines</h2></div>
+    <div class="fighead"><h2><span class="step">8b</span>Strength, sex, and age together make parallel lines</h2></div>
     <div class="ctlrow" style="margin-top:8px">
       <div class="ctl"><span class="lab" id="rl8b">Reference category</span><div class="seg" role="radiogroup" aria-labelledby="rl8b" id="ref8b"></div></div>
     </div>
@@ -1410,7 +1410,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   </div>
 
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
-    Data: American National Election Studies, 2024 Time Series Study, pre-election interview (classroom extract, NES_2024_Party_Placement_and_Ideology_F26.sav). The page uses the 5,483 respondents with a valid party ID, and tests that use thermgap leave out the 33 who did not rate both parties. The course file adds thermgap and pidstrength, computed from V241166, V241167 and V241227x, and merges age, agegrp, female, college and attention from the full 2024 study by case ID (V240001). Counts are unweighted, as in lab, and the page treats the respondents as a sample to practice inference. Step 3 draws respondents at random with replacement. Confidence intervals use z, as in class. Models drop respondents missing on any variable in the model. The question of whether leaners are hidden partisans comes from Keith, Bruce E., David B. Magleby, Candice J. Nelson, Elizabeth Orr, Mark C. Westlye, and Raymond E. Wolfinger, 1992, <i>The Myth of the Independent Voter</i> (Berkeley: University of California Press).
+    Data: American National Election Studies, 2024 Time Series Study, pre-election interview (classroom extract, NES_2024_Party_Placement_and_Ideology_F26.sav). The page uses the 5,483 respondents with a valid party ID, and tests that use thermgap leave out the 33 who did not rate both parties. The course file adds thermgap and pidstrength, computed from V241166, V241167, and V241227x, and merges age, agegrp, female, college, and attention from the full 2024 study by case ID (V240001). Counts are unweighted, as in lab, and the page treats the respondents as a sample to practice inference. Step 3 draws respondents at random with replacement. Confidence intervals use z, as in class. Models drop respondents missing on any variable in the model. The question of whether leaners are hidden partisans comes from Keith, Bruce E., David B. Magleby, Candice J. Nelson, Elizabeth Orr, Mark C. Westlye, and Raymond E. Wolfinger, 1992, <i>The Myth of the Independent Voter</i> (Berkeley: University of California Press).
   </div></details></footer>
 <nav class="pager" aria-label="Previous and next"><a href="practice-services.html"><span class="k">← Previous<br>Practice</span><span class="t">Who wants the government to do more?</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="practice-news-deserts.html"><span class="k">Next<br>Practice →</span><span class="t">Do news deserts vote less?</span></a></nav>
 </main>
@@ -1656,7 +1656,7 @@ function renderDesc(){
   let s='';
   if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. The median is ${catLab(D.med)}, and the most common answer is ${catLab(D.mode)}.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical respondent.`:'The mean and median tell a similar story.'}`;
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical respondent.`:'The mean and median are close together.'}`;
     if(st.dv==='rep'||st.dv==='dem') s+=` A party thermometer spreads widely because each party's own supporters rate it warmly and the other side rates it coldly, and ${pc(D.cnt.get(0)/D.n,0)} of respondents gave this party a 0.`;
     if(st.dv==='thermgap') s+=` Only ${pc((D.cnt.get(0)||0)/D.n,0)} of respondents rate the parties exactly the same, while ${pc(D.x.filter(v=>v>=75).length/D.n,0)} rate them 75 points or more apart.`;}
   $('#say1').innerHTML=s;
@@ -1833,7 +1833,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,f1(g.p),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>mean ${f1(g.p)} · 95% CI ${f1(g.lo)} to ${f1(g.hi)}`);});
   const ga=s=>mean(idxAll(i=>STR[i]===s&&A[i]!==null).map(i=>A[i]));
-  $('#worst5').innerHTML=`Leaners sit next to the weak partisans, far above the pure independents and far below the strong partisans. Age runs through the comparison too, since leaners average ${f1(ga(1))} years old and weak partisans ${f1(ga(2))}, and older respondents rate the parties farther apart. One-at-a-time tests can't say how leaners compare once age is held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Leaners sit next to the weak partisans, far above the pure independents and far below the strong partisans. Age runs through the comparison too, since leaners average ${f1(ga(1))} years old and weak partisans ${f1(ga(2))}, and older respondents rate the parties farther apart. One-at-a-time tests can't say how leaners compare once age is held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */
@@ -1983,7 +1983,7 @@ function renderDum(){
   $('#terms8').innerHTML=term('ŷ thermgap','v','DV')+op('=')+term(sgn(f.b[0]),'d','β · female')+op('×')+term('female','v','0 or 1')+
     others.map((c,j)=>op(f.b[1+j]<0?'−':'+')+term(A2(f.b[1+j]),'d','β · '+SV[c])+op('×')+term(SV[c],'v','0 or 1')).join('')+
     op(bAge<0?'−':'+')+term(A2(bAge),'b1','β · per year')+op('×')+term('age','v','years')+op(f.b[K-1]<0?'−':'+')+term(A2(f.b[K-1]),'','constant');
-  const {svg,W,H}=frame($('#c8'),0.7,320,440,'Predicted thermgap by age, party strength and sex'), narrow=W<480, m={l:36,r:narrow?84:122,t:14,b:38};
+  const {svg,W,H}=frame($('#c8'),0.7,320,440,'Predicted thermgap by age, party strength, and sex'), narrow=W<480, m={l:36,r:narrow?84:122,t:14,b:38};
   const X0=15, X1=85, lo=0,hi=90, xs=v=>m.l+(v-X0)/(X1-X0)*(W-m.l-m.r), yS=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
   yGrid(svg,W,m,yS,[0,20,40,60,80],v=>v);
   xTicks(svg,H,m,xs,[20,40,60,80],v=>v);

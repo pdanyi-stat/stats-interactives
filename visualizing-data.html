@@ -1382,7 +1382,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h4>What just happened</h4>
         <p class="pzlock" id="axLock">Solve the puzzle, or press Show me, to open the explanation.</p>
         <div class="pzbody" id="axBody" aria-hidden="true">
-          <p class="st">1. Steepness lives in the axes</p>
+          <p class="st">1. The axes decide how steep a line looks</p>
           <p>The counts never changed, and in every version coups jump from 3 to 16 between 2020 and 2021. Your Y axis now spans <b id="axSp"></b> coups instead of 40, so the same jump of 13 fills <b id="axFill"></b> of the chart's height instead of a third of it.</p>
           <p><button type="button" class="linkish" id="axOrig">Show the original chart below yours</button></p>
           <div class="pzchart" id="axOrigC" hidden></div>
@@ -1499,7 +1499,7 @@ function barCases(host,items,st,o){o=o||{};const W=boxW(host,o.max||600),H=o.H||
 function renderA1(){
   const items=LUN.map(r=>({lab:r.c,v:r.nbr}));if(st1.ord==='desc')items.sort((a,b)=>b.v-a.v);
   barCases($('#a1c'),items,DEF,{ytitle:'Value Lunatics Per County'});
-  $('#a1s').innerHTML=st1.ord==='file'?'In the order the counties sit in the data file, the bars jump up and down, so finding the largest county or comparing two neighbors takes a search. The order of the cases means nothing here, so nothing stops us from changing it.':'Sorted from most to fewest, the chart reads like a ranking. Suffolk, the county that holds Boston, had the most patients (458), and Essex, Middlesex and Worcester follow at about 350 to 380 each before a steep drop to Bristol at 158. To sort in SPSS, double-click the chart to open the Chart Editor, double-click a bar, and on the <span class="menu">Categories</span> tab set <span class="menu">Sort by: Statistic</span> and <span class="menu">Direction: Descending</span>.';
+  $('#a1s').innerHTML=st1.ord==='file'?'In the order the counties sit in the data file, the bars jump up and down, so finding the largest county or comparing two neighbors takes a search. The order of the cases means nothing here, so nothing stops us from changing it.':'Sorted from most to fewest, the chart reads like a ranking. Suffolk, the county that holds Boston, had the most patients (458), and Essex, Middlesex, and Worcester follow at about 350 to 380 each before a steep drop to Bristol at 158. To sort in SPSS, double-click the chart to open the Chart Editor, double-click a bar, and on the <span class="menu">Categories</span> tab set <span class="menu">Sort by: Statistic</span> and <span class="menu">Direction: Descending</span>.';
   drw($('#a1d'),{spss:'GRAPH\n  /BAR(SIMPLE)=VALUE(NBR) BY County.',stata:'* one bar per county, sorted from most to fewest\ngraph bar (asis) NBR, over(County, sort(1) descending label(angle(90)))'});}
 seg($('#a1o'),[['file','Data file order'],['desc','Sorted, most to fewest']],st1.ord,v=>{st1.ord=v;renderA1();});
 /* ---- coups per year: bars, a line, and outcome by decade ---- */
@@ -1520,7 +1520,7 @@ function renderA1b(){const host=$('#a1bc');if(!host)return;const W=boxW(host,620
     spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,10,20,30,40],null,st,'Value total');
     COUPS.yr.forEach((y,k)=>{if(y%10===0){el('line',{x1:xc(k),x2:xc(k),y1:P.y1,y2:P.y1+4,stroke:'#000'},P.svg);tx(P.svg,xc(k),P.y1+15,y,{'text-anchor':'middle','font-size':10,fill:'#000'});}});
     tx(P.svg,(P.x0+P.x1)/2,H-8,'year',{'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#000'});}
-  const S={bars:'Eighty bars in a row make the reader trace a skyline bar by bar. The cases are years in order, so the gaps between the bars break up the one thing we want to see, which is how the count changes over time.',
+  const S={bars:'Eighty bars in a row make the reader follow the tops of the bars one at a time. The cases are years in order, so the gaps between the bars break up the one thing we want to see, which is how the count changes over time.',
    line:'A line joins the years in order, so the climb to the peak of 34 coups in 1975, the slide to a handful a year in the 2010s and the jump back to 14 to 16 a year from 2021 to 2024 all read at a glance. In SPSS, go to <span class="menu">Graphs → Legacy Dialogs → Line</span>, choose <span class="menu">Simple</span> and <span class="menu">Values of individual cases</span>, put total in <span class="menu">Line Represents</span> and choose <span class="menu">Variable: year</span> for the category labels.',
    dec:'Coups also succeed less often than they used to. About half of the coups in the 1960s and 1970s took power, compared with under a third in the 2000s and the 2020s. Stacking percentages makes every decade the same height, so the eye compares shares instead of counts. This chart uses the event file, cline_coups.sav, with decade on the category axis and outcome in the stacks.'};
   $('#a1bs').innerHTML=S[stC.v];
@@ -1553,7 +1553,7 @@ const VERD={
   dist:{bar:['bad','A bar for every distinct distance treats each value as its own category, so 52 miles and 54 miles end up as separate, unrelated bars.'],
     pie:['bad','Slices for each distinct distance throw away the scale entirely, so near and far counties look no different.'],
     hist:['care','A histogram fits interval data, but with only 13 counties its shape depends heavily on where the bins fall.'],
-    box:['ok','A box plot suits a small interval variable well, since it shows the median, the middle half of the counties and the full range in one mark.']},
+    box:['ok','A box plot suits a small interval variable well, since it shows the median, the middle half of the counties, and the full range in one mark.']},
   gap:{bar:['bad','Over 100 distinct values give over 100 bars, and the chart turns into a histogram with the wrong spacing and no bins.'],
     pie:['bad','A pie with dozens of slivers shows nothing about where the values bunch up or how far they spread.'],
     hist:['ok','With 5,450 respondents a histogram shows the full shape, which here is a broad spread with piles at the round numbers.'],
@@ -1626,7 +1626,7 @@ function renderA3(){
     const cw=(P.x1-P.x0)/2,xc=k=>P.x0+cw*(k+.5);
     if(o==='cnt'){const ymax=750,ys=v=>P.y1-v/ymax*(P.y1-P.y0);G.forEach(([l,d],k)=>S.forEach(([s,key,c],j)=>{const bw=cw*.28,x=xc(k)+(j-1)*bw;el('rect',{x,y:ys(d[key]),width:bw,height:P.y1-ys(d[key]),fill:c,stroke:'#000'},P.svg);}));
       spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,ticks(0,ymax,5),com,st,'Count');
-      say='Counts make the men look like the bigger story, since 682 men died. But 843 men and 466 women were aboard, so the counts mix up who survived with how many of each sex were on the ship.';}
+      say='Counts draw our attention to the men, since 682 of them died. But 843 men and 466 women were aboard, so the counts mix up who survived with how many of each sex were on the ship.';}
     else{const ys=v=>P.y1-v/100*(P.y1-P.y0);G.forEach(([l,d],k)=>{const tot=d.surv+d.died;let base=0;S.forEach(([s,key,c])=>{const p=d[key]/tot*100;const bw=cw*.5;el('rect',{x:xc(k)-bw/2,y:ys(base+p),width:bw,height:ys(base)-ys(base+p),fill:c,stroke:'#000'},P.svg);tx(P.svg,xc(k),ys(base+p/2)+4,f1(p)+'%',{'text-anchor':'middle','font-size':10,fill:key==='died'?'#fff':'#000'});base+=p;});});
       spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,20,40,60,80,100],v=>v+'%',st,'Percent');
       say='Scaled to 100% within each sex, the bars show the column percentages of the crosstab. 72.7% of the women survived against 19.1% of the men, which is the comparison the hypothesis is about.';}
@@ -1702,7 +1702,7 @@ function renderA3(){
       el('line',{x1:xs(0),x2:xs(100),y1:ys(89.177),y2:ys(89.177-39.3),stroke:'#B22',"stroke-width":1.3,'stroke-dasharray':bin?'5 3':''},P.svg);
       spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,20,40,60,80,100],null,st,'Feeling Thermometer: Laura Bush');xAxisNum(P,xs,[0,20,40,60,80,100],null,st,'Feeling Thermometer: Democratic party');
       if(bin){const g=el('g',{'font-size':9,fill:'#000'},P.svg);tx(g,P.x1+6,P.y0+10,'Count');[1,10,20,30,40,mx].forEach((n,k)=>{el('circle',{cx:P.x1+11,cy:P.y0+22+k*14,r:4,fill:shade(n)},g);tx(g,P.x1+19,P.y0+25+k*14,n);});}
-      say=bin?'Binned by color intensity, the darker dots show where many respondents give the same pair of ratings, often round numbers such as 50, 85 and 100. The crowd runs from the upper left to the lower right, and the regression line y = −.393x + 89.177 runs right through it.':'With 1,146 respondents and only a couple of dozen distinct ratings on each thermometer, most dots sit on top of other dots. A dot could stand for 1 respondent or 60, so the chart hides exactly where the data are thickest.';
+      say=bin?'Binned by color intensity, the darker dots show where many respondents give the same pair of ratings, often round numbers such as 50, 85, and 100. The crowd runs from the upper left to the lower right, and the regression line y = −.393x + 89.177 runs right through it.':'With 1,146 respondents and only a couple of dozen distinct ratings on each thermometer, most dots sit on top of other dots. A dot could stand for 1 respondent or 60, so the chart hides exactly where the data are thickest.';
       menu=bin?'Open the Chart Editor and click <span class="menu">Bin Element</span> on the toolbar. Under <span class="menu">Count Indicator</span>, choose <span class="menu">Color Intensity</span>, since marker size gets crowded with this many cases. Then use <span class="menu">Add Reference Line from Equation</span> and type the regression equation, -.393 * x + 89.177.':'In SPSS, go to <span class="menu">Graphs → Legacy Dialogs → Scatter/Dot → Simple Scatter</span>, with the Democratic Party thermometer on the X axis (the IV) and the Laura Bush thermometer on the Y axis (the DV).';
       spss='GRAPH\n  /SCATTERPLOT(BIVAR)=dem_therm WITH laura_bush_therm\n  /MISSING=LISTWISE.';
       stata=bin?'* Stata has no built-in binning by color; jitter spreads the stacked dots instead\ntwoway (scatter laura_bush_therm dem_therm, jitter(4) msize(tiny)) ///\n       (function y = -.393*x + 89.177, range(0 100))':'twoway (scatter laura_bush_therm dem_therm) (lfit laura_bush_therm dem_therm)';
@@ -1747,7 +1747,7 @@ async function measureInk(){if(!B1)return;const tok=++inkTok;const svg=B1.P.svg;
 let INKBASE=null;
 function chips(){const h=$('#b1e');h.innerHTML='';EDITS.forEach(([k,l,how],i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+l;b.setAttribute('aria-pressed',String(st4.on.has(k)));
   b.addEventListener('click',()=>{const on=!st4.on.has(k);on?st4.on.add(k):st4.on.delete(k);b.setAttribute('aria-pressed',String(on));$('#b1h').innerHTML=on?how:`<b>${l} restored.</b> This puts the SPSS default back for that one element.`;apply4(k);});h.appendChild(b);});}
-$('#b1all').addEventListener('click',()=>{EDITS.forEach(e=>st4.on.add(e[0]));chips();renderB1();$('#b1h').innerHTML='<b>Every edit is made.</b> Only the bars, the two axes, the tick labels and two short titles are left, and every one of them tells the reader something about the data. Note that the labels still count as ink that shows no data, since Tufte counts only the marks that draw the numbers, which is why the first meter never reaches zero.';});
+$('#b1all').addEventListener('click',()=>{EDITS.forEach(e=>st4.on.add(e[0]));chips();renderB1();$('#b1h').innerHTML='<b>Every edit is made.</b> Only the bars, the two axes, the tick labels, and two short titles are left, and every one of them tells the reader something about the data. Note that the labels still count as ink that shows no data, since Tufte counts only the marks that draw the numbers, which is why the first meter never reaches zero.';});
 $('#b1x').addEventListener('click',()=>{st4.on.clear();chips();renderB1();$('#b1h').innerHTML='';});
 drw($('#b1d'),{spssNote:'A chart template saves these edits so you can apply them to the next chart. In the Chart Editor, choose File → Save Chart Template, and later File → Apply Chart Template.',spss:'* make the chart, then edit it in the Chart Editor\nGRAPH\n  /BAR(SIMPLE)=VALUE(NBR) BY County.',stata:'graph bar (asis) NBR, over(County, sort(1) descending label(angle(90))) ///\n    bar(1, fcolor(none) lcolor(black) lwidth(thin)) bargap(100) ///\n    graphregion(color(white)) plotregion(style(none)) ///\n    ytitle("Patients per county") ylabel(, nogrid)'});
 
@@ -1786,14 +1786,14 @@ const STRIPS=[
    if(on.has('fit')&&!on.has('r2')){el('rect',{x:P.x1-104,y:P.y0+6,width:98,height:18,fill:'#fff',stroke:'#000','stroke-width':.7},P.svg);tx(P.svg,P.x1-55,P.y0+19,'R² Linear = 0.326',{'text-anchor':'middle','font-size':10,fill:'#000'});}
    sClose(P);sTicksY(P,ys,[0,20,40,60,80,100]);sTicksX(P,xs,[0,100,200,300,400,500]);sTitles(P,on,'Percent of Lunatics Cared for at Home','Lunatics Per County',H);return P;}},
  {id:'s3',title:'Box plots for two groups',src:'Lunatics data, 13 Massachusetts counties, 1854',
-  intro:'These box plots compare the distance to a mental hospital for counties with and without a large city. The default spends ink on a gray background, a frame, filled boxes and an axis title that repeats the category labels.',
+  intro:'These box plots compare the distance to a mental hospital for counties with and without a large city. The default spends ink on a gray background, a frame, filled boxes, and an axis title that repeats the category labels.',
   edits:[['bg','Background fill','<b>Remove the background fill.</b> Double-click the gray plot area and set <span class="menu">Fill</span> to transparent.'],
    ['frame','Frame','<b>Remove the frame.</b> Set the frame\'s <span class="menu">Border</span> to transparent.'],
    ['fill','Box fill','<b>Empty the boxes.</b> Double-click a box and set its <span class="menu">Fill</span> to transparent, keeping the black border. The median line still stands out because it is drawn heavier.'],
    ['width','Box width','<b>Narrow the boxes.</b> On the <span class="menu">Bar Options</span> tab, lower the <span class="menu">Width</span>, since the width of a box carries no data.'],
    ['xt','Redundant axis title','<b>Delete the redundant title.</b> The category labels already say “No Large City in County” and “Large City in County,” so the axis title “Large City” repeats them. Select it and press Delete.'],
    ['bold','Axis title font','<b>Unbold the axis title.</b> On <span class="menu">Text Style</span>, set the style to Regular and the family to Calibri.']],
-  all:'Every edit is made. The medians, the boxes, the whiskers and the two labels are all that remain, and the contrast between the groups is easier to see without the fill.',
+  all:'Every edit is made. The medians, the boxes, the whiskers, and the two labels are all that remain, and the contrast between the groups is easier to see without the fill.',
   spss:'EXAMINE VARIABLES=DIST BY CITY\n  /PLOT=BOXPLOT\n  /STATISTICS=NONE\n  /NOTOTAL.',
   stata:'graph box DIST, over(CITY) box(1, fcolor(none) lcolor(black)) medline(lwidth(thick)) ///\n    graphregion(color(white)) plotregion(style(none)) ylabel(, nogrid)',
   draw(host,on){const W=boxW(host,520),H=Math.round(Math.min(360,Math.max(300,W*.7)));const P=sfr(host,W,H,{l:58,r:12,t:14,b:46},on);
@@ -1810,7 +1810,7 @@ const STRIPS=[
    ['ref','Add the regression line','<b>Draw the regression line.</b> Click <span class="menu">Add Reference Line from Equation</span> and type -.393 * x + 89.177 in the <span class="menu">Custom Equation</span> box, and then click <span class="menu">Apply</span>.'],
    ['bg','Background fill','<b>Remove the background fill.</b> Double-click the gray plot area and set <span class="menu">Fill</span> to transparent.'],
    ['frame','Frame','<b>Remove the frame.</b> Set the frame\'s <span class="menu">Border</span> to transparent.'],
-   ['line','Line style','<b>Quiet the line.</b> Double-click the reference line and, on the <span class="menu">Lines</span> tab, change it from dashed to solid and pick a thinner weight, so it reads as one clean summary.'],
+   ['line','Line style','<b>Simplify the line.</b> Double-click the reference line and, on the <span class="menu">Lines</span> tab, change it from dashed to solid and pick a thinner weight, so it is easier to read.'],
    ['bold','Axis title font','<b>Unbold the axis titles.</b> On <span class="menu">Text Style</span>, set the style to Regular and the family to Calibri.']],
   all:'Every edit is made. The darkest dots show where most respondents sit, and the line shows the trend that the regression summarizes.',
   spss:'GRAPH\n  /SCATTERPLOT(BIVAR)=dem_therm WITH laura_bush_therm\n  /MISSING=LISTWISE.',
@@ -1828,7 +1828,7 @@ const STRIPS=[
    ['title','Axis title wording','<b>Rewrite the axis title.</b> Click the title twice to edit it, and say what the marks show, such as “Turnout, % (mean and 95% CI).”'],
    ['vals','Label the means','<b>Label the means.</b> Choose <span class="menu">Elements → Show Data Labels</span> to print each mean beside its dot, which adds a little ink that a reader would otherwise have to estimate from the axis.'],
    ['bold','Axis title font','<b>Unbold the axis titles.</b> On <span class="menu">Text Style</span>, set the style to Regular and the family to Calibri.']],
-  all:'Every edit is made. Two dots, two intervals and two numbers carry the whole comparison, and the gap between the intervals shows why the t test rejects H₀.',
+  all:'Every edit is made. Two dots, two intervals, and two numbers carry the whole comparison, and the gap between the intervals shows why the t test rejects H₀.',
   spss:'TEMPORARY.\nSELECT IF (news >= 1).\nGRAPH\n  /ERRORBAR(CI 95)=turnout26 BY news.',
   stata:'regress turnout26 i.news if news >= 1\nmargins news\nmarginsplot, recast(scatter) graphregion(color(white)) plotregion(style(none)) ///\n    ytitle("Turnout, % (mean and 95% CI)") ylabel(, nogrid)',
   draw(host,on){const W=boxW(host,480),H=Math.round(Math.min(340,Math.max(290,W*.7)));const P=sfr(host,W,H,{l:58,r:14,t:14,b:46},on);
@@ -1866,7 +1866,7 @@ function renderB2(){const host=$('#b2c'),W=boxW(host,560),H=Math.round(Math.min(
     spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,ticks(lo,80,5),null,st,'Mean Percent Cared for at Home');catLabels(P,G.map(g=>g[0]),xc,st,false);
     const dataE=MEANH.no/MEANH.yes-1,shownE=(MEANH.no-lo)/(MEANH.yes-lo)-1,L=shownE/dataE;
     lf=`<span class="vb ${L<1.1?'ok':L<2?'care':'bad'}">Lie factor ${L.toFixed(2)}</span>In the data, the first mean is ${(dataE*100).toFixed(0)}% larger than the second. On the chart, the first bar is ${(shownE*100).toFixed(0)}% taller.`;
-    say=`Counties without a large city cared for ${f1(MEANH.no)}% of their patients at home on average, against ${f1(MEANH.yes)}% in the three counties with one. A bar's length is the whole of its message, so a bar chart's axis has to start at zero. Drag the start up and the gap swells while the data stay the same.`;
+    say=`Counties without a large city cared for ${f1(MEANH.no)}% of their patients at home on average, against ${f1(MEANH.yes)}% in the three counties with one. Readers compare bars by their length, so a bar chart's axis has to start at zero. If you drag the start up, the gap looks larger even though the data stay the same.`;
     menu='In the Chart Editor, double-click the Y axis and open the <span class="menu">Scale</span> tab. Make sure <span class="menu">Minimum</span> is 0 for a bar chart, and type 0 in the <span class="menu">Custom</span> box if SPSS picked something else.';}
   else if(t==='aspect'){sw.hidden=false;$('#b2sl').textContent='Chart height';r.min=20;r.max=140;r.step=5;r.value=st5.h;$('#b2rv').textContent=st5.h+'% of width';
     const W2=boxW(host,560),H2=Math.round(W2*st5.h/100)+60;const P=spFrame(host,W2,H2,{l:46,r:14,t:14,b:46},st);
@@ -1876,7 +1876,7 @@ function renderB2(){const host=$('#b2c'),W=boxW(host,560),H=Math.round(Math.min(
     spFrameLine(P,st);spAxes(P,st);yAxis(P,ys,[0,50,100],null,st,null);xAxisNum(P,xs,[0,250,500],null,st,'Lunatics Per County');
     const ang=Math.atan(Math.abs((ys(f.a+f.b*500)-ys(f.a))/(xs(500)-xs(0))))*180/Math.PI;
     lf=`<span class="vb ${ang>=30&&ang<=60?'ok':ang>=18&&ang<=72?'care':'bad'}">Line at ${ang.toFixed(0)}°</span>The data are the same at every setting, and the slope is always ${f.b.toFixed(3)} points per patient.`;
-    say='Stretch the chart tall and the fit line plunges, so the relationship looks dramatic. Squash it flat and the same line looks like almost nothing. William Cleveland (1993) suggests sizing a chart so the lines a reader has to judge sit near 45 degrees, where changes in slope are easiest to see. A chart that is much taller or flatter than that steers the reader without changing a single number.';
+    say='If you stretch the chart tall, the fit line looks steep and the relationship looks dramatic, and if you squash it flat, the same line looks like almost nothing. William Cleveland (1993) suggests sizing a chart so the lines a reader has to judge sit near 45 degrees, where changes in slope are easiest to see. A chart that is much taller or flatter than that steers the reader without changing a single number.';
     menu='In the Chart Editor, choose <span class="menu">Edit → Properties</span> and open <span class="menu">Chart Size</span>. Untick <span class="menu">Maintain aspect ratio</span> only if you have a reason, and check the shape before you paste the chart anywhere.';}
   else{sw.hidden=false;$('#b2sl').textContent='Right axis top';r.min=80;r.max=300;r.step=10;r.value=st5.r;$('#b2rv').textContent=st5.r+'%';
     const m={l:46,r:46,t:14,b:96};const P=spFrame(host,W,H+40,m,st);const it=LUN.slice().sort((a,b)=>b.nbr-a.nbr);const n=it.length,slot=(P.x1-P.x0)/n,xc=k=>P.x0+slot*(k+.5);
@@ -1889,7 +1889,7 @@ function renderB2(){const host=$('#b2c'),W=boxW(host,560),H=Math.round(Math.min(
     legendBox(P,[[SP.c[0],'Patients (left axis)'],['#B22','% at home (right axis)']],P.x0+8,P.y0+6);
     let cross=0;for(let k=1;k<n;k++){const d0=yl(it[k-1].nbr)-yr(it[k-1].phome),d1=yl(it[k].nbr)-yr(it[k].phome);if(d0*d1<0)cross++;}
     lf=`<span class="vb bad">No honest scale</span>The lines cross ${cross} time${cross===1?'':'s'} at this setting, and the crossings mean nothing, because each axis was set by hand.`;
-    say='A chart with two Y axes lets whoever sets the scales decide where the lines meet and which one looks bigger. Drag the right axis and watch the story change while the data stay put. Show the two variables against each other in a scatterplot instead, as in Part 3, or in two charts that share the X axis.';
+    say='A chart with two Y axes lets whoever sets the scales decide where the lines meet and which one looks bigger. Drag the right axis and the comparison changes even though the data stay the same. Show the two variables against each other in a scatterplot instead, as in Part 3, or in two charts that share the X axis.';
     menu='SPSS draws a dual-axis chart from <span class="menu">Graphs → Chart Builder → Dual Y Axes</span>. It is better left alone.';}
   $('#b2lf').innerHTML=lf;$('#b2s').innerHTML=say;$('#b2m').innerHTML=menu;}
 $('#b2r').addEventListener('input',e=>{const v=+e.target.value;if(st5.t==='trunc')st5.s=v;else if(st5.t==='aspect')st5.h=v;else st5.r=v;renderB2();});

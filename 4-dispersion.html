@@ -1172,11 +1172,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h4>What just happened</h4>
         <p class="pzlock" id="sdLock">Solve the puzzle, or press Show me, to open the explanation.</p>
         <div class="pzbody" id="sdBody" aria-hidden="true">
-          <p class="st">1. The mean only sees the total</p>
-          <p>Both classes add up to the same total, <b id="sdTot"></b> years spread over 11 people, so both have a mean of <b id="sdMn"></b>. The mean doesn't care whether those years come from people bunched close together or from people spread out between <span id="sdRg"></span>.</p>
+          <p class="st">1. The mean depends only on the total</p>
+          <p>Both classes add up to the same total, <b id="sdTot"></b> years spread over 11 people, so both have a mean of <b id="sdMn"></b>. The mean doesn't change whether those years come from people bunched close together or from people spread out between <span id="sdRg"></span>.</p>
           <p><button type="button" class="linkish" id="sdBand">Mark one SD on each side of each mean</button></p>
-          <p class="st">2. The SD sees the spread</p>
-          <p>In your version the SD of class <span id="sdW"></span> is <b id="sdS1"></b> and the SD of class <span id="sdN"></span> is <b id="sdS2"></b>, so the wider class's SD is <b id="sdX"></b> times as large. Two groups with the same average can be very different groups, and the SD is the number that tells them apart.</p>
+          <p class="st">2. The SD measures the spread</p>
+          <p>In your version the SD of class <span id="sdW"></span> is <b id="sdS1"></b> and the SD of class <span id="sdN"></span> is <b id="sdS2"></b>, so the wider class's SD is <b id="sdX"></b> times as large. Two groups with the same average can still be very different, and the SD helps us see how.</p>
           <p class="st">3. Back to the lesson</p>
           <p>Whenever we compare groups by their means, as we will with t tests in Module 8, we report the SDs too. The means tell us where each group's center sits, and the SDs tell us how far the people in each group typically are from that center.</p>
           <p class="pzfoot">The starting ages are the example ages from Part 2. An age you move becomes your own version, so it no longer matches the example.</p>
@@ -1388,7 +1388,7 @@ const NC=1353;
 const ROWS=[[1.0,1.0,1.0,3.0],[3.0,"",2.0,3.0],[2.0,2.0,2.0,2.0],[1.0,2.0,1.0,3.0],[4.0,4.0,2.0,3.0],[1.0,2.0,1.0,3.0],[1.0,2.0,1.0,3.0],["",4.0,1.0,2.0],["",2.0,1.0,3.0],[1.0,1.0,1.0,2.0],[1.0,1.0,3.0,2.0],[1.0,2.0,2.0,3.0],["",1.0,2.0,1.0],["",2.0,2.0,3.0],[2.0,2.0,2.0,3.0],["",1.0,3.0,2.0]];
 
 const OPT={vars:[["q36","Q.36 How confident are you that your vote was accurately counted?","n",{},"confidence in your own vote",""],["q37","Q.37 How confident are you that the votes across the country were accurately counted?","n",{},"confidence in the national count",""],["community","Community type: 1 Rural, 2 Suburban, 3 Urban","n",{},"community type",""],["age3","Age group: 1 18-39, 2 40-64, 3 65+","o",{},"age group",""]],
-task:{vars:['q36','q37'],stats:['mean','sd','var','skew','kurt'],chart:'bar'},pick:{v:'q37',s:'sd'},pickPrompt:'the larger standard deviation',taskShort:'q36 and q37 with the mean, SD, variance, skewness and kurtosis, and bar charts',dec:3,
+task:{vars:['q36','q37'],stats:['mean','sd','var','skew','kurt'],chart:'bar'},pick:{v:'q37',s:'sd'},pickPrompt:'the larger standard deviation',taskShort:'q36 and q37 with the mean, SD, variance, skewness, and kurtosis, and bar charts',dec:3,
 descMsg:'Descriptives gives the mean and SD, but not skewness with a bar chart in one go. The module uses Frequencies, which gives both.',
 sameMsg:'That is the SD for q36. Compare it with the SD for q37, and tap the larger one.',
 missNote:{q36:'because only people who voted were asked'},
@@ -1782,7 +1782,7 @@ function erf(x){const t=1/(1+0.3275911*Math.abs(x));const y=1-(((((1.061405429*t
 D.seg($('#nrSeg'),[['1','± 1 SD'],['2','± 2 SD'],['3','± 3 SD']],v=>{k=+v;nrAnim=true;nr();nrAnim=false;},'1');nr();
 
 /* ---------- Part 5: recode ---------- */
-D.seg($('#rcLvl'),[['nom','nominal'],['ord','ordinal'],['int','interval']],v=>{v==='nom'?D.fb($('#rcFb0'),'ok','As coded, the numbers don\'t follow the order of the answers. “Stay the same” (3) sits above both kinds of change, and “more conservative” (1) sits below “more moderate” (2). So the variable works only as categories. To use the median, SD, skew or kurtosis it has to be recoded into an order.'):D.fb($('#rcFb0'),'no','Read the codes in order, which are 1 for more conservative, 2 for more moderate and 3 for stay the same. Do higher numbers mean more of something?');},'');
+D.seg($('#rcLvl'),[['nom','nominal'],['ord','ordinal'],['int','interval']],v=>{v==='nom'?D.fb($('#rcFb0'),'ok','As coded, the numbers don\'t follow the order of the answers. “Stay the same” (3) sits above both kinds of change, and “more conservative” (1) sits below “more moderate” (2). So the variable works only as categories. To use the median, SD, skew or kurtosis it has to be recoded into an order.'):D.fb($('#rcFb0'),'no','Read the codes in order, which are 1 for more conservative, 2 for more moderate, and 3 for stay the same. Do higher numbers mean more of something?');},'');
 const RC=[['1','More conservative'],['2','More moderate'],['3','No change (stay the same)'],['9','Don\'t know']];
 function rcLoad(){$('#rcPool').innerHTML='';document.querySelectorAll('#rc .bin .tiles').forEach(t=>t.innerHTML='');D.shuffle(RC).forEach(r=>$('#rcPool').appendChild(H('div',{class:'tile card-v',tabindex:'0','data-old':r[0]},`<span>${r[1]}</span><small>old code ${r[0]}</small>`)));$('#rcFb').className='fbk';}
 D.binDrop($('#rc'),(t,bin)=>{const box=bin.querySelector('.tiles');if(bin.dataset.bin!=='miss'&&box.children.length){$('#rcPool').appendChild(box.firstElementChild);}box.appendChild(t);});
@@ -1883,7 +1883,7 @@ const R14={1:231,2:4,3:347},D14={1:332,2:12,3:246},GR=GRr,GD=GDr,NR=DATA.pw.n_re
 const CL=[
  {who:'Aunt Sue on Republicans (claim 1)',what:'Republicans have been overrun by a small, super-conservative faction.',k14:['wrong'],k24:['partly'],
   e14:`The claim doesn't hold. ${PCT(R14,['3'])} of Republicans wanted their leaders more conservative. That's a majority, and both the median and the mode are “more conservative,” so these voters are the bulk of the party rather than a faction. The skew is negative (−.408), so the distribution leans toward “more conservative,” with the moderates as the smaller group.`,
-  e24:`The claim partly holds. In Gallup only ${PCT(GR,['3'])} of Republicans want the party more conservative, so the push for more is now a minority, closer to Sue's “faction.” But the ANES shows the rank and file are conservative across the board, since ${PCT(NR,['6','7'])} place themselves at 6 or 7, the median is 6, and only ${PCT(NR,['1','2','3'])} are on the liberal side. Conservatives aren't a small faction, because they're most of the party. What's small is the group that wants the party to move further.`},
+  e24:`The claim partly holds. In Gallup only ${PCT(GR,['3'])} of Republicans want the party more conservative, so the push for more is now a minority, closer to Sue's “faction.” But the ANES shows the rank and file are conservative across the board, since ${PCT(NR,['6','7'])} place themselves at 6 or 7, the median is 6, and only ${PCT(NR,['1','2','3'])} are on the liberal side. Conservatives aren't a small faction, because they're most of the party, but the group that wants the party to move further is small.`},
  {who:'Uncle Jim on Republicans (claim 2)',what:'Republicans in general want far more conservative leadership.',k14:['right'],k24:['wrong','partly'],
   e14:`The claim holds. ${PCT(R14,['3'])} wanted more conservative leaders against ${PCT(R14,['1'])} who wanted more moderate ones, and the median sits at “more conservative.”`,
   e24:`The claim no longer holds. In Gallup the mode and the median are “stay the same” (${PCT(GR,['2'])}), and only ${PCT(GR,['3'])} want more conservative, about the same as want more moderate (${PCT(GR,['1'])}). The skew is close to 0 (${D.sp(-DATA.pw.g_rep.skew,3)} after recoding), so answers balance around the middle. Republicans are conservative (ANES median 6), but most are content with where the party is. If you said “partly,” that's fair, since Jim is right that Republicans are conservative but wrong that they want much more of it.`},

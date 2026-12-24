@@ -1148,7 +1148,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <tr><td>age5</td><td style="text-align:left">1 = infant or young child (0–5), 2 = youth (5–16), 3 = young adult (16–30), 4 = adult (30–60), 5 = elderly (60+)</td><td style="text-align:left">Ordinal</td></tr>
         <tr><td>sibsp, parch</td><td style="text-align:left">Siblings or spouses aboard; parents or children aboard</td><td style="text-align:left">Interval-ratio</td></tr>
         <tr><td>fare</td><td style="text-align:left">Ticket price in British pounds</td><td style="text-align:left">Interval-ratio</td></tr>
-        <tr><td>trav_alone</td><td style="text-align:left">1 = no siblings, spouses, parents or children aboard</td><td style="text-align:left">Nominal (0/1)</td></tr>
+        <tr><td>trav_alone</td><td style="text-align:left">1 = no siblings, spouses, parents, or children aboard</td><td style="text-align:left">Nominal (0/1)</td></tr>
         <tr><td>the_freeriders</td><td style="text-align:left">1 = paid a fare of £0</td><td style="text-align:left">Nominal (0/1)</td></tr>
         <tr><td>the_one_percent</td><td style="text-align:left">1 = top 1% of fares</td><td style="text-align:left">Ordinal (0/1)</td></tr>
       </table></div>
@@ -1286,7 +1286,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
         <h3>Its limits</h3>
         <ul>
           <li><b>Impossible predictions.</b> A straight line can run above 1 or below 0, as you'll see in Step 8.</li>
-          <li><b>Bent reality.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
+          <li><b>Curved relationships.</b> Near 0 and 1, the true relationship usually curves. Models built for 0/1 outcomes bend the line to follow that curve, and they come in later courses.</li>
           <li><b>Standard errors.</b> When Y can only be 0 or 1, the errors can't spread evenly, so published work usually reports “robust” standard errors. Here they barely change anything, so the page shows the ordinary ones you know.</li>
         </ul>
         <h3>How to read Steps 6–8</h3>
@@ -1361,7 +1361,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <!-- ============ 8 DUMMIES ============ -->
   <section class="part" id="s8" aria-labelledby="h8">
     <p class="kick">Step 8 (Module 11) <span class="lpmflag">Linear probability model</span></p>
-    <h2 id="h8">From class dummies to sex, class and age together</h2>
+    <h2 id="h8">From class dummies to sex, class, and age together</h2>
     <p class="lede">Class has three categories, so it gets two dummies. The class left out is the reference, so the constant is its level and each coefficient is a gap from it. Then we add sex and age, and each dummy shifts a line up or down, which gives six parallel lines, one for each combination of sex and class.</p>
     <a class="refresh" href="11-dummy-variables.html">Refresh: Module 11</a>
     <a class="refresh" href="practice-published-tables.html#t8">See these models built up in a published table</a>
@@ -1381,7 +1381,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="oR8"></pre></section>
   </figure>
   <figure class="rs-p">
-    <div class="fighead"><h2><span class="step">8b</span>Sex, class and age together make parallel lines</h2></div>
+    <div class="fighead"><h2><span class="step">8b</span>Sex, class, and age together make parallel lines</h2></div>
     <div class="ctlrow" style="margin-top:8px">
       <div class="ctl"><span class="lab" id="rl8b">Reference class</span><div class="seg" role="radiogroup" aria-labelledby="rl8b" id="ref8b"></div></div>
     </div>
@@ -1434,7 +1434,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   </div>
 
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
-    Data: the 1,309-passenger Titanic list (“titanic3”), compiled by Thomas Cason from Encyclopedia Titanica and distributed by Vanderbilt University's Department of Biostatistics, with the variables age5, female, trav_alone, the_freeriders and the_one_percent computed for the course labs. Crew are not included. This list holds nearly every passenger rather than a random sample, but like the labs, the page treats it as a sample to practice inference. Step 3 draws passengers at random with replacement. Confidence intervals use z, as in class, and with groups this large t gives nearly identical intervals. Regression models in Steps 6–8 drop passengers with unknown age. Studies comparing linear and logistic regression find the two usually agree on the direction and significance of effects when the outcome's probabilities stay roughly between 20% and 80%, and agree less when the outcome is rare (Hellevik 2009; von Hippel 2017; Gomila 2021).<br><br>References: Hellevik, Ottar. 2009. “Linear versus Logistic Regression When the Dependent Variable Is a Dichotomy.” <i>Quality &amp; Quantity</i> 43 (1): 59–74. <a href="https://doi.org/10.1007/s11135-007-9077-3">doi.org/10.1007/s11135-007-9077-3</a>. von Hippel, Paul. 2017. “When Can You Fit a Linear Probability Model? More Often Than You Think.” <i>Statistical Horizons</i> (blog), March 8. <a href="https://statisticalhorizons.com/when-can-you-fit">statisticalhorizons.com/when-can-you-fit</a>. Gomila, Robin. 2021. “Logistic or Linear? Estimating Causal Effects of Experimental Treatments on Binary Outcomes Using Regression Analysis.” <i>Journal of Experimental Psychology: General</i> 150 (4): 700–709. <a href="https://doi.org/10.1037/xge0000920">doi.org/10.1037/xge0000920</a>.
+    Data: the 1,309-passenger Titanic list (“titanic3”), compiled by Thomas Cason from Encyclopedia Titanica and distributed by Vanderbilt University's Department of Biostatistics, with the variables age5, female, trav_alone, the_freeriders, and the_one_percent computed for the course labs. Crew are not included. This list holds nearly every passenger rather than a random sample, but like the labs, the page treats it as a sample to practice inference. Step 3 draws passengers at random with replacement. Confidence intervals use z, as in class, and with groups this large t gives nearly identical intervals. Regression models in Steps 6–8 drop passengers with unknown age. Studies comparing linear and logistic regression find the two usually agree on the direction and significance of effects when the outcome's probabilities stay roughly between 20% and 80%, and agree less when the outcome is rare (Hellevik 2009; von Hippel 2017; Gomila 2021).<br><br>References: Hellevik, Ottar. 2009. “Linear versus Logistic Regression When the Dependent Variable Is a Dichotomy.” <i>Quality &amp; Quantity</i> 43 (1): 59–74. <a href="https://doi.org/10.1007/s11135-007-9077-3">doi.org/10.1007/s11135-007-9077-3</a>. von Hippel, Paul. 2017. “When Can You Fit a Linear Probability Model? More Often Than You Think.” <i>Statistical Horizons</i> (blog), March 8. <a href="https://statisticalhorizons.com/when-can-you-fit">statisticalhorizons.com/when-can-you-fit</a>. Gomila, Robin. 2021. “Logistic or Linear? Estimating Causal Effects of Experimental Treatments on Binary Outcomes Using Regression Analysis.” <i>Journal of Experimental Psychology: General</i> 150 (4): 700–709. <a href="https://doi.org/10.1037/xge0000920">doi.org/10.1037/xge0000920</a>.
   </div></details></footer>
 <nav class="pager" aria-label="Previous and next"><a href="practice-airports.html"><span class="k">← Previous<br>Practice</span><span class="t">Don't Get Left Behind: Who Got America's First Airports?</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="practice-waiting.html"><span class="k">Next<br>Practice →</span><span class="t">Who waited in line to vote?</span></a></nav>
 </main>
@@ -1689,7 +1689,7 @@ function renderDesc(){
   if(V.lev==='nom'){s=`<b>For a nominal variable, use the mode.</b> The categories have no order. Because it's coded 0/1, the mean (${D.m.toFixed(3).replace(/^0/,'')}) equals the share coded 1, which is ${pc(D.m)} ${st.dv==='survived'?'survived':'were female'}.`;}
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. Skew here is computed on the codes, and it shows ${skewWord(D.sk)}${D.sk<0?', with the tail toward the low codes':D.sk>0?', with the tail toward the high codes':''}.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(2))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical passenger.`:'The mean and median tell a similar story.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;}
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one shows ${skewWord(D.sk)}, and the mean (${fmtv(+D.m.toFixed(2))}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical passenger.`:'The mean and median are close together.'} Kurtosis is ${sgnf(D.ku,2)}, which is ${Math.abs(D.ku)<0.5?'close to the normal curve (0)':D.ku>0?'leptokurtic, or more peaked than normal':'platykurtic, or flatter than normal'}.`;}
   $('#say1').innerHTML=s;
 }
 selb('#dv1',Object.entries(DV1).map(([k,v])=>[k,v.lab]),st.dv,v=>{st.dv=v;renderDesc();});
@@ -1874,7 +1874,7 @@ function renderWorst(){
     txt(svg,Math.min(xs(g.hi),W-m.r)+6,y+4,pc(g.p,0),{class:'halo',style:'font:400 11.5px var(--font-body)',fill:css('--ink-2')});
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>survived ${pc(g.p)} · 95% CI ${pc(Math.max(0,g.lo))} to ${pc(Math.min(1,g.hi))}`);});
   const lm=ys(idx(i=>F[i]===0&&C[i]===3)), fw=ys(idx(i=>F[i]===1&&C[i]===1));
-  $('#worst5').innerHTML=`Going test by test, the worst off was a <b>man</b> in the <b>lower class</b>, <b>elderly</b> and <b>traveling alone</b>, who rode for free. Each of those groups survived well below the ship's 38.2%. But the groups overlap, since most lower-class passengers were men and most men traveled alone. Lower-class men survived at <b>${pc(mean(lm))}</b> (n = ${lm.length}), while first-class women survived at <b>${pc(mean(fw))}</b> (n = ${fw.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`Going test by test, the worst off was a <b>man</b> in the <b>lower class</b>, <b>elderly</b> and <b>traveling alone</b>, who rode for free. Each of those groups survived well below the ship's 38.2%. But the groups overlap, since most lower-class passengers were men and most men traveled alone. Lower-class men survived at <b>${pc(mean(lm))}</b> (n = ${lm.length}), while first-class women survived at <b>${pc(mean(fw))}</b> (n = ${fw.length}). One-at-a-time tests can't say which trait mattered once the others are held constant. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */
@@ -1927,7 +1927,7 @@ function renderReg6b(){
   $('#calc6').innerHTML=`ŷ = ${sgnf(b,4)} × ${px} + ${c0.toFixed(3)} = <b>${py.toFixed(3)}</b>`;
   $('#pred6').innerHTML=`A ${px}-year-old has a predicted probability of surviving of <b>${pc(py)}</b>. Moving from the mean age (${am.toFixed(1)}) to the oldest passenger (${amax}) predicts a change of ${sgnf(b,4)} × ${(amax-am).toFixed(1)} = <b>${(y2-y1<0?'−':'+')+pts(y2-y1)} points</b>.`;
   const ci=[b-f.tc*f.se[0],b+f.tc*f.se[0]];
-  $('#sig6').innerHTML=`H₀ says the slope is 0. Sig. = <b>${sig(f.p[0])}</b>, so if age had no effect, a slope this steep or steeper would turn up ${pRead(f.p[0])}. Its 95% CI (${sgnf(ci[0],4)} to ${sgnf(ci[1],4)}) includes 0, so we <b>fail to reject H₀</b> at .05. Hold on to that, because Step 7 changes the picture.`;
+  $('#sig6').innerHTML=`H₀ says the slope is 0. Sig. = <b>${sig(f.p[0])}</b>, so if age had no effect, a slope this steep or steeper would turn up ${pRead(f.p[0])}. Its 95% CI (${sgnf(ci[0],4)} to ${sgnf(ci[1],4)}) includes 0, so we <b>fail to reject H₀</b> at .05. Hold on to that, because the slope changes in Step 7.`;
   const L=anova(f,'. regress survived age'); L.push(crow('age',f,0,'b1'),crow('_cons',f,1,''),'-'.repeat(78)); $('#o6b').innerHTML=L.join('\n');
 }
 function setX6(v){if(!isFinite(v))return;st.x6=Math.max(0,Math.min(80,Math.round(v)));$('#x6').value=st.x6;$('#x6r').value=st.x6;renderReg6b();}
@@ -1952,10 +1952,10 @@ function renderCtl(){
     bindTip(c,()=>`<b>${x.l}</b><br>age slope ${sgnf(b,4)} (p ${x.f.p[0]<0.001?'&lt; .001':'= '+x.f.p[0].toFixed(3).replace(/^0/,'')})<br>R² = ${x.f.r2.toFixed(3)}`);});
   txt(svg,W-m.r,H-2,'age slope: change in P(survive) per year →',{class:'axlab','text-anchor':'end'});
   const age=c=>mean(ageIx.filter(i=>C[i]===c).map(i=>A[i])), sv=c=>mean(S.filter((_,i)=>C[i]===c));
-  $('#chips7').innerHTML=`<span class="chip"><span>Mean age is <b>${age(1).toFixed(1)}</b> in first class, <b>${age(2).toFixed(1)}</b> in middle and <b>${age(3).toFixed(1)}</b> in lower</span></span><span class="chip"><span>Survival is <b>${pc(sv(1),0)}</b> in first class, <b>${pc(sv(2),0)}</b> in middle and <b>${pc(sv(3),0)}</b> in lower</span></span>`;
+  $('#chips7').innerHTML=`<span class="chip"><span>Mean age is <b>${age(1).toFixed(1)}</b> in first class, <b>${age(2).toFixed(1)}</b> in middle, and <b>${age(3).toFixed(1)}</b> in lower</span></span><span class="chip"><span>Survival is <b>${pc(sv(1),0)}</b> in first class, <b>${pc(sv(2),0)}</b> in middle, and <b>${pc(sv(3),0)}</b> in lower</span></span>`;
   const f=cur.f,b=f.b[0],a0=M[0].f.b[0];
   let s=`<b>This model:</b> age slope ${sgnf(b,4)}${cur.s||cur.c?' holding '+[cur.s?'sex':'',cur.c?'class':''].filter(Boolean).join(' and ')+' constant':''}, Sig. = ${sig(f.p[0])} → <b>${f.p[0]<0.05?'reject H₀':'fail to reject H₀'}</b>. Each extra year changes the predicted chance of surviving by ${sgnf(b*100,2)} points (${sgnf(b*1000,1)} per decade). R² = ${f.r2.toFixed(3)}. `;
-  s+=cur.c?`<br><br>The slope grew from ${sgnf(a0,4)} because older passengers were concentrated in first class, which survived far more often. Without class in the model, age borrowed first class's advantage, which masked age's own negative effect. Hold class constant and the effect of age shows.`
+  s+=cur.c?`<br><br>The slope grew from ${sgnf(a0,4)} because older passengers were concentrated in first class, which survived far more often. Without class in the model, age borrowed first class's advantage, which masked age's own negative effect. When we hold class constant, the effect of age shows.`
     :`<br><br>Turn on <b>Control for class</b> and watch the slope. Older passengers were concentrated in first class, which survived far more often.`;
   $('#say7').innerHTML=s;
   const nm=fit7(st.cf7,st.cc7).names, L=anova(f,(st.cc7?'. generate first = (pclass == 1)\n. generate middle = (pclass == 2)\n':'')+'. regress survived '+nm.join(' '));
@@ -2025,7 +2025,7 @@ function renderDum(){
   $('#terms8').innerHTML=term('P̂(survived)','v','ŷ · DV')+op('=')+term(sgn(f.b[0]),'d','β · female')+op('×')+term('female','v','0 or 1')+
     others.map((c,j)=>op(f.b[1+j]<0?'−':'+')+term(A2(f.b[1+j]),'d','β · '+CLN[c])+op('×')+term(CLN[c],'v','0 or 1')).join('')+
     op(bAge<0?'−':'+')+term(A2(bAge),'b1','β · per year')+op('×')+term('age','v','years')+op(f.b[K-1]<0?'−':'+')+term(A2(f.b[K-1]),'','constant');
-  const {svg,W,H}=frame($('#c8'),0.66,300,420,'Predicted probability of surviving by age, sex and class'), narrow=W<480, m={l:44,r:narrow?92:104,t:14,b:38};
+  const {svg,W,H}=frame($('#c8'),0.66,300,420,'Predicted probability of surviving by age, sex, and class'), narrow=W<480, m={l:44,r:narrow?92:104,t:14,b:38};
   const lo=-0.3,hi=1.25, xs=v=>m.l+v/80*(W-m.l-m.r), yS=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
   el('rect',{x:m.l,y:yS(hi),width:W-m.l-m.r,height:yS(1)-yS(hi),fill:css('--s2'),'fill-opacity':.09},svg);
   el('rect',{x:m.l,y:yS(0),width:W-m.l-m.r,height:yS(lo)-yS(0),fill:css('--s2'),'fill-opacity':.09},svg);

@@ -1340,7 +1340,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <!-- ============ 8 DUMMIES ============ -->
   <section class="part" id="s8" aria-labelledby="h8">
     <p class="kick">Step 8 (Module 11)</p>
-    <h2 id="h8">From size dummies to size, news and education together</h2>
+    <h2 id="h8">From size dummies to size, news, and education together</h2>
     <p class="lede">County size has four categories, so it gets three dummies. The category left out is the reference, so the constant is its mean and each coefficient is a gap from it. Then we add desert and college, and each dummy shifts a line up or down, which gives eight parallel lines, one for each combination of size and news desert.</p>
     <a class="refresh" href="11-dummy-variables.html">Refresh: Module 11</a>
   </section>
@@ -1359,7 +1359,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="oR8"></pre></section>
   </figure>
   <figure class="rs-p">
-    <div class="fighead"><h2><span class="step">8b</span>Size, news and education together make parallel lines</h2></div>
+    <div class="fighead"><h2><span class="step">8b</span>Size, news, and education together make parallel lines</h2></div>
     <div class="ctlrow" style="margin-top:8px">
       <div class="ctl"><span class="lab" id="rl8b">Reference category</span><div class="seg" role="radiogroup" aria-labelledby="rl8b" id="ref8b"></div></div>
     </div>
@@ -1412,7 +1412,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   </div>
 
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
-    Data: 2026 county turnout for 2,709 counties in 38 states (newsdeserts_turnout2026.sav). Local news outlets per county come from the Medill State of Local News Project's 2026 report. 2026 votes are AP county results as published by NBC News, counted for the governor's race where there was one and otherwise the U.S. Senate race, and they are unofficial counts as of Nov. 25, 2026, before states certified. Turnout divides those votes by the citizen voting-age population from the American Community Survey, 2019–2023, which also supplies population, education and median age, and 2024 turnout uses Tony McGovern's county presidential results. The page treats the counties as a sample to practice inference. Step 3 draws counties at random with replacement. Confidence intervals use z, as in class.
+    Data: 2026 county turnout for 2,709 counties in 38 states (newsdeserts_turnout2026.sav). Local news outlets per county come from the Medill State of Local News Project's 2026 report. 2026 votes are AP county results as published by NBC News, counted for the governor's race where there was one and otherwise the U.S. Senate race, and they are unofficial counts as of Nov. 25, 2026, before states certified. Turnout divides those votes by the citizen voting-age population from the American Community Survey, 2019–2023, which also supplies population, education, and median age, and 2024 turnout uses Tony McGovern's county presidential results. The page treats the counties as a sample to practice inference. Step 3 draws counties at random with replacement. Confidence intervals use z, as in class.
   </div></details></footer>
 <nav class="pager" aria-label="Previous and next"><a href="practice-leaners.html"><span class="k">← Previous<br>Practice</span><span class="t">Are leaners partisans?</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="practice-published-tables.html"><span class="k">Next<br>Practice →</span><span class="t">What would it look like published?</span></a></nav>
 </main>
@@ -1662,7 +1662,7 @@ function renderDesc(){
   else if(V.lev==='ord'){s=`<b>For an ordinal variable, use the median (and the mode).</b> The categories are ordered, but the distance between codes isn't meaningful, so the mean of the codes isn't either. The median is ${catLab(D.med)}, and the most common category is ${catLab(D.mode)}.`;
     if(st.dv==='news') s+=` Only ${pc((D.cnt.get(0)||0)/D.n,0)} of these counties are news deserts, but nearly half have just one outlet left.`;}
   else{const gap=D.m-D.med, big=Math.abs(D.sk)>=1;
-    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical county.`:'The mean and median tell a similar story.'}`;
+    s=`<b>For an interval-ratio variable, the mean works, unless skew pulls it away from the middle.</b> This one ${skewWord(D.sk)}, and the mean (${f2(D.m)}) sits ${Math.abs(gap)<0.05*D.s?'right next to':gap>0?'above':'below'} the median (${fmtv(D.med)}). ${big?`The long ${D.sk>0?'right':'left'} tail drags the mean, so the median better describes a typical county.`:'The mean and median are close together.'}`;
     if(st.dv==='pop_k'){const mx=V.src.indexOf(D.max);s+=` The largest county, ${NM[mx]}, has ${com(Math.round(D.max))} thousand people, so the chart puts every county of a million or more into its last bar. Half of the counties have fewer than ${f1(D.med)} thousand people.`;}
     if(st.dv==='turn_drop') s+=` Turnout fell in almost every county, since fewer people vote in a midterm than in a presidential year.`;}
   $('#say1').innerHTML=s;
@@ -1845,7 +1845,7 @@ function renderWorst(){
     bindTip(c,()=>`<b>${g.l}</b> (n = ${com(g.n)})<br>mean ${f1(g.p)} · 95% CI ${f1(g.lo)} to ${f1(g.hi)}`);});
   $('#sub5b').innerHTML=`This chart shows the mean of turnout26 for each group with its 95% confidence interval, sorted from lowest to highest. The dashed line is all counties (${f1(P)}).`;
   const dIx=idxAll(i=>DES[i]===1), oIx=idxAll(i=>DES[i]===0), sh=(ix,v)=>ix.filter(i=>PS[i]===v).length/ix.length;
-  $('#worst5').innerHTML=`News deserts don't sit at the bottom of the chart, and their mean is just above the middle. They are mostly very small counties, since ${pc(sh(dIx,1),0)} of them have fewer than 10,000 people, compared with ${pc(sh(oIx,1),0)} of the counties that still have local news, and the smallest counties turn out at some of the highest rates in the data. One-at-a-time tests can't say how news deserts compare with counties of the same size. That's what regression is for, next.`;
+  $('#worst5').innerHTML=`News deserts don't sit at the bottom of the chart, and their mean is just above the middle. They are mostly very small counties, since ${pc(sh(dIx,1),0)} of them have fewer than 10,000 people, compared with ${pc(sh(oIx,1),0)} of the counties that still have local news, and the smallest counties turn out at some of the highest rates in the data. One-at-a-time tests can't say how news deserts compare with counties of the same size. That's what regression, which comes next, is for.`;
 }
 
 /* ============ 6 REGRESS ============ */
@@ -1998,7 +1998,7 @@ function renderDum(){
   $('#terms8').innerHTML=term('ŷ turnout26','v','DV')+op('=')+term(sgn(f.b[0]),'d','β · desert')+op('×')+term('desert','v','0 or 1')+
     others.map((c,j)=>op(f.b[1+j]<0?'−':'+')+term(A2(f.b[1+j]),'d','β · '+SSH[c])+op('×')+term(SSH[c],'v','0 or 1')).join('')+
     op(bCo<0?'−':'+')+term(A2(bCo),'b1','β · per point')+op('×')+term('college','v','percent')+op(f.b[K-1]<0?'−':'+')+term(A2(f.b[K-1]),'','constant');
-  const {svg,W,H}=frame($('#c8'),0.7,320,440,'Predicted turnout by college share, county size and news desert'), narrow=W<480, m={l:36,r:narrow?84:126,t:14,b:38};
+  const {svg,W,H}=frame($('#c8'),0.7,320,440,'Predicted turnout by college share, county size, and news desert'), narrow=W<480, m={l:36,r:narrow?84:126,t:14,b:38};
   const X0=0, X1=80, lo=20,hi=95, xs=v=>m.l+(v-X0)/(X1-X0)*(W-m.l-m.r), yS=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
   yGrid(svg,W,m,yS,[30,50,70],v=>v);
   xTicks(svg,H,m,xs,[0,20,40,60,80],v=>v+'%');

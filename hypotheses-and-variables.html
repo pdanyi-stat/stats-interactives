@@ -1095,13 +1095,13 @@ let i1=0;function d1(){const a=A1[i1];$('h1tag').textContent=T1[i1];$('h1ctx').i
 $('h1c').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=A1[i1],k=+b.dataset.k,ok=[].concat(a[2]);$('h1c').querySelectorAll('button').forEach(c=>{c.className=ok.includes(+c.dataset.k)?'yes':'';});if(!ok.includes(k))b.className='nope';say('h1f',ok.includes(k),a[3]);};$('h1x').onclick=()=>{i1=nx(A1.length,i1);d1();};
 /* 2 pick the IV: [context, var A, var B, answer 0/1/2(either), why] */
 const A2=[
-["<b>The Titanic.</b> When the Titanic sank in 1912, its lifeboats could hold only about half the people aboard. Frey, Savage and Torgler (2011) used the passenger list to ask whether a passenger's ticket class affected who survived.","Passenger class","Whether the passenger survived",0,"Class was set when the ticket was bought, before the ship sailed. Surviving can't change what ticket someone held."],
-["<b>Interviewers in South Africa.</b> In 1995, right after the country's first election open to all races, survey interviewers of different races went door to door asking people how they voted. Studies in the U.S. had already found that people answer some questions differently depending on the interviewer's race (Hatchett and Schuman 1975).","What respondents say about how they voted","The interviewer's race",1,"The interviewer's race can shape what people say. What people say can't change who knocked on their door."],
-["<b>Women first.</b> The Titanic's crew was ordered to load women and children into the lifeboats first. On the passenger list, about 73% of women survived, while only 19% of men did.","Whether the passenger survived","The passenger's sex",1,"Sex was set long before the ship sailed. Surviving can't change it."],
-["<b>Who votes?</b> Wolfinger and Rosenstone (1980) used Census surveys to see which Americans turn out to vote. One pattern they studied is that older citizens vote at higher rates.","Age","Turnout in the last election",0,"Age comes first. Voting can't change how old someone is."],
-["<b>Children first.</b> The same order covered children. A student uses the passenger list to ask whether a passenger's age affected whether they survived.","The passenger's age","Whether the passenger survived",0,"Age was set before the sinking. Surviving can't change how old someone was."],
+["<b>The Titanic.</b> When the Titanic sank in 1912, its lifeboats could hold only about half the people aboard. Frey, Savage, and Torgler (2011) used the passenger list to ask whether a passenger's ticket class affected who survived.","Passenger class","Whether the passenger survived",0,"Class was set when the ticket was bought, before the ship sailed, so surviving could not change it."],
+["<b>Interviewers in South Africa.</b> In 1995, right after the country's first election open to all races, survey interviewers of different races went door to door asking people how they voted. Studies in the U.S. had already found that people answer some questions differently depending on the interviewer's race (Hatchett and Schuman 1975).","What respondents say about how they voted","The interviewer's race",1,"The interviewer's race can influence what people say, but what people say cannot change the interviewer's race."],
+["<b>Women first.</b> The Titanic's crew was ordered to load women and children into the lifeboats first. On the passenger list, about 73% of women survived, while only 19% of men did.","Whether the passenger survived","The passenger's sex",1,"Sex was set long before the ship sailed, so surviving could not change it."],
+["<b>Who votes?</b> Wolfinger and Rosenstone (1980) used Census surveys to see which Americans turn out to vote. One pattern they studied is that older citizens vote at higher rates.","Age","Turnout in the last election",0,"Age comes first in time, and voting cannot change how old someone is."],
+["<b>Children first.</b> The same order covered children. A student uses the passenger list to ask whether a passenger's age affected whether they survived.","The passenger's age","Whether the passenger survived",0,"Age was set before the sinking, so surviving could not change how old someone was."],
 ["<b>Party loyalty.</b> <i>The American Voter</i> (Campbell et al. 1960) described party identification as a lasting attachment that many people learn early in life, usually from their parents. Researchers then ask whether it shapes how people vote for Congress.","How someone votes in this year's House race","The party someone identifies with",1,"Party identification is a long-term attachment formed before any single election, so it's treated as the cause of the vote."],
-["<b>Traveling alone.</b> Some Titanic passengers traveled alone, while others came with spouses, parents, children or siblings. A student asks whether traveling alone affected survival.","Whether the passenger survived","Traveling alone or with family",1,"Who you boarded with was settled before the sinking. Surviving can't change it."],
+["<b>Traveling alone.</b> Some Titanic passengers traveled alone, while others came with spouses, parents, children, or siblings. A student asks whether traveling alone affected survival.","Whether the passenger survived","Traveling alone or with family",1,"Whether someone was traveling alone was settled before the sinking, so surviving could not change it."],
 ["<b>Party and ideology.</b> Liberals today mostly call themselves Democrats, and conservatives mostly call themselves Republicans, far more than they did in the 1970s (Levendusky 2009). A study asks how a person's party relates to their ideology.","The party someone identifies with","Where someone places themselves from liberal to conservative",2,"This one can run either way. People may choose a party because of their ideology, or adopt their party's positions after joining it. Researchers have to argue for an order, and many treat party as the IV."],
 ["<b>Choosing leaders.</b> Some countries choose leaders through millions of voters, while others rely on a small group of insiders. Bueno de Mesquita and his co-authors (2003) ask whether that difference affects corruption.","How corrupt the system is","The size of the group that selects the leader",1,"The rules for choosing leaders are the proposed cause, and corruption is the outcome the theory tries to explain."]];
 let i2=0;function d2(){const a=A2[i2],m=a[0].match(/^<b>(.*?)\.?<\/b>\s*/);$('h2tag').textContent=m[1].replace(/\?$/,'');$('h2ctx').innerHTML=a[0].slice(m[0].length);clear('h2f');foot('h2n','Study',A2.length,i2);$('h2c').innerHTML=[a[1],a[2],'It could run either way'].map((t,k)=>`<button data-k="${k}">${t}</button>`).join('');}
@@ -1209,7 +1209,7 @@ const CM=[
   ['Concept','The concept is a city’s capacity to mobilize, meaning the informal ties that let people act together. In my 2011 paper on the first airports, I argued this helped cities build airports.'],
   ['Variable','The variable is church membership, since congregations are one of the places those ties form.'],
   ['Measure','The measure is 1926 church members per white resident in each county (church_ratio).'],
-  ['What it misses','It counts members, not how active they are, and it leaves out ties formed in unions, clubs and other groups. Members also cross county lines, so 9 counties have more members than white residents.']]},
+  ['What it misses','It counts members, not how active they are, and it leaves out ties formed in unions, clubs, and other groups. Members also cross county lines, so 9 counties have more members than white residents.']]},
  {lab:'Local news',steps:[
   ['Concept','The concept is how well a community is covered by local news.'],
   ['Variable','The variable is the set of local news outlets serving a county.'],
@@ -1218,7 +1218,7 @@ const CM=[
  {lab:'Partisanship',steps:[
   ['Concept','The concept is how strongly a person identifies with a political party.'],
   ['Variable','The variable is party identification.'],
-  ['Measure','The measure is the 7-point ANES party ID scale, which runs from strong Democrat to strong Republican and is often collapsed into Democrat, independent and Republican, with leaners counted with their party.'],
+  ['Measure','The measure is the 7-point ANES party ID scale, which runs from strong Democrat to strong Republican and is often collapsed into Democrat, independent, and Republican, with leaners counted with their party.'],
   ['What it misses','Collapsing the scale hides how strong the tie is, and counting leaners as partisans is itself an argument. The practice set Are leaners partisans? tests it.']]}];
 const CMS={i:0,k:1};
 function cmRender(){const c=CM[CMS.i];$('cmL').innerHTML=c.steps.map((s,j)=>`<li class="${j>=CMS.k?'off':''}${j===3?' miss':''}"><span class="r">${s[0]}</span><span class="v">${s[1]}</span></li>`).join('');
@@ -1259,12 +1259,12 @@ const EX=[
   pa:'We would expect more urban states to have given Trump a smaller share of their vote.',
   pb:"How a state voted in 2016 would change how many of its people already lived in cities and suburbs.",
   ok:'Where people live was already in place on Election Day, so the vote can depend on it.',
-  no:'Where people live was already in place on Election Day, so a single election can’t rearrange it.'},
+  no:'Where people live was already in place on Election Day, so a single election can’t change it.'},
  {tag:'2026 House races',a:{t:'District lean (PVI)',s:'district lean',l:'how Democratic a district voted in the presidential elections before 2026'},b:{t:'Democratic share',s:'the Democratic share',l:"the Democratic candidate's share of the 2026 vote"},how:'ab',
   pa:'We would expect Democrats to do better in districts that have voted Democratic for president before.',
   pb:"The 2026 House result would change how the district had voted for president in 2020 and 2024.",
   ok:"Cook's PVI is built from the 2020 and 2024 presidential results, which came before 2026, so the 2026 result can depend on it.",
-  no:"Cook's PVI is built from the 2020 and 2024 presidential results, so a 2026 result can't reach back and change them."},
+  no:"Cook's PVI is built from the 2020 and 2024 presidential results, so a 2026 result can't change them."},
  {tag:'2026 House races',a:{t:'Republican incumbent',s:'a Republican incumbent',l:'whether a Republican incumbent was on the ballot'},b:{t:'Democratic share',s:'the Democratic share',l:"the Democratic candidate's share of the 2026 vote"},how:'ab',
   pa:'We would expect Democrats to win a smaller share of the vote when they run against a sitting Republican.',
   pb:'The Democrat’s share of the 2026 vote would change who held the seat going into the election.',
@@ -1274,7 +1274,7 @@ const EX=[
   pa:'We would expect counties with more college graduates to turn out more of their voters.',
   pb:"Turning out to vote in 2026 would change how many of a county's adults had already finished college.",
   ok:'The college share comes from Census surveys taken before 2026, so turnout can depend on it.',
-  no:'The college share comes from Census surveys taken before 2026, and a vote in November does not hand out diplomas.'},
+  no:'The college share comes from Census surveys taken before 2026, so a vote in November cannot change it.'},
  {tag:'2026 counties',a:{t:'Median age',s:'median age',l:"the median age of a county's residents"},b:{t:'Turnout',s:'turnout',l:"the share of a county's citizens who voted in 2026"},how:'ab',
   pa:'We would expect older counties to turn out more of their voters, since older people tend to vote more often.',
   pb:"Turnout in 2026 would change how old a county's residents were.",

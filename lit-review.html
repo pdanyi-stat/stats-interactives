@@ -1369,7 +1369,7 @@ function draw() {
   const n = W.filter(w => where[w.id] === w.c).length, placed = Object.keys(where).length, say = $('#sortSay');
   if (!placed) { say.className = 'fbk'; return; }
   say.className = 'fbk show ' + (n === W.length ? 'ok' : 'info');
-  say.textContent = n === W.length ? 'All eight are in the camps their authors would recognize. Notice that two works can stress the same influence even when one is a book from 1980 and the other a journal article from 1995, which is exactly what a camp captures.'
+  say.textContent = n === W.length ? 'All eight are in the camps their authors would recognize. Notice that two works can stress the same influence even when one is a book from 1980 and the other a journal article from 1995.'
     : `Of the ${placed} ${placed === 1 ? 'work' : 'works'} you placed, ${n} ${n === 1 ? 'is' : 'are'} in the usual camp. A green card is in the group the literature usually puts it in, and a red one belongs elsewhere, so tap it and choose again.`;
 }
 document.addEventListener('click', e => {
@@ -1385,7 +1385,7 @@ function grid(mode) {
   $('#evTbl').innerHTML = groups.map(([k, l]) => `<div class="evg"><h5>${l}</h5>` + W.filter(w => w[key] === k).map(w =>
     `<div class="evw"><b>${w.who}</b><span><span class="k">Place</span> ${w.place}</span><span><span class="k">Data</span> ${w.data}</span><span><span class="k">Method</span> ${w.how}</span></div>`).join('') + '</div>').join('');
   $('#evSay').textContent = mode === 'arg'
-    ? 'When we group the works by argument, the camps look like four different stories. Switch to grouping by evidence and read where each work’s evidence comes from.'
+    ? 'When we group the works by argument, we see four different explanations. Switch to grouping by evidence and read where each work’s evidence comes from.'
     : 'Every one of these works draws on evidence from the United States alone, and all but one rest on surveys. That is worth saying in a review, since it leaves open whether the same influences matter elsewhere, and only the one experiment randomly assigned who was asked to vote.';
 }
 $('#evSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#evSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); grid(b.dataset.v); });
