@@ -2,6 +2,7 @@ Statistical Methods Interactives
 ================================
 
 This is a static website. It is made of plain HTML files with all data built in, so it needs no server, database or build step.
+The styling and scripts the pages share sit in assets/css and assets/js, next to the HTML.
 Open index.html in any modern browser, or host the folder anywhere that serves static files.
 
 Files

@@ -1,0 +1,17 @@
+
+:root{--sng:#1F8A4C;--snbg:color-mix(in srgb,#1F8A4C 10%,var(--surface,#fff));--snk:#17693A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sng:#46B874;--snbg:color-mix(in srgb,#46B874 14%,var(--surface,#1c1f22));--snk:#8FD9AE}}
+:root[data-theme="dark"]{--sng:#46B874;--snbg:color-mix(in srgb,#46B874 14%,var(--surface,#1c1f22));--snk:#8FD9AE}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;font:500 12px/1.4 RvMono,var(--font-mono,ui-monospace),monospace;letter-spacing:.05em;color:var(--ink-2,#555);text-transform:uppercase}
+.sn .snd{display:inline-flex;gap:5px;align-items:center}
+.sn .snd i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--sng);display:inline-block;box-sizing:border-box}
+.sn .snd i.on{background:var(--sng)}
+.sn .snd i.cur{background:color-mix(in srgb,var(--sng) 45%,transparent)}
+.sn .snl{flex-basis:100%;text-transform:none;letter-spacing:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#222)}
+button.sn-pulse{background:var(--snbg)!important;border:1.5px solid var(--sng)!important;color:var(--snk)!important;animation:snpulse 2.6s ease-in-out infinite}
+@keyframes snpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sng) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--sng) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){button.sn-pulse{animation:none}}
+html.presenting .sn{display:none}
+.sn .snl{min-height:1.45em}
+.sn .sn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.sn .snl{min-height:2.9em}}
