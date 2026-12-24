@@ -2190,7 +2190,7 @@ $('skLines').addEventListener('click',()=>setLines(!linesOn));
 $('skReset').addEventListener('click',()=>{if(anim)return;keep=false;note='';V=D.map(d=>d[1]);moved=[];setLines(false);$('skInfo').textContent='Tap near a county and drag it left or right.';$('skMsg').textContent='';draw();});
 $('skShow').addEventListener('click',()=>{if(anim)return;const e=ev(),ms=$('skMsg');
   if(e.okA&&e.okB){ms.textContent='Your version already works, so nothing moves. Read what just happened below.';openEx();return;}
-  const R=near();if(!R)return;openEx();const s=V.slice();moved=R.M;
+  const R=near();if(!R){ms.textContent='No answer close to yours reaches a positive skew while the median stays at 68%. Move one of your counties back toward its real value, or press Start over, and then press Show me again.';return;}openEx();const s=V.slice();moved=R.M;
   ms.textContent='One answer close to yours. It keeps the counties you moved and changes '+R.M.map(i=>D[i][0]).join(', ')+' as little as it can while the median stays at 68%.';
   anim=true;tween(900,t=>{V=s.map((v,i)=>v+(R.T[i]-v)*t);draw();},()=>{V=R.T.slice();anim=false;keep=true;draw();});});
 lazy(box,build);
