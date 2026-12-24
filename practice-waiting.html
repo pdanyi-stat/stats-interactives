@@ -1361,7 +1361,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <!-- ============ 8 DUMMIES ============ -->
   <section class="part" id="s8" aria-labelledby="h8">
     <p class="kick">Step 8 (Module 11) <span class="lpmflag">Linear probability model</span></p>
-    <h2 id="h8">From community dummies to community, region and age together</h2>
+    <h2 id="h8">From community dummies to community, region, and age together</h2>
     <p class="lede">Community type has three categories, so it gets two dummies. The category left out is the reference, so the constant is its level and each coefficient is a gap from it. Then we add the South dummy and age, and each dummy shifts a line up or down, which gives six parallel lines, one for each combination of community type and region.</p>
     <a class="refresh" href="11-dummy-variables.html">Refresh: Module 11</a>
   </section>
@@ -1380,7 +1380,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <section class="rs-n card" style="margin-top:12px"><h3>Output</h3><pre class="stata" id="oR8"></pre></section>
   </figure>
   <figure class="rs-p">
-    <div class="fighead"><h2><span class="step">8b</span>Community, region and age together make parallel lines</h2></div>
+    <div class="fighead"><h2><span class="step">8b</span>Community, region, and age together make parallel lines</h2></div>
     <div class="ctlrow" style="margin-top:8px">
       <div class="ctl"><span class="lab" id="rl8b">Reference category</span><div class="seg" role="radiogroup" aria-labelledby="rl8b" id="ref8b"></div></div>
     </div>
@@ -1434,7 +1434,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   </div>
 
   <footer class="src"><details class="rvd srcdrawer"><summary>Sources and data</summary><div class="in">
-    Data: Pew Research Center, 2014 post-election survey, interviews conducted November 6–9, 2014 (2014ElectionSurvey_F26.sav). The page uses the 697 respondents who voted in person, on Election Day or early, and answered whether they had to wait in line (q9). People who voted by mail were not asked. The variables waited, minutes, community, south, female, early and age3 are recoded from q9, q10tot, usr, cregion, sex, q7 and age, and the course file includes them. Counts are unweighted, as in lab, so they describe these respondents rather than all 2014 voters, and the page treats them as a sample to practice inference. Step 3 draws voters at random with replacement. Confidence intervals use z, as in class. Models that include age drop the 11 voters whose age is unknown. Studies comparing linear and logistic regression find the two usually agree on the direction and significance of effects when the outcome's probabilities stay roughly between 20% and 80%, and agree less when the outcome is rare (Hellevik 2009; von Hippel 2017; Gomila 2021).<br><br>References: Hellevik, Ottar. 2009. “Linear versus Logistic Regression When the Dependent Variable Is a Dichotomy.” <i>Quality &amp; Quantity</i> 43 (1): 59–74. <a href="https://doi.org/10.1007/s11135-007-9077-3">doi.org/10.1007/s11135-007-9077-3</a>. von Hippel, Paul. 2017. “When Can You Fit a Linear Probability Model? More Often Than You Think.” <i>Statistical Horizons</i> (blog), March 8. <a href="https://statisticalhorizons.com/when-can-you-fit">statisticalhorizons.com/when-can-you-fit</a>. Gomila, Robin. 2021. “Logistic or Linear? Estimating Causal Effects of Experimental Treatments on Binary Outcomes Using Regression Analysis.” <i>Journal of Experimental Psychology: General</i> 150 (4): 700–709. <a href="https://doi.org/10.1037/xge0000920">doi.org/10.1037/xge0000920</a>.
+    Data: Pew Research Center, 2014 post-election survey, interviews conducted November 6–9, 2014 (2014ElectionSurvey_F26.sav). The page uses the 697 respondents who voted in person, on Election Day or early, and answered whether they had to wait in line (q9). People who voted by mail were not asked. The variables waited, minutes, community, south, female, early and age3 are recoded from q9, q10tot, usr, cregion, sex, q7, and age, and the course file includes them. Counts are unweighted, as in lab, so they describe these respondents rather than all 2014 voters, and the page treats them as a sample to practice inference. Step 3 draws voters at random with replacement. Confidence intervals use z, as in class. Models that include age drop the 11 voters whose age is unknown. Studies comparing linear and logistic regression find the two usually agree on the direction and significance of effects when the outcome's probabilities stay roughly between 20% and 80%, and agree less when the outcome is rare (Hellevik 2009; von Hippel 2017; Gomila 2021).<br><br>References: Hellevik, Ottar. 2009. “Linear versus Logistic Regression When the Dependent Variable Is a Dichotomy.” <i>Quality &amp; Quantity</i> 43 (1): 59–74. <a href="https://doi.org/10.1007/s11135-007-9077-3">doi.org/10.1007/s11135-007-9077-3</a>. von Hippel, Paul. 2017. “When Can You Fit a Linear Probability Model? More Often Than You Think.” <i>Statistical Horizons</i> (blog), March 8. <a href="https://statisticalhorizons.com/when-can-you-fit">statisticalhorizons.com/when-can-you-fit</a>. Gomila, Robin. 2021. “Logistic or Linear? Estimating Causal Effects of Experimental Treatments on Binary Outcomes Using Regression Analysis.” <i>Journal of Experimental Psychology: General</i> 150 (4): 700–709. <a href="https://doi.org/10.1037/xge0000920">doi.org/10.1037/xge0000920</a>.
   </div></details></footer>
 <nav class="pager" aria-label="Previous and next"><a href="practice-titanic.html"><span class="k">← Previous<br>Practice</span><span class="t">Who survived the Titanic?</span></a><a class="home" href="index.html">All modules</a><a class="nx" href="practice-services.html"><span class="k">Next<br>Practice →</span><span class="t">Who wants the government to do more?</span></a></nav>
 </main>
@@ -1755,7 +1755,7 @@ seg('#lv3',[[90,'90%'],[95,'95%'],[99,'99%']],st.lv3,v=>{st.lv3=+v;renderCI();})
 
 /* ============ 4 ASSOCIATE ============ */
 const IV4={
-  community:{lab:'Community type',lev:'nom',why:'Community type is <b>nominal</b> here (rural, suburban and urban are treated as types, not amounts), and waited is a yes/no category, so we use <b>lambda</b>.',vals:[[1,'Rural'],[2,'Suburban'],[3,'Urban']],get:i=>CM[i]},
+  community:{lab:'Community type',lev:'nom',why:'Community type is <b>nominal</b> here (rural, suburban, and urban are treated as types, not amounts), and waited is a yes/no category, so we use <b>lambda</b>.',vals:[[1,'Rural'],[2,'Suburban'],[3,'Urban']],get:i=>CM[i]},
   cregion:{lab:'Census region',lev:'nom',why:'Region is <b>nominal</b> (the four regions have no order), and waited is a yes/no category, so we use <b>lambda</b>.',vals:[[1,'Northeast'],[2,'Midwest'],[3,'South'],[4,'West']],get:i=>RG[i]},
   early:{lab:'Voted early or on Election Day',lev:'nom',why:'When someone voted is <b>nominal</b> here (early and Election Day are two kinds of voting), and waited is a yes/no category, so we use <b>lambda</b>.',vals:[[0,'Election Day'],[1,'Early']],get:i=>EA[i]},
   female:{lab:'Sex',lev:'nom',why:'Sex is <b>nominal</b> (male and female have no order), and waited is a yes/no category, so we use <b>lambda</b>.',vals:[[0,'Male'],[1,'Female']],get:i=>FE[i]},
@@ -2011,7 +2011,7 @@ function renderDum(){
   $('#terms8').innerHTML=term('P̂(waited)','v','ŷ · DV')+op('=')+term(sgn(f.b[0]),'d','β · south')+op('×')+term('south','v','0 or 1')+
     others.map((c,j)=>op(f.b[1+j]<0?'−':'+')+term(A2(f.b[1+j]),'d','β · '+CLN[c])+op('×')+term(CLN[c],'v','0 or 1')).join('')+
     op(bAge<0?'−':'+')+term(A2(bAge),'b1','β · per year')+op('×')+term('age','v','years')+op(f.b[K-1]<0?'−':'+')+term(A2(f.b[K-1]),'','constant');
-  const {svg,W,H}=frame($('#c8'),0.66,300,420,'Predicted probability of waiting by age, community type and region'), narrow=W<480, m={l:44,r:narrow?92:124,t:14,b:38};
+  const {svg,W,H}=frame($('#c8'),0.66,300,420,'Predicted probability of waiting by age, community type, and region'), narrow=W<480, m={l:44,r:narrow?92:124,t:14,b:38};
   const X0=15, X1=100, lo=-0.06,hi=1.06, xs=v=>m.l+(v-X0)/(X1-X0)*(W-m.l-m.r), yS=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
   yGrid(svg,W,m,yS,[0,.25,.5,.75,1],v=>(v*100)+'%');
   xTicks(svg,H,m,xs,[20,40,60,80,100],v=>v);

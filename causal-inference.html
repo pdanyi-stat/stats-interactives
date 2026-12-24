@@ -1181,7 +1181,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <!-- PART 1 -->
   <section class="part" id="p1"><p class="kick">Part 1</p><h2>The outcome we never see</h2>
-    <p class="lede">It is impossible to observe the same unit (a person, a county or a country) under two different conditions at the same point in time. A voter either gets a reminder in the mail before the election or does not, and once the election is over we see only the world that actually happened. The outcome in the other world, which we call the counterfactual, stays hidden for good.</p></section>
+    <p class="lede">It is impossible to observe the same unit (a person, a county, or a country) under two different conditions at the same point in time. A voter either gets a reminder in the mail before the election or does not, and once the election is over we see only the world that actually happened. The outcome in the other world, which we call the counterfactual, stays hidden for good.</p></section>
 
   <section class="rs-p dcard" id="doors">
     <h3>Open one door</h3>
@@ -1544,7 +1544,7 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   const draw = () => {
     $('.rr', sv).innerHTML = RAT_WILD.map((w, i) => `<g transform="translate(${SL[i][0] + 4} ${SL[i][1]}) scale(.84)">${rat(0, 0, ratAt(w, f))}</g>`).join('');
     $('.rl', sv).textContent = gen === 0 ? 'rats as they come' : gen < G ? 'growing more alike' : caged ? 'an inbred strain, raised alike' : 'an inbred strain';
-    sv.setAttribute('aria-label', gen === 0 ? 'Six rats that differ in coat, size, ears and tails' : gen < G ? 'Six rats growing more alike' : 'Six nearly identical white rats' + (caged ? ' in identical cages' : ''));
+    sv.setAttribute('aria-label', gen === 0 ? 'Six rats that differ in coat, size, ears, and tails' : gen < G ? 'Six rats growing more alike' : 'Six nearly identical white rats' + (caged ? ' in identical cages' : ''));
   };
   const say_ = () => {
     const el = $('#rtSay');
@@ -1660,7 +1660,7 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
     });
     const say_ = $('#tnSay');
     if (t < .15) say(say_, '<p>At birth, identical twins match on their genes and on almost everything else, which is as close to unit homogeneity as people get.</p>');
-    else if (t < .85) say(say_, '<p>As the twins grow up, their friends, schools and choices pull them in different directions, <b>even though their genes never change</b>.</p>');
+    else if (t < .85) say(say_, '<p>As the twins grow up, their friends, schools, and choices pull them in different directions, <b>even though their genes never change</b>.</p>');
     else say(say_, '<p>By adulthood the twins still share their genes, but their lives have drifted apart on everything else. <b>Even twins only come close to unit homogeneity</b>, and the gap grows with every year they live.</p>');
   };
   inp.addEventListener('input', draw);
@@ -1705,7 +1705,7 @@ const ratAt = (w, f) => ({ coat: mix(w.coat, RAT_LAB.coat, f), head: mix(w.coat,
   const tEl = $('#twT'); if (!tEl || typeof CTY === 'undefined') return;
   const TR = ['Population', 'Median household income', 'Adults with a college degree', 'Median age', 'Trump share of the 2024 vote'];
   const ENDS = [['smallest', 'largest'], ['lowest', 'highest'], ['fewest', 'most'], ['youngest', 'oldest'], ['lowest', 'highest']];
-  const UNK = ['Its local history', 'Its churches, unions and clubs', 'How its election office runs'];
+  const UNK = ['Its local history', 'Its churches, unions, and clubs', 'How its election office runs'];
   const lab = r => `${r[0]}, ${r[1]}`;
   const gapWord = d => d <= 4 ? 'close' : d <= 12 ? 'apart' : 'far apart';
   // build the tracks once so the marks can glide

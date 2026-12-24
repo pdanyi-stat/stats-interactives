@@ -1875,7 +1875,7 @@ const POPS = {
   dem:   {key:'dem', var:'biden_pct', title:'Biden vote share, 2020', unit:'%', lo:0, hi:100, w:2.5, floor:true,
           tick:v=>v+'%', val:v=>v.toFixed(1)+'%', mean:v=>v.toFixed(1)+'%', dec:2,
           sub:'Biden’s percentage of all presidential votes cast in each county.', fsd:v=>v.toFixed(1),
-          note:'The distribution is <b>right-skewed</b>. Most counties are small, rural and lopsidedly Republican, and a long tail of urban counties runs to the right.'},
+          note:'The distribution is <b>right-skewed</b>. Most counties are small, rural, and lopsidedly Republican, and a long tail of urban counties runs to the right.'},
   swing: {key:'swing', var:'swing', title:'Swing to Democrats, 2016→2020', unit:' pts', lo:-28, hi:14, w:1, floor:false,
           tick:v=>(v>0?'+':'')+v, val:v=>(v>0?'+':'')+v.toFixed(1), mean:v=>(v>0?'+':'')+v.toFixed(2)+' pts', dec:2,
           sub:'This is the 2020 Biden share minus the 2016 Clinton share, and it is measured in percentage points.', fsd:v=>v.toFixed(1),
