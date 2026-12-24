@@ -2578,7 +2578,9 @@ function build(){
   const old=mk('line',{stroke:css('--muted'),'stroke-width':2,'stroke-dasharray':'6 5',opacity:oldOn?1:0,x1:sx(XL),x2:sx(XH),y1:sy(F0.a+F0.b*XL),y2:sy(F0.a+F0.b*XH)},lg);
   const line=mk('line',{stroke:css('--s2'),'stroke-width':2.5},lg);
   const dg=mk('g',{},svg);
-  const C=P.map((p,i)=>{const c=mk('circle',{r:6,fill:css('--s1'),stroke:css('--surface'),'stroke-width':1.5,tabindex:-1,'aria-label':L[i]},dg);return c;});
+  const C=P.map((p,i)=>{const c=mk('circle',{r:6,fill:css('--s1'),stroke:css('--surface'),'stroke-width':1.5,tabindex:0,role:'button','aria-label':L[i]+'. Use the arrow keys to move it.'},dg);
+    c.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];if(!d||anim)return;e.preventDefault();grab(i);set(i,P[i].x+d[0],P[i].y+d[1]);});
+    c.addEventListener('focus',()=>info(i));return c;});
   const tag=mk('text',{'font-size':12.5,'font-weight':600,fill:css('--ink')},svg);
   G={svg,W,sx,sy,ix,iy,line,old,C,tag,m};
   drag(svg,{radius:26,busy:()=>anim,handles:()=>P.map(p=>[sx(p.x),sy(p.y)]),

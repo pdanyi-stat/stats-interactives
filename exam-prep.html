@@ -1356,7 +1356,7 @@ function build(c){
 function setCode(c,push){build(c);if(push)history.replaceState(null,'','#'+c);}
 function randomCode(ex){let c;do{c=CODES[Math.floor(Math.random()*CODES.length)];}while(c===ex&&CODES.length>1);return c;}
 $('#newS').addEventListener('click',()=>{setCode(randomCode(code),true);window.scrollTo({top:0});});
-$('#goCode').addEventListener('click',()=>{const c=$('#codeIn').value.trim().toUpperCase().replace(/\s+/g,'');if(CODES.includes(c)){setCode(c,true);$('#codeMsg').textContent='Loaded.';}else $('#codeMsg').textContent='That code isn\'t on the list. Codes look like PX-07.';});
+$('#goCode').addEventListener('click',()=>{const c=$('#codeIn').value.trim().toUpperCase().replace(/\s+/g,'');if(CODES.includes(c)){setCode(c,true);$('#codeMsg').textContent='Loaded.';}else $('#codeMsg').textContent=c?'That code isn\'t on the list. Codes look like PX-07.':'Type a code first. Codes look like PX-07.';});
 $('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#goCode').click();});
 function helpSync(){const ex=$('#hExam').checked;['#hSteps','#hCodes'].forEach(id=>{$(id).disabled=ex;$(id).closest('label').classList.toggle('off',ex);});
   document.body.classList.toggle('nosteps',ex||!$('#hSteps').checked);document.body.classList.toggle('nocodes',ex||!$('#hCodes').checked);}
