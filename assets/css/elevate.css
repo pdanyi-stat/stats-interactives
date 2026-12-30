@@ -132,6 +132,6 @@ html.rs.rs .rs-t{--rs-teal-ink:#6FCFCB;--rs-plum:#C58ABB;--rs-mustard-ink:#D9B24
   --s1:var(--rs-teal);--s1-line:var(--rs-teal);--s1-ink:var(--rs-teal-ink);--s2:var(--rs-plum);--s2-ink:var(--rs-plum);--rs-on-s1:#0B0D10;--rs-on-s2:#0B0D10;
   --rs-c3:var(--rs-mustard);--rs-c3-ink:var(--rs-mustard-ink);--rs-c4:var(--rs-charcoal);
   --miss:var(--s2);--miss-ink:var(--s2-ink);--dev:var(--s2);--dev-ink:var(--s2-ink);
-  --pz-a:var(--rs-c3);--pz-aink:var(--rs-c3-ink);--pz-abg:color-mix(in srgb,var(--rs-c3) 16%,transparent);--pz-ok:#8fd08a}
+  --pz-a:var(--rs-c3);--pz-aink:var(--rs-c3-ink);--pz-abg:color-mix(in srgb,var(--rs-c3) 16%,transparent);--pz-ok:#8fd08a;--amber:#D9A53A;--amber-ink:#F2D9A0}
 html.rs.rs[data-cb="1"] .rs-t{--s1:var(--rs-navy);--s1-line:var(--rs-navy);--s1-ink:var(--rs-navy);--s2:var(--rs-mustard);--s2-ink:var(--rs-mustard-ink);
   --rs-c3:var(--rs-sky);--rs-c3-ink:var(--rs-sky-ink);--rs-c4:var(--rs-rust)}
