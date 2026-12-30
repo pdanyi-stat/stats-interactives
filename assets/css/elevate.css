@@ -124,14 +124,3 @@ body:not(.formulas-open) aside.drawer{box-shadow:none}
 /* ===== 12. each part opens with a short bar in the page's book colour, cut like the panels ===== */
 html.rs section.part > p.kick::before{content:"";display:block;width:34px;height:4px;margin:0 0 10px;background:var(--rs-kick);
   clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
-
-/* ===== 13. a Try this box is dark in both themes, so the data colours inside it are the dark-page ones =====
-   Before this, a puzzle's axis numbers, fitted line and "Goal met" line were drawn in the light page's dark inks
-   on the dark box, at a contrast near 1.1 to 1. assets/js/pzlib.js now reads its colours from the box. */
-html.rs.rs .rs-t{--rs-teal-ink:#6FCFCB;--rs-plum:#C58ABB;--rs-mustard-ink:#D9B24A;--rs-charcoal:#A9B0B8;--rs-navy:#7C9BE0;--rs-sky-ink:#8CC6E8;--rs-rust:#C8794A;
-  --s1:var(--rs-teal);--s1-line:var(--rs-teal);--s1-ink:var(--rs-teal-ink);--s2:var(--rs-plum);--s2-ink:var(--rs-plum);--rs-on-s1:#0B0D10;--rs-on-s2:#0B0D10;
-  --rs-c3:var(--rs-mustard);--rs-c3-ink:var(--rs-mustard-ink);--rs-c4:var(--rs-charcoal);
-  --miss:var(--s2);--miss-ink:var(--s2-ink);--dev:var(--s2);--dev-ink:var(--s2-ink);
-  --pz-a:var(--rs-c3);--pz-aink:var(--rs-c3-ink);--pz-abg:color-mix(in srgb,var(--rs-c3) 16%,transparent);--pz-ok:#8fd08a;--amber:#D9A53A;--amber-ink:#F2D9A0}
-html.rs.rs[data-cb="1"] .rs-t{--s1:var(--rs-navy);--s1-line:var(--rs-navy);--s1-ink:var(--rs-navy);--s2:var(--rs-mustard);--s2-ink:var(--rs-mustard-ink);
-  --rs-c3:var(--rs-sky);--rs-c3-ink:var(--rs-sky-ink);--rs-c4:var(--rs-rust)}
