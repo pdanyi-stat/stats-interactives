@@ -73,23 +73,73 @@ function lensable(svg,n){
  svg.addEventListener('touchmove',e=>{if(held&&e.cancelable)e.preventDefault()},{passive:false});
  svg.addEventListener('contextmenu',e=>{if(held)e.preventDefault()});
 }
+/* The big clouds run to 5,450 dots, far too many to copy or redraw as shapes under a moving finger. So any look shared by
+   40 or more dots becomes one small stamp, and the lens stamps only the dots that are under it onto a canvas. Lines, labels
+   and lone markers stay a real copy of the chart, in two layers, so what was behind the dots stays behind them. */
+let cv,g,cloud,lastE;const LOTS=40;
+const rgb=c=>{g.fillStyle='#000';g.fillStyle=c;const f=g.fillStyle;if(f[0]==='#')return [1,3,5].map(i=>parseInt(f.slice(i,i+2),16)).concat(1);const n=f.match(/[\d.]+/g).map(Number);return n.length>3?n:n.concat(1)};
+const toward=(c,p,w)=>'rgb('+c.slice(0,3).map(v=>Math.round(v*p+w*(1-p))).join(',')+')';
+function stamp(el,scale,dpr){
+ const s=getComputedStyle(el),r=+el.getAttribute('r')*scale,line=s.stroke==='none'?0:parseFloat(s.strokeWidth)*scale,half=r+line/2+1;
+ const k=document.createElement('canvas');k.width=k.height=Math.ceil(half*2*dpr);const q=k.getContext('2d');q.scale(dpr,dpr);
+ let o=+s.opacity;for(let n=el.parentNode;n&&n.tagName!=='svg';n=n.parentNode)o*=+getComputedStyle(n).opacity;
+ q.beginPath();q.arc(half,half,Math.max(.1,r),0,7);
+ if(el.dataset.gl==='dot'){const c=rgb(s.getPropertyValue('--gc').trim()),d=q.createRadialGradient(half-r*.28,half-r*.4,0,half-r*.28,half-r*.4,r*1.5);
+  d.addColorStop(0,toward(c,.52,255));d.addColorStop(.45,toward(c,1,0));d.addColorStop(1,toward(c,.84,0));q.fillStyle=d}else q.fillStyle=s.fill;
+ q.globalAlpha=o*s.fillOpacity;if(s.fill!=='none')q.fill();
+ if(line){q.globalAlpha=o*s.strokeOpacity;q.lineWidth=line;q.strokeStyle=s.stroke;q.stroke()}
+ return {k,half,off:s.display==='none'||s.visibility==='hidden'||!o};
+}
+function gather(svg,dpr){
+ const looks=new Map(),mats=new Map();
+ for(const c of svg.getElementsByTagName('circle')){
+  const p=c.parentNode;let m=mats.get(p);if(!m){m=p.getScreenCTM();mats.set(p,m);m.n=mats.size}
+  const key=[m.n,c.getAttribute('r'),c.getAttribute('fill'),c.getAttribute('fill-opacity'),c.getAttribute('opacity'),c.getAttribute('stroke'),c.getAttribute('stroke-width'),c.getAttribute('class'),c.getAttribute('style'),c.getAttribute('transform')].join('|');
+  let l=looks.get(key);if(!l)looks.set(key,l={m,at:[],els:[],own:c.hasAttribute('transform')});l.els.push(c);
+ }
+ const taken=new Set(),order=[];let i=0;
+ for(const l of looks.values()){l.i=i++;if(l.els.length<LOTS||l.own)continue;l.s=stamp(l.els[0],Math.hypot(l.m.a,l.m.b)*Z,dpr)}
+ for(const l of looks.values())if(l.s)for(const c of l.els)taken.add(c);
+ const look=new Map();for(const l of looks.values())if(l.s)for(const c of l.els)look.set(c,l);
+ /* page order, so a group drawn on top stays on top */
+ for(const c of svg.getElementsByTagName('circle')){const l=look.get(c);if(!l||l.s.off)continue;const x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),m=l.m;order.push((m.a*x+m.c*y+m.e-box.left)*Z,(m.b*x+m.d*y+m.f-box.top)*Z,l.i)}
+ const st=[];for(const l of looks.values())st[l.i]=l.s;
+ return {pts:new Float32Array(order),st,taken};
+}
+/* a copy of the chart without the stamped dots */
+function layer(svg,taken,keep){
+ const copy=(n)=>{const c=n.cloneNode(false);if(c.nodeType===1){c.removeAttribute('id');for(const k of n.childNodes)if(!taken.has(k))c.appendChild(copy(k))}return c};
+ const c=svg.cloneNode(false);c.removeAttribute('id');c.removeAttribute('data-lens');
+ [...svg.childNodes].forEach((k,i)=>{if(!taken.has(k)&&keep(i))c.appendChild(copy(k))});
+ c.setAttribute('viewBox',svg.getAttribute('viewBox')||'0 0 '+box.width+' '+box.height);
+ const d=document.createElement('div');d.className=(svg.parentElement.getAttribute('class')||'')+' gl-layer';d.style.cssText='margin:0;padding:0;border:0;max-width:none;width:'+box.width*Z+'px;height:'+box.height*Z+'px';d.appendChild(c);return d;
+}
 function show(svg,e){
- if(!lens){lens=document.createElement('div');lens.className='gl-lens';lens.setAttribute('aria-hidden','true');inner=document.createElement('div');lens.appendChild(inner);document.body.appendChild(lens)}
- const c=svg.cloneNode(true);c.removeAttribute('id');c.removeAttribute('data-lens');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
- /* the copy keeps the look it had inside its panel */
- inner.className=svg.parentElement.className;inner.style.cssText='margin:0;padding:0;border:0;max-width:none';
- from=svg;box=svg.getBoundingClientRect();inner.style.width=box.width*Z+'px';inner.style.height=box.height*Z+'px';
- c.setAttribute('viewBox',svg.getAttribute('viewBox')||'0 0 '+box.width+' '+box.height);inner.replaceChildren(c);
+ const dpr=Math.min(2,devicePixelRatio||1);
+ if(!lens){lens=document.createElement('div');lens.className='gl-lens';lens.setAttribute('aria-hidden','true');cv=document.createElement('canvas');cv.width=cv.height=R*2*dpr;g=cv.getContext('2d');document.body.appendChild(lens)}
+ from=svg;box=svg.getBoundingClientRect();
+ /* while the lens is up the chart gets a layer of its own, so moving the lens doesn't repaint every dot under it */
+ svg.style.willChange='transform';
+ cloud=gather(svg,dpr);cloud.dpr=dpr;
+ let first=-1;[...svg.childNodes].some((k,i)=>{const c=k.tagName==='circle'?k:k.querySelector&&[...k.getElementsByTagName('circle')].find(c=>cloud.taken.has(c));if(c&&cloud.taken.has(c)){first=i;return true}});
+ inner=[layer(svg,cloud.taken,i=>i<first),layer(svg,cloud.taken,i=>i>=first)];
+ lens.replaceChildren(inner[0],cv,inner[1]);
  move(e);lens.classList.add('on');
 }
-function move(e){
- if(!from)return;box=from.getBoundingClientRect();
- const x=Math.max(0,Math.min(box.width,e.clientX-box.left)),y=Math.max(0,Math.min(box.height,e.clientY-box.top));
- inner.style.transform='translate('+(R-x*Z)+'px,'+(R-y*Z)+'px)';
- const up=e.pointerType==='mouse'?0:92;
+/* at most one redraw per frame, however fast the finger reports */
+let raf=0;
+function move(e){lastE={x:e.clientX,y:e.clientY,t:e.pointerType};if(!raf)raf=requestAnimationFrame(draw)}
+function draw(){
+ raf=0;if(!from)return;
+ const x=Math.max(0,Math.min(box.width,lastE.x-box.left)),y=Math.max(0,Math.min(box.height,lastE.y-box.top)),X=x*Z-R,Y=y*Z-R;
+ for(const d of inner)d.style.transform='translate('+-X+'px,'+-Y+'px)';
+ g.setTransform(cloud.dpr,0,0,cloud.dpr,0,0);g.clearRect(0,0,R*2,R*2);
+ const p=cloud.pts,far=R*2;
+ for(let i=0;i<p.length;i+=3){const s=cloud.st[p[i+2]],h=s.half,a=p[i]-X,b=p[i+1]-Y;if(a<-h||b<-h||a>far+h||b>far+h)continue;g.drawImage(s.k,a-h,b-h,h*2,h*2)}
+ const up=lastE.t==='mouse'?0:92;
  lens.style.transform='translate('+Math.max(R+4,Math.min(innerWidth-R-4,box.left+x))+'px,'+Math.max(R+4,box.top+y-up)+'px)';
 }
-function hide(){if(lens)lens.classList.remove('on');from=null}
+function hide(){if(lens)lens.classList.remove('on');if(from)from.style.willChange='';from=null}
 addEventListener('scroll',()=>{if(from)hide()},{passive:true,capture:true});
 
 /* ---- when a chart is drawn or a mark changes color ---- */
