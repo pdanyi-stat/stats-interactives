@@ -1,0 +1,35 @@
+/* Subtle glass on the charts, 30 December 2026.
+   assets/js/glass.js finds the bars, dots and shaded bands, gives each a data-gl mark and the
+   gradient made from its own color (--gf) plus that color itself (--gc). Everything about how
+   glass looks is here. Positions and sizes are never changed.
+     bar    88% solid, a strip of light on the left, a thin border in a darker shade of its color
+     dot    a little light at the upper left, with the site's ring in the panel color kept
+     shade  the band around a mean, drawn as a tinted pane
+   Charts that copy the look of SPSS output (.ovb) and the simulation boards are left out. */
+svg [data-gl="bar"],.chart .bar[data-gl="bar"]{fill:var(--gf)!important;fill-opacity:var(--ga,.88)}
+svg [data-gl="bar"][data-rim]{stroke:color-mix(in srgb,var(--gc) 64%,#000);stroke-width:1px;vector-effect:non-scaling-stroke}
+svg [data-gl="dot"]{fill:var(--gf)!important}
+svg .shade[data-gl="shade"],.chart .shade[data-gl="shade"]{fill:var(--gf)!important;opacity:1}
+svg .bar.tap[data-gl="bar"]:hover,.chart .bar.tap[data-gl="bar"]:hover{fill:var(--ink-2)!important}
+svg [data-gl="bar"][data-lift]{filter:drop-shadow(0 2px 2px rgba(22,25,28,.24))}
+svg [data-gl="dot"][data-lift]{filter:drop-shadow(0 1px 1.2px rgba(22,25,28,.26))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) svg [data-gl="bar"][data-rim]{stroke:color-mix(in srgb,var(--gc) 66%,#fff)}
+}
+:root[data-theme="dark"] svg [data-gl="bar"][data-rim]{stroke:color-mix(in srgb,var(--gc) 66%,#fff)}
+#gl-defs{position:absolute!important;display:block!important;width:0!important;height:0!important;overflow:hidden}
+
+/* The magnifying lens, for crowded scatterplots where nothing is dragged. It is only there while it is held. */
+svg[data-lens]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:zoom-in}
+.gl-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+html.presenting .gl-hint{display:none}
+.gl-lens{position:fixed;left:0;top:0;z-index:2147483000;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;overflow:hidden;
+  pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;background:var(--surface,#fff);
+  box-shadow:0 0 0 1px rgba(22,25,28,.3),0 12px 26px rgba(22,25,28,.32)}
+.gl-lens.on{opacity:1;visibility:visible;transition:opacity .1s}
+.gl-lens>div{position:absolute;left:0;top:0}
+.gl-lens svg{display:block;max-width:none!important;width:100%!important;height:100%!important;overflow:visible}
+.gl-lens::after{content:"";position:absolute;inset:0;border-radius:50%;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 10px 16px -9px rgba(255,255,255,.6),inset 0 -10px 16px -10px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:reduce){.gl-lens,.gl-lens.on{transition:none}}
+@media print{.gl-hint,.gl-lens{display:none}}
