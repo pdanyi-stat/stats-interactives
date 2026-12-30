@@ -39,12 +39,9 @@ html.rs .topnav.rv :is(.pill,.pv-top):hover{background:var(--rs-btn)!important}
 html.rs :is(.rs-p),html.rs :is(.rs-t){position:relative;isolation:isolate;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:var(--rs-pad)!important}
 html.rs :is(.rs-p)::before,html.rs :is(.rs-t)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rs-edge);clip-path:var(--rs-chamfer);pointer-events:none}
 html.rs :is(.rs-p)::after,html.rs :is(.rs-t)::after{content:"";position:absolute;inset:1px;z-index:-1;background:var(--rs-panel);clip-path:var(--rs-chamfer-in);pointer-events:none}
-/* Try this: the page's book color, dark shade, white text. What sits inside reads as it would in dark mode. */
-html.rs :is(.rs-t)::before,html.rs :is(.rs-t)::after{background:var(--rs-try)}
-html.rs :is(.rs-t){color:#fff;--ink:#FFFFFF;--ink-2:#E9EDF0;--muted:#D3DAE0;--accent:#CFE4FF;--accent-ink:#CFE4FF;--line:rgba(255,255,255,.28);--grid:rgba(255,255,255,.16);--axis:rgba(255,255,255,.45);
-  --surface:color-mix(in srgb,var(--rs-try) 80%,#000);--rs-panel:transparent;--rs-msg:rgba(255,255,255,.1);--rs-btn:rgba(255,255,255,.12);--rs-edge:rgba(255,255,255,.4);--code-bg:rgba(255,255,255,.12)}
-html.rs :is(.rs-t) :is(h2,h3,h4,li,p,summary,strong,b,label,span:not(.tag)){color:inherit}
-html.rs :is(.rs-t) :is(a,button.linkish){color:#fff!important}
+/* Try this: the same panel as everything else, light or dark with the page, trimmed in the page's book color (Paul, 30 December 2026). */
+html.rs :is(.rs-t)::before{background:var(--rs-kick)}
+html.rs :is(.rs-t)::after{inset:2px;background:var(--rs-panel)}
 html.rs :is(p.kicker,p.kick,p.kick span:not(.lpmflag)){color:var(--rs-kick)!important}
 html.rs footer.src a{color:var(--rs-srclink)}
 /* case selection's design tags keep white text on their own blue and purple */

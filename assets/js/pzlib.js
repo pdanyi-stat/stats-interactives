@@ -2,7 +2,8 @@
 window.PZ=window.PZ||(()=>{
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* A puzzle sits in a Try this box, which is dark in both themes, so colours are read from the box and not from the page. */
+const css=n=>getComputedStyle(document.querySelector('.rs-t .pzchart')||document.documentElement).getPropertyValue(n).trim();
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mk(t,a,par,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e;}
