@@ -1009,7 +1009,7 @@ menu:{underAnalyze:'Frequencies are under Analyze.',sub:'Descriptive Statistics'
  item:'Frequencies...',
  itemWrong:{"Descriptives...":OPT.descMsg||"Descriptives gives the mean and SD, but not the median, the mode or a frequency table. Frequencies gives all of them.","Explore...":"Explore summarizes a variable within groups. Frequencies is the simpler tool for one variable.","Crosstabs...":"Crosstabs puts two variables together. Here we describe one variable at a time."},
  itemWrongDefault:'That one makes plots or ratios. Frequencies describes one variable at a time.',
- right:'Right menu. Move '+OPT.task.vars.join(' and ')+' into Variable(s): select a variable and press the arrow, double-click it, or drag it into the box.'},
+ right:'That is the right menu. Move '+OPT.task.vars.join(' and ')+' into Variable(s): select a variable and press the arrow, double-click it, or drag it into the box.'},
 dialog:{title:'Frequencies',
  init:()=>({st:new Set(),chart:'none',tables:true}),
  auto:()=>'v',
@@ -1028,7 +1028,7 @@ dialog:{title:'Frequencies',
    api.modal({title:'Frequencies: Charts',back:'skfc',top:20,
     body:'<div class="skchk"><b>Chart Type</b>'+rb('none','None')+rb('bar','Bar charts')+rb('pie','Pie charts')+rb('hist','Histograms')+'</div>',
     save:()=>{const r=api.$('skr').querySelector('input[name=skfch]:checked');x.chart=r?r.value:'none';return null},
-    after:()=>x.chart==='pie'?(x.chart='none',['Pie charts make categories hard to compare, so the course uses bar charts. Press Charts again and choose Bar charts.','bad']):[x.chart==='none'?'No chart. '+(OPT.task.chart?'This task asks for one, so press Charts again.':'That is fine for this task.'):(x.chart==='bar'?'Bar charts':'Histograms')+' it is. Press OK when the statistics are set.',x.chart==='none'&&OPT.task.chart?'bad':'ok']})}},
+    after:()=>x.chart==='pie'?(x.chart='none',['Pie charts make categories hard to compare, so the course uses bar charts. Press Charts again and choose Bar charts.','bad']):[x.chart==='none'?'You chose no chart. '+(OPT.task.chart?'This task asks for one, so press Charts again.':'That is fine for this task.'):(x.chart==='bar'?'Bar charts':'Histograms')+' it is. Press OK when the statistics are set.',x.chart==='none'&&OPT.task.chart?'bad':'ok']})}},
   {id:'skff',label:'Format...',open:(S,api)=>api.fb('Format sets the order of the frequency table. The default, ascending values, is right here.','bad')},
   {id:'skfy',label:'Style...',open:(S,api)=>api.fb('Style changes how cells are shaded in the output. This task does not need it.','bad')},
   {id:'skfb2',label:'Bootstrap...',open:(S,api)=>api.fb('Bootstrap resamples the data for confidence intervals. This task does not need it.','bad')}],
@@ -1625,7 +1625,7 @@ $('skReset').addEventListener('click',()=>{if(anim)return;keep=false;note='';V=D
 $('skShow').addEventListener('click',()=>{if(anim)return;const e=ev(),ms=$('skMsg');
   if(e.okA&&e.okB){ms.textContent='Your version already works, so nothing moves. Read what just happened below.';openEx();return;}
   const R=near();if(!R){ms.textContent='No answer close to yours reaches a positive skew while the median stays at 68%. Move one of your counties back toward its real value, or press Start over, and then press Show me again.';return;}openEx();const s=V.slice();moved=R.M;
-  ms.textContent='One answer close to yours. It keeps the counties you moved and changes '+R.M.map(i=>D[i][0]).join(', ')+' as little as it can while the median stays at 68%.';
+  ms.textContent='Here is one answer close to yours. It keeps the counties you moved and changes '+R.M.map(i=>D[i][0]).join(', ')+' as little as it can while the median stays at 68%.';
   anim=true;tween(900,t=>{V=s.map((v,i)=>v+(R.T[i]-v)*t);draw();},()=>{V=R.T.slice();anim=false;keep=true;draw();});});
 lazy(box,build);
 })();

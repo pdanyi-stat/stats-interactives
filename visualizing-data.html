@@ -1764,7 +1764,7 @@ $('axOrig').addEventListener('click',()=>setOrig(!origOn));
 $('axReset').addEventListener('click',()=>{if(anim)return;keep=false;A={...A0};setOrig(false);$('axMsg').textContent='';draw();});
 $('axShow').addEventListener('click',()=>{if(anim)return;const e=ev(),ms=$('axMsg');
   if(e.okA&&e.okB){ms.textContent='Your version already works, so nothing changes. Read what just happened below.';openEx();return;}
-  const T=near();if(!T)return;openEx();ms.textContent='One answer close to yours. '+(T.x0===Math.round(A.x0)?'It keeps your X axis and moves the Y limits as little as it can.':'It moves the X axis back to '+T.x0+' and trims the Y axis as little as it can.');
+  const T=near();if(!T)return;openEx();ms.textContent='Here is one answer close to yours. '+(T.x0===Math.round(A.x0)?'It keeps your X axis and moves the Y limits as little as it can.':'It moves the X axis back to '+T.x0+' and trims the Y axis as little as it can.');
   const s={...A};anim=true;tween(900,t=>{A={lo:s.lo+(T.lo-s.lo)*t,hi:s.hi+(T.hi-s.hi)*t,x0:s.x0+(T.x0-s.x0)*t};draw();},()=>{A={...T};anim=false;keep=true;draw();});});
 lazy(box,()=>{built=true;draw();});
 })();

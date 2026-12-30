@@ -2541,7 +2541,7 @@ $('csReset').addEventListener('click',()=>{if(anim)return;keep=false;pick=[];set
 $('csShow').addEventListener('click',()=>{if(anim)return;const e=ev(),ms=$('csMsg');
   if(e.okA&&e.okB){ms.textContent='Your design already works, so nothing changes. Read what just happened below.';openEx();return;}
   const B=near();if(!B)return;openEx();const kept=B.T.filter(i=>pick.includes(i));
-  ms.textContent='One answer close to yours. It keeps '+(kept.length?kept.map(i=>C[i].n).join(' and '):'none of your picks')+' and fills the rest with states that match on every control.';
+  ms.textContent='Here is one answer close to yours. It keeps '+(kept.length?kept.map(i=>C[i].n).join(' and '):'none of your picks')+' and fills the rest with states that match on every control.';
   keep=true;pick=B.T.filter(i=>pick.includes(i)).concat(B.T.filter(i=>!pick.includes(i)));draw();});
 box.addEventListener('toggle',()=>{if(box.open&&!built)build();});
 })();

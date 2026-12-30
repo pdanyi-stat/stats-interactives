@@ -783,7 +783,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
       <li>Hypotheses come in a pair: a research hypothesis (H₁) and a null hypothesis (H₀).</li>
       <li>The null hypothesis always states that there is no relationship between the two things.</li>
     </ul>
-    <p class="p"><b>An example.</b> Some countries choose their leaders through millions of voters, while others use a small circle of generals or party officials. Bueno de Mesquita and his co-authors argue that leaders chosen by a large group can't afford to buy off everyone they need, so they provide public goods instead, while leaders chosen by a small group can keep power by rewarding a few insiders (Bueno de Mesquita et al. 2003). That argument becomes a pair of hypotheses:</p>
+    <p class="p">Hypotheses are about connecting two things and explaining how and why they are connected, even though on paper they often say only that they are connected.</p>
+    <p class="p"><b>Here is an example.</b> Some countries choose their leaders through millions of voters, while others use a small circle of generals or party officials. Bueno de Mesquita and his co-authors argue that leaders chosen by a large group can't afford to buy off everyone they need, so they provide public goods instead, while leaders chosen by a small group can keep power by rewarding a few insiders (Bueno de Mesquita et al. 2003). That argument becomes a pair of hypotheses:</p>
     <p class="hyp">H₁: The larger the number of people selecting a leader in a political system, the less likely that system is to display corruption.</p>
     <p class="hyp">H₀: There is no relationship between the number of people selecting a leader and corruption.</p>
     <div class="rs-n act bh" id="bh"><p class="kick">Try it: build a hypothesis</p>
@@ -801,7 +802,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="part" id="sec-which-one-is-the-independent"><p class="kick">Part 2</p><h2>Which one is the independent variable?</h2></section>
   <section class="rs-p dcard" id="iv">
-    <p class="p">The independent variable (IV, or X) is the one we think does the causing. The dependent variable (DV, or Y) is the outcome. To tell them apart, ask which one could change the other. A cause has to come first in time, so something that happens later can't change something that was already set.</p>
+    <p class="p">The value of the dependent variable (DV, or Y) depends upon the value of the independent variable (IV, or X), which does not depend upon anything. Put another way, independent variables are causes and dependent variables are effects. To tell them apart, ask which one could change the other. A cause has to come first in time, so something that happens later can't change something that was already set.</p>
     <p class="p">Sometimes the order isn't obvious, and either variable could plausibly affect the other. In that case researchers have to argue for an order, and readers can disagree.</p>
 
     <div class="rs-n ord" id="ord">
@@ -841,7 +842,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 
   <section class="part" id="sec-from-an-idea-to-a-measure"><p class="kick">Part 4</p><h2>From an idea to a measure</h2></section>
   <section class="rs-p dcard" id="cm">
-    <p class="p">Theories are about concepts, like the capacity to mobilize or partisanship, but data hold numbers. Getting from one to the other takes two steps. We first pick a variable that stands for the concept, and then a measure, which is the exact way that variable is recorded. Every measure captures part of the concept and misses part of it, so it's worth saying what it misses.</p>
+    <p class="p">Theories are about concepts, like the capacity to mobilize or partisanship, but data hold numbers. Getting from one to the other takes two steps. We first pick a variable that stands for the concept, and then a measure, which is the exact way that variable is recorded. Every measure captures part of the concept and misses part of it, so it's worth saying what it misses. What a measure usually leaves out is the granular, lived experience, the history, and much of the nuance of individual cases. What we gain is a focus on the elements that matter, which means we have to choose what matters when we move from a concept to a measure.</p>
     <div class="rs-n act" id="cmAct"><p class="kick">Try it: climb from concept to measure</p>
       <div class="chips" id="cmPick" role="radiogroup" aria-label="Example"></div>
       <ol class="ladder" id="cmL"></ol>
@@ -1002,7 +1003,7 @@ function bhRender(){const U=BU[BH.u],X=U.v[BH.x],Y=U.v[BH.y],same=BH.x===BH.y;
   else{
     if(X.t>Y.t) F.push(['',`<b>The cause comes after the outcome.</b> ${cap(X.n)} is measured later than ${Y.n}, so it can't have caused it. Swap X and Y, or pick a different pair.`]);
     else if(X.t===Y.t) F.push(['note',`<b>Time order doesn't settle this one.</b> ${cap(X.n)} and ${Y.n} are measured at about the same time, so either could be the cause. You'd need to argue for this order, and readers could disagree.`]);
-    if(BH.d==='none') F.push(['note','<b>No direction stated.</b> That is allowed, but if your theory predicts which way the relationship runs, say so.']);
+    if(BH.d==='none') F.push(['note','<b>This hypothesis states no direction.</b> That is allowed, but if your theory predicts which way the relationship runs, say so.']);
     if(!F.some(f=>f[0]==='')) F.push(['ok',`<b>This pair works.</b> Both variables describe the same unit, ${U.unit}, X comes first in time, and the null says there is no relationship.`]);
   }
   $('bhFlags').innerHTML=F.map(([c,s])=>`<p class="flag ${c}">${s}</p>`).join('');
