@@ -753,5 +753,41 @@
   "pages": [
    "11-dummy-variables.html"
   ]
+ },
+ {
+  "id": "V051",
+  "old": "<p class=\"lede\">I've developed interactive modules",
+  "new": "<p class=\"lede\">Statistics is one way to quantify the social and political world. It reduces a lot of detailed things about what happens down to countable measures, so that we can make careful and rigorous comparisons. I've developed interactive modules",
+  "why": "Plaulu's spoken answer from the 2026-12-24 interview, tightened",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "V052",
+  "old": "The independent variable (IV, or X) is the one we think does the causing. The dependent variable (DV, or Y) is the outcome. To tell them apart",
+  "new": "The value of the dependent variable (DV, or Y) depends upon the value of the independent variable (IV, or X), which does not depend upon anything. Put another way, independent variables are causes and dependent variables are effects. To tell them apart",
+  "why": "Plaulu's spoken answer from the 2026-12-24 interview, tightened",
+  "pages": [
+   "hypotheses-and-variables.html"
+  ]
+ },
+ {
+  "id": "V053",
+  "old": "<li>The null hypothesis always states that there is no relationship between the two things.</li>\n    </ul>\n    <p class=\"p\"><b>Here is an example.</b>",
+  "new": "<li>The null hypothesis always states that there is no relationship between the two things.</li>\n    </ul>\n    <p class=\"p\">Hypotheses are about connecting two things and explaining how and why they are connected, even though on paper they often say only that they are connected.</p>\n    <p class=\"p\"><b>Here is an example.</b>",
+  "why": "Plaulu's spoken answer from the 2026-12-24 interview, tightened",
+  "pages": [
+   "hypotheses-and-variables.html"
+  ]
+ },
+ {
+  "id": "V054",
+  "old": "so it's worth saying what it misses.</p>",
+  "new": "so it's worth saying what it misses. What a measure usually leaves out is the granular, lived experience, the history, and much of the nuance of individual cases. What we gain is a focus on the elements that matter, which means we have to choose what matters when we move from a concept to a measure.</p>",
+  "why": "Plaulu's spoken answer from the 2026-12-24 interview, tightened",
+  "pages": [
+   "hypotheses-and-variables.html"
+  ]
  }
 ]
