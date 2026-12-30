@@ -1,0 +1,137 @@
+/* elevate.css, 30 December 2026. The graphics pass, in one file that every page links
+   last. Nothing here changes a word, a number, a colour token or a layout width. It adds
+   depth, finish and small feedback on top of the restyle, and it carries the home shelf's
+   "real books" finish to the section shelves on the module pages.
+   scripts/graphics_pass.py adds the <link> to a page and can be run again at any time. */
+
+/* ===== 1. panels sit a little above the page ===== */
+:root.rs{--el-lift:0 14px 26px -18px rgba(22,25,28,.36);--el-well:rgba(22,25,28,.035);--el-wellline:rgba(22,25,28,.34)}
+@media (prefers-color-scheme:dark){:root.rs:not([data-theme="light"]){--el-lift:0 16px 28px -18px rgba(0,0,0,.85);--el-well:rgba(0,0,0,.2);--el-wellline:rgba(255,255,255,.3)}}
+:root.rs[data-theme="dark"]{--el-lift:0 16px 28px -18px rgba(0,0,0,.85);--el-well:rgba(0,0,0,.2);--el-wellline:rgba(255,255,255,.3)}
+html.rs.rs :is(.rs-p,.rs-t){box-shadow:var(--el-lift)!important}
+/* present mode fits each slide to the screen, so a panel there keeps its flat edge */
+html.rs.rs.presenting :is(.rs-p,.rs-t){box-shadow:none!important}
+html.rs.presenting section.part > p.kick::before{display:none}
+
+/* ===== 2. fields read as places to type ===== */
+html.rs.rs :is(input:not([type]),input[type=number],input[type=text],textarea):not(:is(.skwrap,.paper,.sheet,.exam) *){
+  background-color:color-mix(in srgb,var(--rs-msg) 62%,var(--rs-panel));border-color:var(--el-wellline)}
+html.rs.rs select:not(:is(.skwrap,.paper,.sheet,.exam) *){border-color:var(--el-wellline)}
+
+/* ===== 3. buttons answer the finger ===== */
+html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn,.topnav.rv .pill){transition:filter .12s ease,transform .06s ease}
+@media (hover:hover){
+  html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn,.topnav.rv .pill):hover{filter:brightness(.96)}
+  html.rs :is(button.primary,button.pri,button[aria-pressed="true"],a.dsbtn).rs-cn:hover{filter:brightness(1.12)}
+}
+html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn):active{transform:translateY(1px);filter:brightness(.93)}
+@media (prefers-reduced-motion:reduce){html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn,.topnav.rv .pill){transition:none}
+  html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn):active{transform:none}}
+
+/* ===== 4. message boxes take the small cut, like every other box ===== */
+html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox,p.say2,p.verdict,p.flag,p.sp-exp,div.fbk,p.say.dverdict,div.gapnote,div.cbnote,p.jbback,div.cocard,div.bhout,div.oout,div.overd,div.jbcall,p.explain,p.qchk){
+  clip-path:var(--rs-chamfer-sm)}
+
+/* the sources drawer was the last rounded box on a page */
+html.rs details:is(.srcdrawer,.srcd){border-radius:0!important;clip-path:var(--rs-chamfer)}
+/* the color-blind switch gets its edge drawn across both cuts, like any other control */
+html.rs .rs-cb{background-image:linear-gradient(to bottom right,transparent 4.24px,var(--rs-edge) 4.24px,var(--rs-edge) 5.24px,transparent 0),linear-gradient(to top left,transparent 4.24px,var(--rs-edge) 4.24px,var(--rs-edge) 5.24px,transparent 0);
+  background-position:0 0,100% 100%;background-size:6px 6px;background-repeat:no-repeat;background-origin:border-box}
+/* a plain drawer's arrow sat outside its panel. It is now a chevron inside the text column that turns when the drawer opens */
+html.rs details:is(:not([class]),.more,.ring,.srcs) > summary{display:block;position:relative;padding-left:20px!important;list-style:none;cursor:pointer}
+html.rs details:is(:not([class]),.more,.ring,.srcs) > summary::-webkit-details-marker{display:none}
+html.rs details:is(:not([class]),.more,.ring,.srcs) > summary::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;
+  border-right:2px solid var(--rs-kick);border-bottom:2px solid var(--rs-kick);transform:translateY(-50%) rotate(-45deg);transition:transform .15s ease}
+html.rs details:is(:not([class]),.more,.ring,.srcs)[open] > summary::before{transform:translateY(-70%) rotate(45deg)}
+@media (prefers-reduced-motion:reduce){html.rs details > summary::before{transition:none!important}}
+
+/* ===== 5. headings break into even lines, paragraphs avoid a stranded last word ===== */
+html.rs :is(h1,h2,h3,h4,summary,.ft){text-wrap:balance}
+html.rs :is(p,li,figcaption,dd){text-wrap:pretty}
+html.rs ::selection{background:color-mix(in srgb,var(--rs-teal) 34%,transparent)}
+
+/* ===== 6. section shelves on the module pages get the home shelf's finish ===== */
+/* contact shadow where a spine meets the plank and its neighbours */
+.wrap:not(.home) .shelf2 .bk:not(.face):not(.dout):not(.din){box-shadow:inset 0 3px 0 rgba(255,255,255,.18),0 0 0 1px rgba(0,0,0,.18),
+ inset 0 -30px 24px -26px rgba(0,0,0,.55),inset -6px 0 8px -6px rgba(0,0,0,.45),inset 6px 0 8px -6px rgba(0,0,0,.30)}
+.wrap:not(.home) .shelf2 .bk.face{box-shadow:0 18px 40px var(--rvshadow),inset 6px 0 0 rgba(0,0,0,.18),inset 0 -34px 26px -28px rgba(0,0,0,.42)}
+.wrap:not(.home) .shelf2 .bk::before{z-index:3}
+.wrap:not(.home) .shelf2 .bk.cloth::after{z-index:2}
+/* the light moves along the row */
+.wrap:not(.home) .shelf2 .bk:not(.face):nth-child(3n+1)::before{background:linear-gradient(90deg,rgba(0,0,0,.36) 0,rgba(0,0,0,.08) 7%,rgba(255,255,255,.26) 20%,rgba(255,255,255,.05) 38%,rgba(0,0,0,0) 58%,rgba(0,0,0,.12) 82%,rgba(0,0,0,.40) 100%)}
+.wrap:not(.home) .shelf2 .bk:not(.face):nth-child(3n+2)::before{background:linear-gradient(90deg,rgba(0,0,0,.30) 0,rgba(0,0,0,.06) 5%,rgba(255,255,255,.17) 30%,rgba(255,255,255,.04) 48%,rgba(0,0,0,0) 64%,rgba(0,0,0,.09) 84%,rgba(0,0,0,.34) 100%)}
+.wrap:not(.home) .shelf2 .bk:not(.face):nth-child(3n)::before{background:linear-gradient(90deg,rgba(0,0,0,.40) 0,rgba(0,0,0,.10) 9%,rgba(255,255,255,.21) 14%,rgba(255,255,255,.06) 30%,rgba(0,0,0,0) 52%,rgba(0,0,0,.13) 78%,rgba(0,0,0,.42) 100%)}
+/* gilt rules at the foot, a lit cover edge at the head */
+.wrap:not(.home) .shelf2 .bk:not(.face) .bands.b{bottom:32px;height:10px;border:0;opacity:1;
+ background:linear-gradient(180deg,var(--band) 0 1.5px,transparent 1.5px 4px,var(--band) 4px 5px,transparent 5px 8px,var(--band) 8px 10px);
+ filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.wrap:not(.home) .shelf2 .bk:not(.face) .bands.t{top:0;height:7px;border:0;opacity:1;
+ background:linear-gradient(180deg,rgba(255,255,255,.42) 0 1px,rgba(255,255,255,.12) 1px 2px,rgba(0,0,0,.16) 2px 5px,rgba(0,0,0,.30) 5px 7px)}
+/* sunken number plate, lettering stamped in the spine's own colour */
+.wrap:not(.home) .shelf2 .bk .plate{border-width:1px;border-radius:3px;
+ background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(0,0,0,.14));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.35);
+ text-shadow:0 1px 0 color-mix(in srgb,var(--c) 52%,#000)}
+.wrap:not(.home) .shelf2 .bk:not(.face) .ti{text-shadow:0 1px 0 color-mix(in srgb,var(--c) 52%,#000)}
+/* the plank: thickness, a lit top lip, a sawn front edge and a little grain */
+.wrap:not(.home) .board{position:relative;height:18px;border-radius:0;margin-bottom:16px;overflow:visible;
+ box-shadow:0 1px 0 rgba(255,250,235,.35) inset,0 -6px 9px -7px rgba(50,30,8,.55) inset,0 16px 26px -8px var(--rvshadow)}
+.wrap:not(.home) .board::before{content:"";position:absolute;left:0;right:0;top:100%;height:8px;
+ background:inherit;filter:brightness(.72) saturate(1.05);
+ box-shadow:0 1px 0 rgba(255,250,235,.16) inset,0 2px 3px rgba(40,24,6,.35)}
+.wrap:not(.home) .board::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-8px;pointer-events:none;opacity:.055;
+ background:repeating-linear-gradient(90.6deg,rgba(60,38,12,.8) 0 1px,transparent 1px 13px),
+  repeating-linear-gradient(89.4deg,rgba(255,244,218,.6) 0 1px,transparent 1px 31px),
+  repeating-linear-gradient(90.2deg,rgba(60,38,12,.5) 0 2px,transparent 2px 47px)}
+/* the same small tip as the home shelf, in place of the lift */
+.wrap:not(.home) .shelf2 .bk{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+.wrap:not(.home) .shelf2 .bk:hover,.wrap:not(.home) .shelf2 .bk:focus-visible{transform:rotate(calc(var(--rot,0deg) - .9deg)) translateY(-6px)}
+.wrap:not(.home) .shelf2 .bk.lean-r:hover,.wrap:not(.home) .shelf2 .bk.lean-r:focus-visible{transform:rotate(calc(var(--rot,0deg) + .9deg)) translateY(-6px)}
+.wrap:not(.home) .shelf2 .bk:active{transform:rotate(calc(var(--rot,0deg) - .4deg)) translateY(-2px);transition-duration:.07s}
+@media (prefers-reduced-motion:reduce){.wrap:not(.home) .shelf2 .bk,.wrap:not(.home) .shelf2 .bk:hover,.wrap:not(.home) .shelf2 .bk:active{transition:none;transform:rotate(var(--rot,0deg))}}
+/* the bookend is a turned block of the plank's wood, not a grey bar */
+.shelf2 .bookend{border-radius:2px 2px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset -3px 0 4px -2px rgba(0,0,0,.4),inset 0 -22px 16px -18px rgba(0,0,0,.5),2px 0 6px rgba(0,0,0,.28)}
+
+/* ===== 7. every spine: a small tooled ornament in the head, so no two neighbours match ===== */
+.shelf2 .bk:not(.face) .bands.t::after{content:"";position:absolute;left:50%;top:15px;width:18px;height:18px;margin-left:-9px;background:var(--band);opacity:.9;
+ filter:drop-shadow(0 1px 0 rgba(0,0,0,.35));
+ -webkit-mask:var(--orn) center/contain no-repeat;mask:var(--orn) center/contain no-repeat}
+/* lozenge with a pip on each side */
+.shelf2 .bk:nth-child(4n+1){--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 3.5 13 9 9 14.5 5 9z'/%3E%3Ccircle cx='2' cy='9' r='1.1'/%3E%3Ccircle cx='16' cy='9' r='1.1'/%3E%3C/svg%3E")}
+/* two rules with a bead between */
+.shelf2 .bk:nth-child(4n+2){--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M1 5h16v1.2H1zM1 11.8h16V13H1z'/%3E%3Ccircle cx='9' cy='9' r='1.6'/%3E%3C/svg%3E")}
+/* open lozenge */
+.shelf2 .bk:nth-child(4n+3){--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill-rule='evenodd' d='M9 2.5 14 9 9 15.5 4 9zM9 5.4 6.2 9 9 12.6 11.8 9z'/%3E%3C/svg%3E")}
+/* three beads */
+.shelf2 .bk:nth-child(4n){--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='5.2' r='1.7'/%3E%3Ccircle cx='5.4' cy='11.4' r='1.7'/%3E%3Ccircle cx='12.6' cy='11.4' r='1.7'/%3E%3C/svg%3E")}
+
+/* ===== 8. face-out covers: a little cloth and a top light ===== */
+.shelf2 .bk.face{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 30%,rgba(0,0,0,.10))}
+
+/* ===== 9. the small covers in the home contents list take the same light ===== */
+.home .row .mini{box-shadow:inset 0 3px 0 rgba(255,255,255,.2),0 0 0 1px rgba(0,0,0,.18),inset 0 -22px 18px -18px rgba(0,0,0,.4),0 10px 16px -10px var(--rvshadow)}
+.home .row .mini .mb{height:7px;border:0;opacity:1;background:linear-gradient(180deg,var(--band) 0 1.5px,transparent 1.5px 4px,var(--band) 4px 5px,transparent 5px 7px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.home .row .mini .mp{border-width:1px;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(0,0,0,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.35)}
+
+/* ===== 10. "What we learned" sits with its list instead of floating above it ===== */
+html.rs section.part:has(+ section.dcard.wwl){padding-bottom:0!important}
+html.rs section.part + section.dcard.wwl{margin-top:0!important;padding-top:6px!important}
+html.rs section.part + section.dcard.wwl > ul:first-child{margin-top:6px}
+
+/* ===== 11. the closed formulas drawer no longer shades the right edge of the page ===== */
+body:not(.formulas-open) aside.drawer{box-shadow:none}
+
+/* ===== 12. each part opens with a short bar in the page's book colour, cut like the panels ===== */
+html.rs section.part > p.kick::before{content:"";display:block;width:34px;height:4px;margin:0 0 10px;background:var(--rs-kick);
+  clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+
+/* ===== 13. a Try this box is dark in both themes, so the data colours inside it are the dark-page ones =====
+   Before this, a puzzle's axis numbers, fitted line and "Goal met" line were drawn in the light page's dark inks
+   on the dark box, at a contrast near 1.1 to 1. assets/js/pzlib.js now reads its colours from the box. */
+html.rs.rs .rs-t{--rs-teal-ink:#6FCFCB;--rs-plum:#C58ABB;--rs-mustard-ink:#D9B24A;--rs-charcoal:#A9B0B8;--rs-navy:#7C9BE0;--rs-sky-ink:#8CC6E8;--rs-rust:#C8794A;
+  --s1:var(--rs-teal);--s1-line:var(--rs-teal);--s1-ink:var(--rs-teal-ink);--s2:var(--rs-plum);--s2-ink:var(--rs-plum);--rs-on-s1:#0B0D10;--rs-on-s2:#0B0D10;
+  --rs-c3:var(--rs-mustard);--rs-c3-ink:var(--rs-mustard-ink);--rs-c4:var(--rs-charcoal);
+  --miss:var(--s2);--miss-ink:var(--s2-ink);--dev:var(--s2);--dev-ink:var(--s2-ink);
+  --pz-a:var(--rs-c3);--pz-aink:var(--rs-c3-ink);--pz-abg:color-mix(in srgb,var(--rs-c3) 16%,transparent);--pz-ok:#8fd08a}
+html.rs.rs[data-cb="1"] .rs-t{--s1:var(--rs-navy);--s1-line:var(--rs-navy);--s1-ink:var(--rs-navy);--s2:var(--rs-mustard);--s2-ink:var(--rs-mustard-ink);
+  --rs-c3:var(--rs-sky);--rs-c3-ink:var(--rs-sky-ink);--rs-c4:var(--rs-rust)}
