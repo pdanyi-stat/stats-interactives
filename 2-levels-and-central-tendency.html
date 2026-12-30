@@ -1178,7 +1178,7 @@ menu:{underAnalyze:'Frequencies are under Analyze.',sub:'Descriptive Statistics'
  item:'Frequencies...',
  itemWrong:{"Descriptives...":OPT.descMsg||"Descriptives gives the mean and SD, but not the median, the mode or a frequency table. Frequencies gives all of them.","Explore...":"Explore summarizes a variable within groups. Frequencies is the simpler tool for one variable.","Crosstabs...":"Crosstabs puts two variables together. Here we describe one variable at a time."},
  itemWrongDefault:'That one makes plots or ratios. Frequencies describes one variable at a time.',
- right:'Right menu. Move '+OPT.task.vars.join(' and ')+' into Variable(s): select a variable and press the arrow, double-click it, or drag it into the box.'},
+ right:'That is the right menu. Move '+OPT.task.vars.join(' and ')+' into Variable(s): select a variable and press the arrow, double-click it, or drag it into the box.'},
 dialog:{title:'Frequencies',
  init:()=>({st:new Set(),chart:'none',tables:true}),
  auto:()=>'v',
@@ -1197,7 +1197,7 @@ dialog:{title:'Frequencies',
    api.modal({title:'Frequencies: Charts',back:'skfc',top:20,
     body:'<div class="skchk"><b>Chart Type</b>'+rb('none','None')+rb('bar','Bar charts')+rb('pie','Pie charts')+rb('hist','Histograms')+'</div>',
     save:()=>{const r=api.$('skr').querySelector('input[name=skfch]:checked');x.chart=r?r.value:'none';return null},
-    after:()=>x.chart==='pie'?(x.chart='none',['Pie charts make categories hard to compare, so the course uses bar charts. Press Charts again and choose Bar charts.','bad']):[x.chart==='none'?'No chart. '+(OPT.task.chart?'This task asks for one, so press Charts again.':'That is fine for this task.'):(x.chart==='bar'?'Bar charts':'Histograms')+' it is. Press OK when the statistics are set.',x.chart==='none'&&OPT.task.chart?'bad':'ok']})}},
+    after:()=>x.chart==='pie'?(x.chart='none',['Pie charts make categories hard to compare, so the course uses bar charts. Press Charts again and choose Bar charts.','bad']):[x.chart==='none'?'You chose no chart. '+(OPT.task.chart?'This task asks for one, so press Charts again.':'That is fine for this task.'):(x.chart==='bar'?'Bar charts':'Histograms')+' it is. Press OK when the statistics are set.',x.chart==='none'&&OPT.task.chart?'bad':'ok']})}},
   {id:'skff',label:'Format...',open:(S,api)=>api.fb('Format sets the order of the frequency table. The default, ascending values, is right here.','bad')},
   {id:'skfy',label:'Style...',open:(S,api)=>api.fb('Style changes how cells are shaded in the output. This task does not need it.','bad')},
   {id:'skfb2',label:'Bootstrap...',open:(S,api)=>api.fb('Bootstrap resamples the data for confidence intervals. This task does not need it.','bad')}],
@@ -1578,7 +1578,7 @@ $('#mdTiles').addEventListener('click',e=>{const box=$('#mdTiles');if(!box.datas
     const below=mids[0],m=n%2?v[mids[0]]:(v[mids[0]]+v[mids[1]])/2,nm=tiles[mids[0]].querySelector('small');
     D.fb($('#mdFb'),'ok',n%2?`The median is <b>${m}</b>${nm?` (${nm.textContent})`:''}. There are ${below} values below it and ${below} above.`
       :`<b>${v[mids[0]]}</b> and <b>${v[mids[1]]}</b> share the middle, and ${below} values sit on each side. The median is halfway between them, (${v[mids[0]]} + ${v[mids[1]]}) ÷ 2 = <b>${+m.toFixed(2)}</b>.`);}
-  else{tiles.forEach(x=>x.classList.remove('pick'));D.fb($('#mdFb'),'no',n%2?`Not that one. Count ${mids[0]+1} tiles in from either end.`:`Not that pair. Count ${mids[1]} tiles in from either end, and take that tile and the one next to it toward the middle.`);}});
+  else{tiles.forEach(x=>x.classList.remove('pick'));D.fb($('#mdFb'),'no',n%2?`That is not the middle tile. Count ${mids[0]+1} tiles in from either end.`:`That is not the middle pair. Count ${mids[1]} tiles in from either end, and take that tile and the one next to it toward the middle.`);}});
 // arrow-key moves for the 50-state set are pointless; sorting on tap is handled above
 mdLoad();
 

@@ -1,0 +1,757 @@
+[
+ {
+  "id": "V001",
+  "old": "which is rounded: read it as p &lt; .001",
+  "new": "which is rounded, so read it as p &lt; .001",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V002",
+  "old": "the constant is only an anchor for the line, not a prediction for any real case",
+  "new": "the constant only anchors the line and is not a prediction for any real case",
+  "why": "'X, not Y' tail",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V003",
+  "old": "multiply by 100 to read it in percentage points: about",
+  "new": "multiply by 100 to read it in percentage points, which is about",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V004",
+  "old": "That is below .05: the spreads differ, so many courses read",
+  "new": "That is below .05, which means the spreads differ, so many courses read",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V005",
+  "old": "That is not below .05: no evidence the spreads differ, so read",
+  "new": "That is not below .05, so there is no evidence the spreads differ, and we read",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V006",
+  "old": "Levene\\'s Sig. is not the test of your hypothesis; the t-test\\'s Sig. (2-tailed) is.",
+  "new": "Levene\\'s Sig. does not test your hypothesis, which is the job of the t-test\\'s Sig. (2-tailed).",
+  "why": "clipped semicolon pair (STYLE 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V007",
+  "old": "`Negative, so the ${gb}",
+  "new": "`It is negative, so the ${gb}",
+  "why": "fragment (STYLE 1.2)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V008",
+  "old": "`Positive, so the ${ga}",
+  "new": "`It is positive, so the ${ga}",
+  "why": "fragment (STYLE 1.2)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V009",
+  "old": "so SPSS would list them in separate runs; there is no listwise N",
+  "new": "so SPSS would list them in separate runs and there is no listwise N",
+  "why": "clipped semicolon pair",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V010",
+  "old": "(Loosely: we are",
+  "new": "(Loosely, we are",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V011",
+  "old": "Read strength from the size, ignoring the sign: on the course scale",
+  "new": "Read strength from the size and ignore the sign. On the course scale",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V012",
+  "old": "The sign gives the direction: ${g.v>=0?'<b>positive</b>",
+  "new": "The sign gives the direction, which is ${g.v>=0?'<b>positive</b>",
+  "why": "Output notes, clipped or colon-reveal form (STYLE 1.3, 1.6)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V013",
+  "old": "It measures fit, not significance.",
+  "new": "It measures fit and says nothing about significance.",
+  "why": "'X, not Y' tail",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V014",
+  "old": "That is not evidence of no effect, only a sign that there is not enough evidence of one.",
+  "new": "That does not show there is no effect, because failing to reject only means the evidence was not strong enough.",
+  "why": "tacked-on verbless tail; uses the wording Module 8 already uses",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V015",
+  "old": "You almost always want the row for your DV instead: <b>${dvL} Dependent</b>.",
+  "new": "You almost always want the row for your DV instead, which is <b>${dvL} Dependent</b>.",
+  "why": "colon reveal",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V016",
+  "old": "Read the <b>${dvL} Dependent</b> row instead, the one for your DV.",
+  "new": "Read the <b>${dvL} Dependent</b> row instead, since ${dvL} is your DV.",
+  "why": "tacked-on verbless tail",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V017",
+  "old": "For lambda, read the row for your DV: <b>${dvL} Dependent</b>. SPSS also lists Goodman and Kruskal tau; tau isn't covered in this course, so it is left out here.",
+  "new": "For lambda, read the row for your DV, which is <b>${dvL} Dependent</b>. SPSS also lists Goodman and Kruskal tau, which isn't covered in this course, so it is left out here.",
+  "why": "colon reveal and clipped semicolon pair",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "5-pre-measures.html",
+   "6-sampling-distributions.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "9b-partisans-and-the-first-lady.html",
+   "crosstabs.html",
+   "logit.html",
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-published-tables.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V018",
+  "old": "That is not evidence the groups survived at the same rate, only a sign that there is not enough evidence of a difference.",
+  "new": "That does not show the groups survived at the same rate, because failing to reject only means the evidence was not strong enough.",
+  "why": "tacked-on verbless tail",
+  "pages": [
+   "practice-published-tables.html"
+  ]
+ },
+ {
+  "id": "V019",
+  "old": "<b>An example.</b> Some countries",
+  "new": "<b>Here is an example.</b> Some countries",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "hypotheses-and-variables.html"
+  ]
+ },
+ {
+  "id": "V020",
+  "old": "<b>No direction stated.</b> That is allowed",
+  "new": "<b>This hypothesis states no direction.</b> That is allowed",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "hypotheses-and-variables.html"
+  ]
+ },
+ {
+  "id": "V021",
+  "old": "Teams don't fire a coach at random. They fire the coach at the bottom of a slide, after a season or two that went badly.",
+  "new": "Teams do not fire a coach at random, since a firing usually comes at the bottom of a slide, once a season or two has gone badly.",
+  "why": "'Not X. Y.' pair with a tacked-on tail (STYLE 1.5, 1.1)",
+  "pages": [
+   "1-problems-of-causation.html"
+  ]
+ },
+ {
+  "id": "V022",
+  "old": "misses that Y is actually the cause of X",
+  "new": "misses that Y is the cause of X",
+  "why": "intensifier trimmed for concision",
+  "pages": [
+   "1-problems-of-causation.html"
+  ]
+ },
+ {
+  "id": "V023",
+  "old": "X is not really distinct from Y",
+  "new": "X is not distinct from Y",
+  "why": "intensifier trimmed for concision",
+  "pages": [
+   "1-problems-of-causation.html"
+  ]
+ },
+ {
+  "id": "V024",
+  "old": "may simply be a lucky or unlucky extreme",
+  "new": "may be a lucky or unlucky extreme",
+  "why": "intensifier trimmed for concision",
+  "pages": [
+   "1-problems-of-causation.html"
+  ]
+ },
+ {
+  "id": "V025",
+  "old": "The bin a piece lands in is simply the number",
+  "new": "The bin a piece lands in is the number",
+  "why": "intensifier trimmed for concision",
+  "pages": [
+   "6-sampling-distributions.html"
+  ]
+ },
+ {
+  "id": "V026",
+  "old": "Larger samples help, but slowly.",
+  "new": "Larger samples help, but they help slowly.",
+  "why": "tacked-on verbless tail (STYLE 1.1)",
+  "pages": [
+   "7-confidence-intervals.html"
+  ]
+ },
+ {
+  "id": "V027",
+  "old": "would essentially never come from",
+  "new": "would almost never come from",
+  "why": "intensifier trimmed for concision",
+  "pages": [
+   "9-bivariate-regression.html"
+  ]
+ },
+ {
+  "id": "V028",
+  "old": ", only that there is not enough evidence of a difference",
+  "new": ", because failing to reject only tells us there is not enough evidence of a difference",
+  "why": "'not X, only Y' contrast form",
+  "pages": [
+   "practice-airports.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V029",
+  "old": ", only that the data give no evidence of a difference",
+  "new": ", because failing to reject only tells us the data give no evidence of a difference",
+  "why": "'not X, only Y' contrast form",
+  "pages": [
+   "practice-leaners.html"
+  ]
+ },
+ {
+  "id": "V030",
+  "old": ", only that these data give no evidence of a difference",
+  "new": ", because failing to reject only tells us these data give no evidence of a difference",
+  "why": "'not X, only Y' contrast form",
+  "pages": [
+   "practice-news-deserts.html"
+  ]
+ },
+ {
+  "id": "V031",
+  "old": ", only that the evidence isn",
+  "new": ", because failing to reject only tells us the evidence isn",
+  "why": "'not X, only Y' contrast form",
+  "pages": [
+   "practice-airports.html",
+   "practice-leaners.html",
+   "practice-news-deserts.html",
+   "practice-services.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V032",
+  "old": "is simply the share",
+  "new": "is the share",
+  "why": "intensifier trimmed for concision",
+  "pages": [
+   "practice-airports.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V033",
+  "old": "the slope equals the difference in means from Step 5, exactly.",
+  "new": "the slope is exactly the difference in means from Step 5.",
+  "why": "tacked-on verbless tail (STYLE 1.1)",
+  "pages": [
+   "practice-airports.html",
+   "practice-titanic.html",
+   "practice-waiting.html"
+  ]
+ },
+ {
+  "id": "V034",
+  "old": "A common mix-up: read the t test columns to the right.",
+  "new": "This is a common mix-up, so read the t test columns to the right.",
+  "why": "colon reveal (STYLE 1.3)",
+  "pages": [
+   "8-difference-in-means.html"
+  ]
+ },
+ {
+  "id": "V035",
+  "old": "one:'Right row, wrong column. The course",
+  "new": "one:'That is the right row but the wrong column. The course",
+  "why": "slogan-like pair (STYLE 1.5)",
+  "pages": [
+   "8-difference-in-means.html"
+  ]
+ },
+ {
+  "id": "V036",
+  "old": "wmd:'Same Mean Difference as the row above.'",
+  "new": "wmd:'This is the same Mean Difference as in the row above.'",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "8-difference-in-means.html"
+  ]
+ },
+ {
+  "id": "V037",
+  "old": "wse:'The Welch standard error. In class we read the row above.'",
+  "new": "wse:'That is the Welch standard error, and in class we read the row above.'",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "8-difference-in-means.html"
+  ]
+ },
+ {
+  "id": "V038",
+  "old": "wlo:'The Welch interval. In class we read the interval in the row above.'",
+  "new": "wlo:'That is the Welch interval, and in class we read the interval in the row above.'",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "8-difference-in-means.html"
+  ]
+ },
+ {
+  "id": "V039",
+  "old": "right:'Right menu. ",
+  "new": "right:'That is the right menu. ",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "2-levels-and-central-tendency.html",
+   "3-skew-and-kurtosis.html",
+   "4-dispersion.html",
+   "5-pre-measures.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "crosstabs.html"
+  ]
+ },
+ {
+  "id": "V040",
+  "old": "verdict=p=>p<.05?'Below .05, so we reject H₀.':'Above .05, so we fail to reject H₀.'",
+  "new": "verdict=p=>p<.05?'That is below .05, so we reject H₀.':'That is above .05, so we fail to reject H₀.'",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "10-multiple-regression.html",
+   "11-dummy-variables.html",
+   "9-bivariate-regression.html"
+  ]
+ },
+ {
+  "id": "V041",
+  "old": "?'No chart. '+",
+  "new": "?'You chose no chart. '+",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "2-levels-and-central-tendency.html",
+   "3-skew-and-kurtosis.html",
+   "4-dispersion.html"
+  ]
+ },
+ {
+  "id": "V042",
+  "old": "`Not that one. Count",
+  "new": "`That is not the middle tile. Count",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "2-levels-and-central-tendency.html"
+  ]
+ },
+ {
+  "id": "V043",
+  "old": "`Not that pair. Count",
+  "new": "`That is not the middle pair. Count",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "2-levels-and-central-tendency.html"
+  ]
+ },
+ {
+  "id": "V044",
+  "old": "<b>No reduction.</b> “",
+  "new": "<b>There is no reduction.</b> “",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "5-pre-measures.html"
+  ]
+ },
+ {
+  "id": "V045",
+  "old": "'Same units, so the Republican rating matters",
+  "new": "'The two ratings share the same units, so the Republican rating matters",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "practice-published-tables.html"
+  ]
+ },
+ {
+  "id": "V046",
+  "old": "An impossible constant is common and harmless. It only anchors the line. Interpret the slopes and the fit instead.",
+  "new": "An impossible constant is common and harmless, because it only anchors the line. Interpret the slopes and the fit instead.",
+  "why": "three stacked short sentences (STYLE 1.5)",
+  "pages": [
+   "practice-published-tables.html"
+  ]
+ },
+ {
+  "id": "V047",
+  "old": "='One answer close to yours. ",
+  "new": "='Here is one answer close to yours. ",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "10-multiple-regression.html",
+   "3-skew-and-kurtosis.html",
+   "4-dispersion.html",
+   "5-pre-measures.html",
+   "7-confidence-intervals.html",
+   "8-difference-in-means.html",
+   "9-bivariate-regression.html",
+   "case-selection.html",
+   "visualizing-data.html"
+  ]
+ },
+ {
+  "id": "V048",
+  "old": "' Below .05, so we reject H₀.':' Above .05, so we fail to reject H₀.'",
+  "new": "' That is below .05, so we reject H₀.':' That is above .05, so we fail to reject H₀.'",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "7-confidence-intervals.html"
+  ]
+ },
+ {
+  "id": "V049",
+  "old": "?'Below .05, so we reject H₀.':'Above .05, so we fail to reject H₀.'),",
+  "new": "?'That is below .05, so we reject H₀.':'That is above .05, so we fail to reject H₀.'),",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "8-difference-in-means.html"
+  ]
+ },
+ {
+  "id": "V050",
+  "old": "'One answer close to yours. ",
+  "new": "'Here is one answer close to yours. ",
+  "why": "fragment used as a sentence (STYLE 1.2)",
+  "pages": [
+   "11-dummy-variables.html"
+  ]
+ }
+]
