@@ -452,8 +452,8 @@ const pq=p=>p<0.001?'fewer than 1 time in 1,000':p<0.01?`about ${tms(Math.round(
 function pSent(p,what,h0){
   const shown=SIG(p);
   const pr=p<0.0005?p:Math.round(p*1000)/1000; // word the p that is printed
-  let s=`Sig. = ${shown}${p<0.0005?', which is rounded: read it as p &lt; .001 (fewer than 1 in 1,000)':''}. H₀: ${h0}. If H₀ were true, ${what} would turn up ${pq(pr)}. `;
-  s+=p<0.05?'That is below .05, so we <b>reject H₀</b>.':'That is not below .05, so we <b>fail to reject H₀</b>. That is not evidence of no effect, only a sign that there is not enough evidence of one.';
+  let s=`Sig. = ${shown}${p<0.0005?', which is rounded, so read it as p &lt; .001 (fewer than 1 in 1,000)':''}. H₀: ${h0}. If H₀ were true, ${what} would turn up ${pq(pr)}. `;
+  s+=p<0.05?'That is below .05, so we <b>reject H₀</b>.':'That is not below .05, so we <b>fail to reject H₀</b>. That does not show there is no effect, because failing to reject only means the evidence was not strong enough.';
   return s+' Sig. is not the probability that H₀ is true. <a href="8-difference-in-means.html#pvalue">Reading p-values</a>';
 }
 const fe=v=>Math.abs(v)<0.01&&v!==0?lead(v.toPrecision(3)):F(v,3); // more digits for tiny values in explanations
@@ -488,7 +488,7 @@ function renderRegress(txt,line,meta){
   const names=ivs.length?ivs.map(c=>c.name):line.split(/\s+/).slice(2).filter(w=>!/[,(]/.test(w));
   const dv=R.dv,bin=/^survived$/.test(dv),E={};
   const pred=`a. Predictors: (Constant), ${names.slice().reverse().join(', ')}`;
-  E.r2=`<b>R Square = ${F(r2,3)}</b>: knowing ${list(names)} cuts the squared error of predicting ${dv} by ${r2<0.005?'less than 1%':'about '+Math.round(r2*100)+'%'} compared with guessing the mean of ${dv} every time (Module 6). It measures fit, not significance.`;
+  E.r2=`<b>R Square = ${F(r2,3)}</b>: knowing ${list(names)} cuts the squared error of predicting ${dv} by ${r2<0.005?'less than 1%':'about '+Math.round(r2*100)+'%'} compared with guessing the mean of ${dv} every time (Module 6). It measures fit and says nothing about significance.`;
   E.adj=`<b>Adjusted R Square = ${F(adj,3)}</b>. It charges a small penalty for each IV, so it rises only when an IV improves the fit by more than chance would. Use it to compare models with different numbers of IVs.`;
   E.F=`<b>F = ${F(Fv,3)}</b> tests H₀ that ${k===1?'the slope is 0':k===2?'both slopes are 0 at once':'all '+k+' slopes are 0 at once'}.${k===1?' With one IV it asks the same question as the slope\'s t-test, and F = t².':''} Read its Sig. next to it.`;
   E.pF=pSent(pF,'an R Square this large or larger',k===1?'the slope is 0':'every slope is 0 (the IVs together predict nothing)');
@@ -503,7 +503,7 @@ function renderRegress(txt,line,meta){
     let beta=meta&&meta.beta;
     if(!beta&&ivs.length===1)beta=[Math.sign(ivs[0].b)*Math.sqrt(r2)];
     const cp=p2t(cons.b/cons.se,dfr);
-    E['b:_c']=`<b>(Constant) B = ${F(cons.b,3)}</b>: the predicted ${dv} when ${ivs.length===1?ivs[0].name+' is':'every IV is'} 0. Ask whether 0 is a realistic value${ivs.length===1?' of '+ivs[0].name:' for the IVs'}. If it isn't, the constant is only an anchor for the line, not a prediction for any real case.`;
+    E['b:_c']=`<b>(Constant) B = ${F(cons.b,3)}</b>: the predicted ${dv} when ${ivs.length===1?ivs[0].name+' is':'every IV is'} 0. Ask whether 0 is a realistic value${ivs.length===1?' of '+ivs[0].name:' for the IVs'}. If it isn't, the constant only anchors the line and is not a prediction for any real case.`;
     E['p:_c']=`Sig. for the constant tests H₀ that the constant is 0, which is rarely interesting. Sig. = ${SIG(cp)}. Interpret the IVs' Sig. values instead.`;
     const rows=[[rh('1',{rs:ivs.length+1,cls:'rh c'}),rh('(Constant)'),X(F(cons.b,3),'b:_c'),F(cons.se,3),'',F(cons.b/cons.se,3),X(SIG(cp),'p:_c')]];
     ivs.forEach((c,j)=>{const t=c.b/c.se,p=p2t(t,dfr),others=ivs.filter(o=>o!==c).map(o=>o.name),hold=others.length?`holding ${list(others)} constant, `:'';
@@ -511,7 +511,7 @@ function renderRegress(txt,line,meta){
       let txt=DUMMY.test(c.name)
         ? cap(`${hold}cases coded 1 on <i>${c.name}</i> are predicted to score ${amt} ${up} on ${dv} than cases coded 0 (the reference group).`)
         : cap(`${hold}each 1-unit increase in <i>${c.name}</i> goes with a predicted ${dv} ${Math.abs(c.b)<0.01?fe(Math.abs(c.b)):amt} ${up}.`);
-      if(bin)txt+=` Because ${dv} is coded 0/1, multiply by 100 to read it in percentage points: about ${(Math.abs(c.b)*100).toFixed(1)} points ${up}.`;
+      if(bin)txt+=` Because ${dv} is coded 0/1, multiply by 100 to read it in percentage points, which is about ${(Math.abs(c.b)*100).toFixed(1)} points ${up}.`;
       E['b:'+j]=`<b>B = ${F(c.b,3)}</b>${Math.abs(c.b)<0.01?` (${fe(c.b)} unrounded)`:''}, the unstandardized coefficient (the slope). ${txt} Check its Sig. before you call it a real relationship.`;
       E['p:'+j]=pSent(p,'a slope this far from 0',`the slope for ${c.name} is 0${others.length?' (holding the other IVs constant)':''}`);
       E['t:'+j]=`<b>t = B ÷ Std. Error</b> = ${fe(c.b)} ÷ ${fe(c.se)} ≈ ${F(t,3)}. With ${dfr} df, a t beyond about ±${tc.toFixed(2)} gives Sig. below .05.`;
@@ -545,8 +545,8 @@ function renderTtest(txt,line,meta){
   E.ma=`<b>Mean = ${F(a.m,4)}</b>: the average ${T.dv} for the ${a.n} cases with ${ga}.`;
   E.mb=`<b>Mean = ${F(b.m,4)}</b>: the average ${T.dv} for the ${b.n} cases with ${gb}.`;
   E.sa=E.sb=`<b>Std. Deviation</b>: how spread out ${T.dv} is within the group, the typical distance of a case from its group's mean.`;
-  if(lev)E.lev=`<b>Levene's test</b> checks H₀ that the two groups have equal variances (equal spread). Sig. = ${SIG(lev.p)}. `+(lev.p<0.05?'That is below .05: the spreads differ, so many courses read the <b>Equal variances not assumed</b> row.':'That is not below .05: no evidence the spreads differ, so read the <b>Equal variances assumed</b> row.')+' Levene\'s Sig. is not the test of your hypothesis; the t-test\'s Sig. (2-tailed) is.';
-  const dTxt=`<b>Mean Difference = ${F(d,5)}</b>: the ${ga} mean minus the ${gb} mean (${F(a.m,4)} − ${F(b.m,4)}). `+(d<0?`Negative, so the ${gb} group's mean is higher.`:d>0?`Positive, so the ${ga} group's mean is higher.`:'');
+  if(lev)E.lev=`<b>Levene's test</b> checks H₀ that the two groups have equal variances (equal spread). Sig. = ${SIG(lev.p)}. `+(lev.p<0.05?'That is below .05, which means the spreads differ, so many courses read the <b>Equal variances not assumed</b> row.':'That is not below .05, so there is no evidence the spreads differ, and we read the <b>Equal variances assumed</b> row.')+' Levene\'s Sig. does not test your hypothesis, which is the job of the t-test\'s Sig. (2-tailed).';
+  const dTxt=`<b>Mean Difference = ${F(d,5)}</b>: the ${ga} mean minus the ${gb} mean (${F(a.m,4)} − ${F(b.m,4)}). `+(d<0?`It is negative, so the ${gb} group's mean is higher.`:d>0?`It is positive, so the ${ga} group's mean is higher.`:'');
   E.d=dTxt;
   [['1',p1,t1,se1,df1,c1],['2',p2,t2,se2,df2,c2]].forEach(([r,p,t,se,df,c])=>{
     E['p'+r]=pSent(p,'a difference in means this large or larger','the two groups\' means are equal in the population');
@@ -576,7 +576,7 @@ function renderSummarize(txt){
   const body=rows.map((r,i)=>[rh(r.v),String(r.n),lead(r.lo),lead(r.hi),X(F(r.m,4),'m'+i),X(F(r.sd,5),'s'+i)]);
   if(same)body.push([rh('Valid N (listwise)'),String(rows[0].n),'','','','']);
   return {html:tbl('Descriptive Statistics',[['','N','Minimum','Maximum','Mean','Std. Deviation']],body),E,
-    note:'SPSS\'s Descriptives table holds the same numbers as Stata\'s <code>summarize</code>, in a different order.'+(same?'':' The two rows come from different datasets here (counties and simulated samples), so SPSS would list them in separate runs; there is no listwise N.')};
+    note:'SPSS\'s Descriptives table holds the same numbers as Stata\'s <code>summarize</code>, in a different order.'+(same?'':' The two rows come from different datasets here (counties and simulated samples), so SPSS would list them in separate runs and there is no listwise N.')};
 }
 
 function renderCI(txt,line){
@@ -585,7 +585,7 @@ function renderCI(txt,line){
   for(const Ln of txt.split('\n')){const m=Ln.match(/^\s*(\S+)\s*\|\s*([\d,]+)\s+(-?[\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)/);if(m&&!/Variable/.test(m[1])){r={v:m[1],n:num(m[2]),m:num(m[3]),se:num(m[4])};break;}}
   if(!r)return null;
   const zMode=/z interval/.test(txt),E={};
-  const ciTxt=(lo,hi,what)=>`The ${lv}% confidence interval runs from ${lo} to ${hi}. If we drew many samples of ${r.n} and built an interval this way from each one, about ${lv}% of those intervals would capture the true ${what}. (Loosely: we are ${lv}% confident the true ${what} lies between ${lo} and ${hi}.)`;
+  const ciTxt=(lo,hi,what)=>`The ${lv}% confidence interval runs from ${lo} to ${hi}. If we drew many samples of ${r.n} and built an interval this way from each one, about ${lv}% of those intervals would capture the true ${what}. (Loosely, we are ${lv}% confident the true ${what} lies between ${lo} and ${hi}.)`;
   if(prop){
     const z=-normInv((1-lv/100)/2),se=Math.sqrt(r.m*(1-r.m)/r.n),succ=Math.round(r.m*r.n),lo=F(r.m-z*se,3),hi=F(r.m+z*se,3);
     E.p=`<b>Proportion = ${F(r.m,3)}</b>: ${succ} of the ${r.n} cases in the sample (${(r.m*100).toFixed(1)}%).`;
@@ -680,15 +680,15 @@ function renderTab(txt,line){
     const dvL=(txt.match(/lambda \((\S+) given/)||[])[1]||rowVar,ivL=dvL===rowVar?colVar:rowVar,dvRow=dvL===rowVar?1:2;
     [0,1,2].forEach(k=>{const o=out[k];
       E['lv'+k]=k===dvRow?`<b>Lambda = ${F(o.v,3)}</b>, with ${dvL} as the DV: knowing ${ivL} cuts errors in guessing ${dvL} by ${(o.v*100).toFixed(1)}% compared with always guessing its mode (Module 5). On the course scale (below .10 none, .10 very weak, .20 moderate, .30 moderately strong, .40 and up strong) that is <b>${lamWord(o.v)}</b>. Lambda is never negative, so it has no direction.`
-        :k===0?`The symmetric lambda averages the two directions. You almost always want the row for your DV instead: <b>${dvL} Dependent</b>.`
-        :`This row treats ${dvL===rowVar?colVar:rowVar} as the DV. Read the <b>${dvL} Dependent</b> row instead, the one for your DV.`;
+        :k===0?`The symmetric lambda averages the two directions. You almost always want the row for your DV instead, which is <b>${dvL} Dependent</b>.`
+        :`This row treats ${dvL===rowVar?colVar:rowVar} as the DV. Read the <b>${dvL} Dependent</b> row instead, since ${dvL} is your DV.`;
       E['lp'+k]=pSent(o.p,'a lambda this large or larger','lambda is 0 in the population');});
     h+=tbl('Directional Measures',[['','','','Value','Asymptotic Standard Error'+sup('a'),'Approximate T'+sup('b'),'Approximate Significance']],
       [[rh('Nominal by Nominal',{rs:3}),rh('Lambda',{rs:3}),rh('Symmetric'),...fmt(out[0],0)],[rh(rowVar+' Dependent'),...fmt(out[1],1)],[rh(colVar+' Dependent'),...fmt(out[2],2)]],
       ['a. Not assuming the null hypothesis.','b. Using the asymptotic standard error assuming the null hypothesis.']);
-    note+=` For lambda, read the row for your DV: <b>${dvL} Dependent</b>. SPSS also lists Goodman and Kruskal tau; tau isn't covered in this course, so it is left out here.`;}
+    note+=` For lambda, read the row for your DV, which is <b>${dvL} Dependent</b>. SPSS also lists Goodman and Kruskal tau, which isn't covered in this course, so it is left out here.`;}
   if(wantG){const g=gammaS(m);
-    E.gv=`<b>Gamma = ${F(g.v,3)}</b>. Read strength from the size, ignoring the sign: on the course scale (below .25 none, .25 very weak, .50 moderate, .75 and up strong) |${F(g.v,3)}| is <b>${gamWord(g.v)}</b>. The sign gives the direction: ${g.v>=0?'<b>positive</b>, so cases in higher categories of one variable tend to fall in higher categories of the other':'<b>negative (inverse)</b>, so cases in higher categories of one variable tend to fall in lower categories of the other'}. Check how each variable is coded before you say what that means in words.`;
+    E.gv=`<b>Gamma = ${F(g.v,3)}</b>. Read strength from the size and ignore the sign. On the course scale (below .25 none, .25 very weak, .50 moderate, .75 and up strong) |${F(g.v,3)}| is <b>${gamWord(g.v)}</b>. The sign gives the direction, which is ${g.v>=0?'<b>positive</b>, so cases in higher categories of one variable tend to fall in higher categories of the other':'<b>negative (inverse)</b>, so cases in higher categories of one variable tend to fall in lower categories of the other'}. Check how each variable is coded before you say what that means in words.`;
     E.gp=pSent(g.p,'a gamma this far from 0','gamma is 0 in the population');
     h+=tbl('Symmetric Measures',[['','','Value','Asymptotic Standard Error'+sup('a'),'Approximate T'+sup('b'),'Approximate Significance']],
       [[rh('Ordinal by Ordinal'),rh('Gamma'),X(F(g.v,3),'gv'),F(g.ase,3),F(g.t,3),X(SIG(g.p),'gp')],[rh('N of Valid Cases',{cs:2}),String(g.N),'','','']],
@@ -1230,7 +1230,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <section class="rs-p" id="sec-check-yourself">
       <h2>Check yourself</h2>
       <details><summary>The mean of turnout26 is <span class="ck" data-k="mt">49.3</span>. What does that number mean?</summary><p>In the average county, about half of the citizens of voting age voted in the state's top 2026 race. It is an average of counties, so a county of 500 people counts as much as Los Angeles County.</p></details>
-      <details><summary>News deserts vs. counties with local news: Sig. = <span class="ck" data-k="d1">.234</span>. What do you conclude?</summary><p>Fail to reject H₀. A gap this size would turn up often by chance if news deserts and other counties had the same mean turnout. That isn't evidence that local news doesn't matter, only that these data give no evidence of a difference between the two kinds of county.</p></details>
+      <details><summary>News deserts vs. counties with local news: Sig. = <span class="ck" data-k="d1">.234</span>. What do you conclude?</summary><p>Fail to reject H₀. A gap this size would turn up often by chance if news deserts and other counties had the same mean turnout. That isn't evidence that local news doesn't matter, because failing to reject only tells us these data give no evidence of a difference between the two kinds of county.</p></details>
       <details><summary>The slope on desert is <span class="ck" data-k="sb">0.90</span>. Where have you seen that number before?</summary><p>You saw it in Step 5, where it is the news deserts' mean minus the mean of the counties with local news. A regression on one dummy is the equal-variance t test, and it gives the same t and p.</p></details>
       <details><summary>The desert slope is <span class="ck" data-k="l0">+0.9</span> alone, <span class="ck" data-k="l1">+3.0</span> holding college constant and <span class="ck" data-k="l2">+1.0</span> holding college and size constant. Why?</summary><p>News deserts have fewer college graduates than other counties, and education goes with higher turnout, so holding college constant takes away a handicap and the desert slope rises. But most news deserts are tiny counties, and the smallest counties turn out at high rates whether or not they have local news. Once size is held constant too, the desert slope falls back to about 1 point and is no longer significant.</p></details>
       <details><summary>With Under 10,000 as the reference, the coefficient for 10,000–49,999 is <span class="ck" data-k="lr">−3.6</span>. What does it mean?</summary><p>On average, counties of 10,000 to 49,999 people turned out about 3.6 points lower than counties under 10,000. Turnout dips in the middle sizes and rises again in the biggest counties, which a single size slope could not show.</p></details>
@@ -1645,7 +1645,7 @@ function renderTest(){
   const hi1=T.d>0, what=q.dv==='drop'?'turnout fell':'turnout averaged';
   let s=q.dv==='drop'?`<b>In real-world terms</b>, turnout fell ${f1(T.m1)} points in the average county among ${lc1(q.g1[0])} and ${f1(T.m2)} points among ${lc1(q.g2[0])}, which is a difference of ${f1(Math.abs(T.d))} points. `
     :`<b>In real-world terms</b>, turnout averaged ${f1(T.m1)}% among ${lc1(q.g1[0])} and ${f1(T.m2)}% among ${lc1(q.g2[0])}, which is a difference of ${f1(Math.abs(T.d))} points. `;
-  if(!rej) s+=`That difference is small enough to be chance, so we fail to reject H₀. That isn't proof the groups are the same, only that the evidence isn't strong enough to say they differ.`;
+  if(!rej) s+=`That difference is small enough to be chance, so we fail to reject H₀. That isn't proof the groups are the same, because failing to reject only tells us the evidence isn't strong enough to say they differ.`;
   else if(q.dir===0) s+=`The difference is statistically significant, and ${hi1?lc1(q.g1[0]):lc1(q.g2[0])} turned out at higher rates.`;
   else if(hi1) s+=`The difference is statistically significant and runs the way H₁ predicted.`;
   else s+=`<span class="warn">We reject H₀, but the difference runs opposite to H₁,</span> so this is no support for H₁. Always check the direction.`;
