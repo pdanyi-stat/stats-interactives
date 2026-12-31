@@ -923,7 +923,7 @@ button.tapterm:focus-visible{outline:2px solid var(--mci);outline-offset:2px}
 <link rel="stylesheet" id="a11y" href="assets/css/a11y.css"><link rel="stylesheet" id="eyebrows" href="assets/css/eyebrows.css"><link rel="stylesheet" id="restyle-base" href="assets/css/restyle-base.css"><style id="restylecss">
 :root.rs.rs{--c1:var(--s1);--c2:var(--s2);--c3:var(--rs-c3);--c3-ink:var(--rs-c3-ink);--c4:var(--rs-c4)}
 :root.rs.rs{--q1:#E2F3F2;--q2:#A9DCDA;--q3:#6CC0BD;--q4:#3FA9A6;--q5:#237A78;--q6:#12504F}:root.rs.rs[data-cb="1"]{--q1:#E3E9F5;--q2:#B3C3E3;--q3:#7C95C9;--q4:#4C69A8;--q5:#234684;--q6:#142A55}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--q1:#1F3B3A;--q2:#1F5654;--q3:#2B7D7A;--q4:#3FA9A6;--q5:#7CCFCB;--q6:#C3EDEA}:root.rs.rs:not([data-theme="light"])[data-cb="1"]{--q1:#1C2840;--q2:#23396A;--q3:#34589A;--q4:#5679C2;--q5:#8FA9E2;--q6:#CBD8F5}}:root.rs.rs[data-theme="dark"]{--q1:#1F3B3A;--q2:#1F5654;--q3:#2B7D7A;--q4:#3FA9A6;--q5:#7CCFCB;--q6:#C3EDEA}:root.rs.rs[data-theme="dark"][data-cb="1"]{--q1:#1C2840;--q2:#23396A;--q3:#34589A;--q4:#5679C2;--q5:#8FA9E2;--q6:#CBD8F5}
-:root.rs.rs{--mapA:var(--s1);--c4-ink:var(--s2-ink);--databar:#8B939B}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){--databar:#6B747D}}:root.rs.rs[data-theme="dark"]{--databar:#6B747D}</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script><link rel="stylesheet" id="elevate" href="assets/css/elevate.css"><link rel="stylesheet" id="glass" href="assets/css/glass.css"></head>
+:root.rs.rs{--mapA:var(--s1);--c4-ink:var(--s2-ink);}@media (prefers-color-scheme:dark){:root.rs.rs:not([data-theme="light"]){}}:root.rs.rs[data-theme="dark"]{}</style><script id="rs-early">(function(){try{if(localStorage.getItem('rs-cb')==='1')document.documentElement.setAttribute('data-cb','1')}catch(e){}})();</script><link rel="stylesheet" id="elevate" href="assets/css/elevate.css"><link rel="stylesheet" id="glass" href="assets/css/glass.css"></head>
 <body data-neutral="1">
 <style>
 :root{--c4:#7b4bb3;--c4-ink:#64379a;--mapA:#004C97}
@@ -1580,7 +1580,7 @@ function renderDesc(){
   if(isCat){
     const nb=bars.length,bw=(W-m.l-m.r)/nb, cx=k=>m.l+bw*(k+0.5);
     const medCode=V.lev==='ord'?D.med:null;
-    bars.forEach((b,k)=>{const isMode=b.code===D.mode, r=el('rect',{x:cx(k)-bw*0.36,width:bw*0.72,y:yS(b.c),height:Math.max(0,H-m.b-yS(b.c)),rx:3,fill:isMode?css('--s1'):css('--pop'),'fill-opacity':isMode?0.95:0.6},g);
+    bars.forEach((b,k)=>{const isMode=b.code===D.mode, r=el('rect',{x:cx(k)-bw*0.36,width:bw*0.72,y:yS(b.c),height:Math.max(0,H-m.b-yS(b.c)),rx:3,fill:isMode?css('--databar'):css('--databar-lo'),'fill-opacity':0.95},g);
       bindTip(r,()=>`<b>${b.lab}</b><br>${com(b.c)} counties (${pc(b.c/D.n)})`);
       txt(g,cx(k),yS(b.c)-6,pc(b.c/D.n,0),{'text-anchor':'middle',class:'mlab',fill:css('--ink-2')});
       txt(g,cx(k),H-m.b+16,b.lab,{'text-anchor':'middle',class:'tick',style:'font-size:11.5px',fill:css('--ink-2')});
@@ -1588,7 +1588,7 @@ function renderDesc(){
       if(tags.length) txt(g,cx(k),H-m.b+31,tags.join(' · '),{'text-anchor':'middle',class:'mlab',fill:css('--ink')});});
   } else {
     const xs=v=>m.l+(Math.max(V.lo,Math.min(V.hi,v))-V.lo)/(V.hi-V.lo)*(W-m.l-m.r);
-    bars.forEach(b=>{const r=el('rect',{x:xs(b.lo)+1,width:Math.max(1,xs(b.hi)-xs(b.lo)-2),y:yS(b.c),height:Math.max(0,H-m.b-yS(b.c)),rx:2,fill:css('--pop'),'fill-opacity':.6},g);
+    bars.forEach(b=>{const r=el('rect',{x:xs(b.lo)+1,width:Math.max(1,xs(b.hi)-xs(b.lo)-2),y:yS(b.c),height:Math.max(0,H-m.b-yS(b.c)),rx:2,fill:css('--databar'),'fill-opacity':.95},g);
       bindTip(r,()=>`<b>${b.last&&V.open?fmtv(b.lo)+V.unit+' or more':fmtv(b.lo)+' to '+fmtv(b.hi)+V.unit}</b><br>${com(b.c)} counties`);});
     xTicks(svg,H,m,xs,ticks(V.lo,V.hi,Math.max(3,Math.floor((W-m.l-m.r)/70))),v=>v===V.hi&&V.open?v+'+':v);
     let d='';for(let k=0;k<=160;k++){const v=V.lo+(V.hi-V.lo)*k/160;const y=D.n*V.bw*npdf(v,D.m,D.s);d+=(k?'L':'M')+xs(v).toFixed(1)+','+yS(Math.min(y,maxc*1.05)).toFixed(1);}
@@ -1602,7 +1602,7 @@ function renderDesc(){
   }
   baseLine(svg,W,H,m);
   txt(svg,4,12,'↑ counties',{class:'axlab'});
-  $('#k1').innerHTML=isCat?`<span><i class="sw" style="background:var(--s1);box-shadow:inset 0 0 0 1px var(--s1-edge)"></i>most common category (the mode)</span><span><i class="sw" style="background:var(--pop)"></i>other categories</span>`
+  $('#k1').innerHTML=isCat?`<span><i class="sw" style="background:var(--s1);box-shadow:inset 0 0 0 1px var(--s1-edge)"></i>most common category (the mode)</span><span><i class="sw" style="background:var(--databar-lo)"></i>other categories</span>`
     :`<span><i class="sw xbar"></i>mean</span><span><i class="sw" style="height:0;width:18px;border-top:2px dotted var(--ink);border-radius:0"></i>median</span><span><i class="sw line"></i>normal curve, same mean and SD</span>`;
   const lev={nom:'Nominal',ord:'Ordinal',int:'Interval-ratio'}[V.lev]+(V.bin?' (0/1)':'');
   const catLab=c=>{const f=V.cats&&V.cats.find(z=>z[0]===c);return f?f[1]:fmtv(c);};

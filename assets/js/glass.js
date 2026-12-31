@@ -33,17 +33,17 @@ function paint(svg){
  if(!svg.isConnected||svg.closest(SKIP))return;
  const bars=[...svg.querySelectorAll('rect.bar')];
  svg.querySelectorAll('rect,path').forEach(e=>{if(!e.classList.contains('bar')&&e.matches(BARS))bars.push(e)});
- const lift=bars.length<=24;
+ const lift=bars.length<=24,picked=bars.some(e=>e.classList.contains('hl'));
  for(const e of bars){
   const f=own(e,'fill'),named=e.classList.contains('bar');
-  let color=f&&!PLAIN.test(f)?f:named&&!f?(e.classList.contains('hl')?'var(--databar-hl)':'var(--databar)'):'';
+  let color=f&&!PLAIN.test(f)?f:named&&!f?(e.classList.contains('hl')?'var(--databar-hl)':picked?'var(--databar-lo)':'var(--databar)'):'';
   const fo=e.getAttribute('fill-opacity');
   if(!color||/^(rgba|hsla)/.test(color)||(fo!=null&&+fo<.4)){unset(e);continue}
   /* a bar the page drew lighter stays lighter, a little more solid than it was */
   if(fo!=null&&+fo<.8)e.style.setProperty('--ga',Math.min(.88,+fo+.14).toFixed(2));else e.style.removeProperty('--ga');
   set(e,'bar',color,barWidth(e)>=6&&!own(e,'stroke'),lift);
  }
- svg.querySelectorAll('rect.shade').forEach(e=>{const f=own(e,'fill');set(e,'shade',f&&!PLAIN.test(f)?f:'var(--s1)')});
+ svg.querySelectorAll('rect.shade').forEach(e=>{const f=own(e,'fill');set(e,'shade',f&&!PLAIN.test(f)?f:'var(--rs-c3)')});
  const all=svg.getElementsByTagName('circle');
  if(all.length){
   const css=getComputedStyle(svg),ring=['var(--surface)',css.getPropertyValue('--surface').trim()],ink=['var(--ink)',css.getPropertyValue('--ink').trim(),...ring];
