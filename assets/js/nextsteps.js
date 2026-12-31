@@ -17,5 +17,13 @@ const seg=(host,fn)=>{host=$(host);const bs=[...host.querySelectorAll('button')]
  bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));fn(b.dataset.v)}));
  const on=bs.find(b=>b.getAttribute('aria-pressed')==='true')||bs[0];if(on)fn(on.dataset.v)};
 const path=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
-return {$,el,svg,lin,fmt,xaxis,yaxis,seg,path};
+/* v2 helpers: filled areas, haloed labels, least squares, and a drag-to-read scrub */
+const area=(s,pts,y0,cls)=>el('path',{class:cls||'area1',d:path(pts)+'L'+pts[pts.length-1][0].toFixed(1)+','+y0+'L'+pts[0][0].toFixed(1)+','+y0+'Z'},s);
+const lab=(s,x,y,text,anchor,cls)=>el('text',{x:x,y:y,'text-anchor':anchor||'start',class:'halo'+(cls?' '+cls:''),text:text},s);
+const ols=(xs,ys)=>{const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);syy+=(ys[i]-my)*(ys[i]-my)}const b=sxy/sxx;return {a:my-b*mx,b:b,r:sxy/Math.sqrt(sxx*syy)}};
+/* fn gets the pointer's x in viewBox units while a finger or the mouse is on the chart */
+const scrub=(s,fn)=>{const vb=s.viewBox.baseVal;const at=e=>{const r=s.getBoundingClientRect();fn(vb.x+(e.clientX-r.left)/r.width*vb.width)};
+ s.addEventListener('pointerdown',at);s.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0)at(e)});s.style.cursor='crosshair'};
+const cap=(a,b,c)=>Math.max(a,Math.min(b,c));
+return {$,el,svg,lin,fmt,xaxis,yaxis,seg,path,area,lab,ols,scrub,cap};
 })();

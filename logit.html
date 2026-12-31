@@ -748,15 +748,16 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <p class="p">Each case is one of 1,541 U.S. counties from my study of America's first airport network. The outcome is whether the county had a principal municipal airport by 1927 (1 = yes, 0 = no), and X is the percent of its people living in towns and cities in 1920. Switch between the two models.</p>
     <div class="seg" role="group" aria-label="Which model to draw" id="blMode"><button type="button" aria-pressed="true" data-v="lin">Straight line</button><button type="button" aria-pressed="false" data-v="s">S-curve</button></div>
     <div id="blC1"></div>
-    <p class="legend"><span><i class="pt k"></i>share with an airport in a 10-point band of percent urban</span><span><i class="l2"></i>the model</span></p>
+    <p class="legend"><span><i class="pt k"></i>share with an airport in a 10-point band of percent urban (a bigger dot holds more counties)</span><span><i class="l2"></i>the model</span></p>
     <div class="nx-call" id="blSay" aria-live="polite"></div>
   </section>
   <section class="part" id="p2"><p class="kick">Part 2</p><h2>Chance, odds, and log odds</h2>
     <p class="lede">The curve comes from a change of scale. The model is a straight line in the log of the odds, and it bends into an S when we convert back to a probability.</p></section>
   <section class="rs-p dcard" id="blOdds">
     <h3>Three ways to say the same thing</h3>
-    <p class="p">The odds are the chance of a yes divided by the chance of a no, so a probability of 75% is odds of 3.</p>
-    <div class="tblscroll"><table class="nxt"><thead><tr><th>Probability</th><th>Odds</th><th>Log odds</th></tr></thead><tbody><tr><td>10%</td><td>0.11</td><td>−2.20</td></tr><tr><td>25%</td><td>0.33</td><td>−1.10</td></tr><tr><td>50%</td><td>1.00</td><td>0.00</td></tr><tr><td>75%</td><td>3.00</td><td>1.10</td></tr><tr><td>90%</td><td>9.00</td><td>2.20</td></tr></tbody></table></div>
+    <p class="p">The odds are the chance of a yes divided by the chance of a no, so a probability of 75% is odds of 3. Move the slider to watch all three scales change together.</p>
+    <label class="rng" for="blP"><span>Probability of a yes <b id="blPv"></b></span><input type="range" id="blP" min="5" max="95" step="1" value="50"></label>
+    <div id="blRul" aria-live="polite"></div>
     <p class="p">Equal steps in log odds are not equal steps in probability, which is the curve flattening near its ends.</p>
   </section>
   <section class="part" id="p3"><p class="kick">Part 3</p><h2>Reading the results</h2>
@@ -1120,7 +1121,7 @@ size();chips();
 <script id="nextstepsjs" src="assets/js/nextsteps.js"></script>
 <script>
 (()=>{
-const D={"a":-4.898954691720796,"b":0.056800285090271706,"la":-0.12104715423605998,"lb":0.006065335310950254,"bins":[[5.0,0.0,55],[15.0,0.0062,323],[25.0,0.0152,329],[35.0,0.0265,264],[45.0,0.1381,181],[55.0,0.1575,127],[65.0,0.2935,92],[75.0,0.4872,78],[85.0,0.6286,35],[95.0,0.3509,57]]};const $=NS.$;const W=360,H=300,L=34,R=350,T=18,B=256;
+const D={"a":-4.898954691720796,"b":0.056800285090271706,"la":-0.12104715423605998,"lb":0.006065335310950254,"bins":[[5.0,0.0,55],[15.0,0.0062,323],[25.0,0.0152,329],[35.0,0.0265,264],[45.0,0.1381,181],[55.0,0.1575,127],[65.0,0.2935,92],[75.0,0.4872,78],[85.0,0.6286,35],[95.0,0.3509,57]]};const $=NS.$;const W=360,H=340,L=34,R=350,T=18,B=296;
 const pr=v=>1/(1+Math.exp(-(D.a+D.b*v))),ln=v=>D.la+D.lb*v;
 function chart(host,mode,mark){
  const s=NS.svg(host,W,H,'Share of counties with an airport by percent urban, with '+(mode==='lin'?'a straight regression line.':'a logistic S-curve.'));
@@ -1130,13 +1131,23 @@ function chart(host,mode,mark){
  NS.xaxis(s,x,[0,20,40,60,80,100],B,'Percent urban in 1920');
  const pts=[];for(let v=0;v<=100;v+=2)pts.push([x(v),y(mode==='lin'?ln(v):pr(v))]);
  NS.el('path',{class:'ln2',d:NS.path(pts)},s);
- D.bins.forEach(b=>NS.el('circle',{class:'bin',cx:x(b[0]),cy:y(b[1]),r:4},s));
- if(mark!=null){NS.el('line',{class:'dash',x1:x(mark),x2:x(mark),y1:y(0),y2:y(pr(mark))},s);NS.el('circle',{class:'dot mark',cx:x(mark),cy:y(pr(mark)),r:5.5},s)}
+ D.bins.forEach(b=>NS.el('circle',{class:'bin',cx:x(b[0]),cy:y(b[1]),r:(3+7*Math.sqrt(b[2]/329)).toFixed(1)},s));
+ if(mark!=null){NS.el('line',{class:'dash',x1:x(mark),x2:x(mark),y1:y(0),y2:y(pr(mark))},s);NS.el('line',{class:'guide',x1:L,x2:x(mark),y1:y(pr(mark)),y2:y(pr(mark))},s);NS.el('circle',{class:'dot mark',cx:x(mark),cy:y(pr(mark)),r:7},s);NS.lab(s,x(mark)+(mark<12?10:-10),y(pr(mark))-12,Math.round(pr(mark)*100)+'%',mark<12?'start':'end','big')}
 }
 const SAY={"lin":"<p><b>The straight line predicts \u221212% for a county with no urban population, which is impossible.</b> It also misses the bend in the dots, which stay near zero until about 40% urban and then climb.</p>","s":"<p><b>The S-curve stays between 0 and 1 and follows the bend.</b> It misses the most urban band, where only 35% of counties had an airport, and a gap like that is a reason to go and look at those counties.</p>"};NS.seg('blMode',v=>{chart('blC1',v);$('blSay').innerHTML=SAY[v]});
 const inp=$('blX');function upd(){const v=+inp.value,p=pr(v),o=p/(1-p);$('blXv').textContent=v+'%';chart('blC2','s',v);
  $('blChips').innerHTML='<span>Log odds <b>'+NS.fmt(D.a+D.b*v,2)+'</b></span><span>Odds <b>'+NS.fmt(o,2)+'</b></span><span>Predicted probability <b>'+NS.fmt(p*100,0)+'%</b></span><span>The straight line would say <b>'+NS.fmt(ln(v)*100,0)+'%</b></span>'}
 inp.addEventListener('input',upd);upd();
+const pin=$('blP');function rulers(){const p=+pin.value/100,o=p/(1-p),lo=Math.log(o),W=360,H=236,L=10,R=350,s=NS.svg('blRul',W,H,'A probability of '+Math.round(p*100)+'% is odds of '+NS.fmt(o,2)+' and log odds of '+NS.fmt(lo,2)+'.');
+ $('blPv').textContent=Math.round(p*100)+'%';
+ const rows=[['Probability',p,0,1,[0,.25,.5,.75,1],t=>Math.round(t*100)+'%',Math.round(p*100)+'%',0],['Odds',o,0,20,[0,1,5,10,15,20],t=>t,NS.fmt(o,2),0],['Log odds',lo,-3,3,[-3,-2,-1,0,1,2,3],t=>NS.fmt(t,0),NS.fmt(lo,2),0]];
+ rows.forEach((r,i)=>{const y0=30+i*74,x=NS.lin(r[2],r[3],L,R),z=x(r[7]),v=x(r[1]);
+  NS.el('text',{x:L,y:y0-10,class:'b',text:r[0]},s);NS.el('text',{x:R,y:y0-10,'text-anchor':'end',class:'big',text:r[6]},s);
+  NS.el('rect',{class:'track',x:L,y:y0,width:R-L,height:14},s);NS.el('rect',{class:'fill1',x:Math.min(z,v),y:y0,width:Math.max(Math.abs(v-z),0.5),height:14},s);
+  r[4].forEach(t=>{NS.el('line',{class:'axis',x1:x(t),x2:x(t),y1:y0+14,y2:y0+19},s);NS.el('text',{x:x(t),y:y0+32,'text-anchor':t===r[2]?'start':t===r[3]?'end':'middle',class:'sm',text:r[5](t)},s)});
+  NS.el('circle',{class:'knob',cx:v,cy:y0+7,r:8},s)})}
+pin.addEventListener('input',rulers);rulers();
+
 })();
 </script>
 <script id="presentjs" src="assets/js/presentjs.js"></script>

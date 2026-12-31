@@ -747,6 +747,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <h3>Coup events around the world, year by year</h3>
     <p class="p">The Cline Center counts coup events around the world, which include coups that succeeded, attempts that failed, and conspiracies that were uncovered. There is one row for each year from 1945 to 2024, so n is 80, as in <a href="visualizing-data.html">Visualizing data</a>.</p>
     <div id="tsLine1"></div>
+    <p class="nx-hint">Drag across the chart to read any year.</p>
     <p class="p">The count peaks at 34 in 1975, falls to 1 in 2018, and jumps to 16 in 2021.</p>
   </section>
   <section class="part" id="p2"><p class="kick">Part 2</p><h2>This year looks like last year</h2>
@@ -754,8 +755,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
   <section class="rs-p dcard" id="tsLag">
     <h3>Each year against the year before</h3>
     <p class="p">Each dot is one year, placed by the count the year before (left to right) and by its own count (height).</p>
+    <label class="rng" for="tsYr"><span>Find a year <b id="tsYrV"></b></span><input type="range" id="tsYr" min="1946" max="2024" step="1" value="1975"></label>
     <div id="tsLagC"></div>
-    <p class="chips"><span>Correlation with the year before <b>0.71</b></span><span>Pairs of years <b>79</b></span></p>
+    <p class="legend"><span><i class="pt"></i>one year</span><span><i class="pt m"></i>the year you chose</span><span><i class="l2"></i>line of best fit</span></p>
+    <p class="chips" id="tsYrSay" aria-live="polite"></p>
     <p class="p">A busy year tends to follow a busy year. Eighty years with this much carryover hold less information than eighty independent cases would, so ordinary standard errors come out too small.</p>
   </section>
   <section class="part" id="p3"><p class="kick">Part 3</p><h2>Trends make false friends</h2>
@@ -765,6 +768,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <p class="p">Coup events fell by about 0.13 a year, so anything that rose steadily since 1945, such as world population, shows a negative correlation with coups. One remedy is to look at the change from the year before in place of the level.</p>
     <div class="seg" role="group" aria-label="What to plot" id="tsMode"><button type="button" aria-pressed="true" data-v="lev">The count each year</button><button type="button" aria-pressed="false" data-v="chg">The change from the year before</button></div>
     <div id="tsLine2"></div>
+    <p class="legend" id="tsLeg2"></p>
     <p class="chips" id="tsChips" aria-live="polite"></p>
     <p class="p">The changes have no trend left in them, and most of the carryover is gone too.</p>
   </section>
@@ -774,8 +778,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <h3>Did coup events become rarer after the Cold War?</h3>
     <p class="p">I coded the dummy 0 for 1945 through 1989 and 1 for 1990 through 2024, so the slope is the difference between the two period means.</p>
     <div id="tsCWc"></div>
-    <p class="legend"><span><i class="l1"></i>coup events each year</span><span><i class="l2"></i>mean of each period</span><span><i class="ld"></i>1990</span></p>
+    <p class="legend"><span><i class="l1"></i>coup events each year</span><span><i class="l2"></i>mean of each period</span><span><i class="ld"></i>1990</span><span><i class="jmp"></i>slope on the dummy</span></p>
     <p class="chips"><span>Mean, 1945 to 1989 <b>16.8</b></span><span>Mean, 1990 to 2024 <b>9.7</b></span><span>Slope on the dummy <b>−7.0</b></span></p>
+    <div id="tsCI"></div>
     <p class="p">The ordinary standard error of the slope is 1.3, and it grows to about 1.9 when the software allows for carryover. We reject the null hypothesis of no change either way, but the honest confidence interval is about half again as wide.</p>
   </section>
   <section class="rs-n dcard" id="tsHabits">
@@ -810,27 +815,61 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 <script id="nextstepsjs" src="assets/js/nextsteps.js"></script>
 <script>
 (()=>{
-const D={"y":[1,8,15,14,14,15,12,13,11,12,12,12,18,19,14,21,20,24,27,17,21,24,15,15,21,21,21,18,16,17,34,13,16,17,24,27,20,20,16,13,11,15,13,11,16,24,25,21,12,11,12,13,8,5,8,11,12,8,8,8,9,10,4,6,6,5,6,9,6,6,7,6,2,1,7,3,16,16,14,15],"r1":0.7095280663815217,"rd":-0.24810043401274195,"ryear":-0.44237289055235535,"m0":16.755555555555556,"m1":9.714285714285714};const n=D.y.length;
+const D={"y":[1,8,15,14,14,15,12,13,11,12,12,12,18,19,14,21,20,24,27,17,21,24,15,15,21,21,21,18,16,17,34,13,16,17,24,27,20,20,16,13,11,15,13,11,16,24,25,21,12,11,12,13,8,5,8,11,12,8,8,8,9,10,4,6,6,5,6,9,6,6,7,6,2,1,7,3,16,16,14,15],"r1":0.7095280663815217,"rd":-0.24810043401274195,"ryear":-0.44237289055235535,"m0":16.755555555555556,"m1":9.714285714285714};const n=D.y.length,$=NS.$;
 const chg=D.y.slice(1).map((v,i)=>v-D.y[i]);
-function line(host,mode,extra){
- const W=360,H=222,L=30,R=352,T=18,B=178,s=NS.svg(host,W,H,mode==='chg'?'Change in coup events from the year before, 1946 to 2024.':'Coup events each year, 1945 to 2024.');
- const ys=mode==='chg'?chg:D.y,x0=mode==='chg'?1946:1945,lo=mode==='chg'?-25:0,hi=mode==='chg'?15:35;
+const yrs=D.y.map((_,i)=>1945+i),TR=NS.ols(yrs,D.y);
+function line(host,mode,o){o=o||{};
+ const W=360,H=276,L=30,R=352,T=34,B=228,s=NS.svg(host,W,H,mode==='chg'?'Change in coup events from the year before, 1946 to 2024.':'Coup events each year, 1945 to 2024.');
+ const ys=mode==='chg'?chg:D.y,x0=mode==='chg'?1946:1945,lo=mode==='chg'?-25:0,hi=mode==='chg'?20:35;
  const x=NS.lin(1945,2024,L,R),y=NS.lin(lo,hi,B,T);
- NS.yaxis(s,y,mode==='chg'?[-20,-10,0,10]:[0,10,20,30],L,R,mode==='chg'?'Change from the year before':'Coup events',t=>NS.fmt(t,0));
+ if(o.under)o.under(s,x,y,T,B);
+ NS.yaxis(s,y,mode==='chg'?[-20,-10,0,10,20]:[0,10,20,30],L,R,mode==='chg'?'Change from the year before':'Coup events',t=>NS.fmt(t,0));
  NS.xaxis(s,x,[1945,1960,1975,1990,2005,2024],B,'Year');
- if(mode==='chg')NS.el('line',{class:'axis',x1:L,x2:R,y1:y(0),y2:y(0)},s);
- if(extra)extra(s,x,y);
- NS.el('path',{class:'ln1',d:NS.path(ys.map((v,i)=>[x(x0+i),y(v)]))},s);
- return s;
+ const pts=ys.map((v,i)=>[x(x0+i),y(v)]);
+ if(mode==='chg'){ys.forEach((v,i)=>{if(v)NS.el('rect',{class:v>0?'barup':'bardn',x:x(x0+i)-1.5,width:3,y:Math.min(y(0),y(v)),height:Math.abs(y(v)-y(0))},s)});NS.el('line',{class:'axis',x1:L,x2:R,y1:y(0),y2:y(0)},s)}
+ else{NS.area(s,pts,y(0));NS.el('path',{class:'ln1',d:NS.path(pts)},s)}
+ if(o.over)o.over(s,x,y,T,B);
+ const g=NS.el('g',{},s);
+ const show=i=>{g.textContent='';const v=ys[i],yr=x0+i,px=x(yr);
+  NS.el('line',{class:'guide',x1:px,x2:px,y1:T-6,y2:B},g);NS.el('circle',{class:'dot pick',cx:px,cy:y(v),r:5.5},g);
+  const t=mode==='chg'?yr+': '+(v>0?'+':'')+NS.fmt(v,0)+' from '+(yr-1):yr+': '+v+(v===1?' coup event':' coup events');
+  NS.lab(g,NS.cap(L+2,R-2,px),T-12,t,px<L+70?'start':px>R-70?'end':'middle')};
+ NS.scrub(s,px=>show(NS.cap(0,ys.length-1,Math.round((px-L)/(R-L)*79)-(x0-1945))));
+ return {s,x,y,show};
 }
-line('tsLine1','lev');
-NS.seg('tsMode',v=>{line('tsLine2',v);NS.$('tsChips').innerHTML=v==='chg'?'<span>Correlation with the year before <b>'+NS.fmt(D.rd,2)+'</b></span>':'<span>Correlation with the year before <b>'+NS.fmt(D.r1,2)+'</b></span><span>Correlation with the calendar year <b>'+NS.fmt(D.ryear,2)+'</b></span>'});
-(()=>{const W=360,H=330,L=34,R=346,T=16,B=286,s=NS.svg('tsLagC',W,H,'Scatterplot of coup events in each year against coup events in the year before.');
+const mark=(s,x,y,yr,dy,anchor)=>{const v=D.y[yr-1945];NS.el('circle',{class:'dot',cx:x(yr),cy:y(v),r:4.5},s);NS.lab(s,x(yr)+(anchor==='end'?-7:anchor==='start'?7:0),y(v)+dy,yr+': '+v,anchor||'middle','sm')};
+line('tsLine1','lev',{over:(s,x,y)=>{mark(s,x,y,1975,-9);mark(s,x,y,2018,4,'end');mark(s,x,y,2021,-8,'end')}});
+NS.seg('tsMode',v=>{line('tsLine2',v,{over:(s,x,y)=>{if(v!=='lev')return;NS.el('line',{class:'ln3',x1:x(1945),x2:x(2024),y1:y(TR.a+TR.b*1945),y2:y(TR.a+TR.b*2024)},s);NS.lab(s,x(2022),y(TR.a+TR.b*2010)-22,'trend '+NS.fmt(TR.b,2)+' a year','end','sm')}});
+ $('tsLeg2').innerHTML=v==='chg'?'<span><i class="sq1"></i>more than the year before</span><span><i class="sq2"></i>fewer</span>':'<span><i class="l1"></i>coup events each year</span><span><i class="l3"></i>straight-line trend</span>';
+ $('tsChips').innerHTML=v==='chg'?'<span>Correlation with the year before <b>'+NS.fmt(D.rd,2)+'</b></span>':'<span>Correlation with the year before <b>'+NS.fmt(D.r1,2)+'</b></span><span>Correlation with the calendar year <b>'+NS.fmt(D.ryear,2)+'</b></span>'});
+/* lag scatter with one year picked out */
+const LG=NS.ols(D.y.slice(0,n-1),D.y.slice(1));
+function lag(yr){const W=360,H=344,L=34,R=346,T=18,B=296,s=NS.svg('tsLagC',W,H,'Scatterplot of coup events in each year against coup events in the year before.');
  const x=NS.lin(0,35,L,R),y=NS.lin(0,35,B,T);
  NS.yaxis(s,y,[0,10,20,30],L,R,'Coup events that year');NS.xaxis(s,x,[0,10,20,30],B,'Coup events the year before');
- for(let i=1;i<n;i++)NS.el('circle',{class:'dot',cx:x(D.y[i-1]),cy:y(D.y[i]),r:4},s);})();
-line('tsCWc','lev',(s,x,y)=>{NS.el('line',{class:'dash',x1:x(1989.5),x2:x(1989.5),y1:y(35),y2:y(0)},s);
- NS.el('line',{class:'ln2',x1:x(1945),x2:x(1989.5),y1:y(D.m0),y2:y(D.m0)},s);NS.el('line',{class:'ln2',x1:x(1989.5),x2:x(2024),y1:y(D.m1),y2:y(D.m1)},s)});
+ NS.el('line',{class:'ln2',x1:x(0),x2:x(35),y1:y(LG.a),y2:y(LG.a+LG.b*35)},s);
+ for(let i=1;i<n;i++)NS.el('circle',{class:'dot',cx:x(D.y[i-1]),cy:y(D.y[i]),r:5},s);
+ const i=yr-1945,a=D.y[i-1],b=D.y[i];
+ NS.el('path',{class:'guide',d:'M'+x(a)+','+B+'V'+y(b)+'H'+L},s);NS.el('circle',{class:'dot mark',cx:x(a),cy:y(b),r:7},s);
+ NS.lab(s,NS.cap(L+26,R-26,x(a)),y(b)-12,String(yr),'middle');
+ $('tsYrV').textContent=yr;$('tsYrSay').innerHTML='<span>'+(yr-1)+' <b>'+a+'</b></span><span>'+yr+' <b>'+b+'</b></span><span>Correlation across all 79 pairs <b>'+NS.fmt(D.r1,2)+'</b></span>'}
+const yi=$('tsYr');yi.addEventListener('input',()=>lag(+yi.value));lag(+yi.value);
+/* the Cold War dummy */
+line('tsCWc','lev',{under:(s,x,y,T,B)=>{NS.el('rect',{class:'band2',x:x(1989.5),y:T,width:x(2024)-x(1989.5),height:B-T},s)},
+ over:(s,x,y,T,B)=>{NS.el('line',{class:'dash',x1:x(1989.5),x2:x(1989.5),y1:T,y2:B},s);
+ NS.el('line',{class:'ln2',x1:x(1945),x2:x(1989.5),y1:y(D.m0),y2:y(D.m0)},s);NS.el('line',{class:'ln2',x1:x(1989.5),x2:x(2024),y1:y(D.m1),y2:y(D.m1)},s);
+ NS.lab(s,x(1946),y(D.m0)-7,'mean '+NS.fmt(D.m0),'start');NS.lab(s,x(2023),y(D.m1)-7,'mean '+NS.fmt(D.m1),'end');
+ NS.el('line',{class:'jump',x1:x(1989.5),x2:x(1989.5),y1:y(D.m0),y2:y(D.m1)},s);NS.lab(s,x(1989.5)+7,y((D.m0+D.m1)/2)+4,NS.fmt(D.m1-D.m0),'start');
+ NS.el('text',{x:x(1967),y:T+13,'text-anchor':'middle',class:'sm',text:'dummy = 0'},s);NS.el('text',{x:x(2007),y:T+13,'text-anchor':'middle',class:'sm',text:'dummy = 1'},s)}});
+(()=>{const W=360,H=150,L=12,R=348,s=NS.svg('tsCI',W,H,'Two 95% confidence intervals for the slope on the dummy. With the ordinary standard error it runs from −9.5 to −4.5, and allowing for carryover it runs from −10.8 to −3.3.');
+ const x=NS.lin(-12,2,L,R),b=D.m1-D.m0;
+ [-12,-10,-8,-6,-4,-2,0,2].forEach(t=>{NS.el('line',{class:'gridl',x1:x(t),x2:x(t),y1:14,y2:112},s);NS.el('text',{x:x(t),y:128,'text-anchor':'middle',text:NS.fmt(t,0)},s)});
+ NS.el('line',{class:'dash',x1:x(0),x2:x(0),y1:8,y2:112},s);NS.el('text',{x:x(0)-5,y:18,'text-anchor':'end',class:'sm',text:'no change'},s);
+ [['Ordinary standard error, 1.3',-9.5,-4.5,''],['Allowing for carryover, 1.9',-10.8,-3.3,' sel']].forEach((r,i)=>{const yy=48+i*46;
+  NS.el('text',{x:x(r[1]),y:yy-11,class:'b',text:r[0]},s);
+  NS.el('line',{class:'whisk'+r[3],x1:x(r[1]),x2:x(r[2]),y1:yy,y2:yy},s);[r[1],r[2]].forEach(v=>NS.el('line',{class:'whisk'+r[3],x1:x(v),x2:x(v),y1:yy-6,y2:yy+6},s));
+  NS.el('circle',{class:'est'+r[3],cx:x(b),cy:yy,r:6},s)});
+ NS.el('text',{x:(L+R)/2,y:146,'text-anchor':'middle',class:'b',text:'Slope on the dummy (coup events a year)'},s)})();
 })();
 </script>
 <script id="presentjs" src="assets/js/presentjs.js"></script>

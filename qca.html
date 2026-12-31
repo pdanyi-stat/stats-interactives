@@ -747,7 +747,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <h3>Necessary and sufficient</h3>
     <p class="p">A condition is necessary if the outcome doesn't happen without it, and sufficient if the outcome follows whenever it is present. Among the 105 democracies in the class World data, 14 had women in 30% or more of lower-house seats in 2005. Choose a question about proportional representation (PR).</p>
     <div class="seg" role="group" aria-label="Question" id="qcQ"><button type="button" aria-pressed="true" data-v="nec">Is PR necessary?</button><button type="button" aria-pressed="false" data-v="suf">Is PR sufficient?</button></div>
-    <div class="tblscroll"><table class="nxt" id="qc22"><thead><tr><th class="l"></th><th>30% women or more</th><th>Under 30%</th><th>All</th></tr></thead><tbody><tr><td class="l">PR system</td><td data-c="a">13</td><td data-c="b">37</td><td>50</td></tr><tr><td class="l">No PR system</td><td data-c="c">1</td><td data-c="d">54</td><td>55</td></tr></tbody></table></div>
+    <div id="qc22"></div>
+    <p class="legend"><span><i class="pt p"></i>a country with 30% women or more</span><span><i class="pt"></i>a country under 30%</span></p>
     <div class="nx-call" id="qcNSsay" aria-live="polite"></div>
   </section>
   <section class="part" id="p2"><p class="kick">Part 2</p><h2>The truth table</h2>
@@ -758,6 +759,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <div class="seg" role="group" aria-label="Outcome threshold" id="qcThr"><button type="button" aria-pressed="false" data-v="20">20% women or more</button><button type="button" aria-pressed="false" data-v="25">25% or more</button><button type="button" aria-pressed="true" data-v="30">30% or more</button></div>
     <div class="tblscroll"><table class="nxt" id="qcT"><thead><tr><th class="c">PR</th><th class="c">Wealthier half</th><th class="c">Early suffrage</th><th>With the outcome</th><th>Share</th></tr></thead><tbody></tbody></table></div>
     <p class="chips" id="qcChips" aria-live="polite"></p>
+    <div id="qcStrip"></div>
     <div class="nx-call" id="qcList" aria-live="polite"><p>Tap a row of the table to list its countries here.</p></div>
   </section>
   <section class="part" id="p3"><p class="kick">Part 3</p><h2>Reading the table</h2>
@@ -810,12 +812,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 (()=>{
 const R=[{"c":[1,1,1],"cases":[["Sweden",45.3],["Norway",38.2],["Finland",37.5],["Denmark",36.9],["Netherlands",36.7],["Spain",36.0],["Belgium",34.7],["Austria",33.9],["South Africa",32.8],["Iceland",30.2],["Bulgaria",26.3],["Luxembourg",23.3],["Latvia",21.0],["Poland",20.2],["Portugal",19.5],["Estonia",18.8],["Dominican Rep",17.4],["Czech Republic",17.0],["Slovakia",16.7],["Greece",14.0],["Ireland",13.3],["Chile",12.5],["Uruguay",12.1],["Romania",11.4],["El Salvador",10.7],["Brazil",8.6],["Turkey",4.4]]},{"c":[1,1,0],"cases":[["Costa Rica",35.1],["Argentina",33.7],["Switzerland",25.0],["Croatia",21.7],["Suriname",19.6],["Cyprus",16.1],["Israel",15.0],["Slovenia",12.2],["Malta",9.2],["Guatemala",8.2]]},{"c":[1,0,1],"cases":[["Sri Lanka",4.9]]},{"c":[1,0,0],"cases":[["Guyana",30.8],["Namibia",25.0],["Nicaragua",20.7],["Moldova",15.8],["Sierra Leone",14.5],["Guinea-Bissau",14.0],["Colombia",12.0],["Indonesia",11.3],["Cape Verde",11.1],["Sao Tome",9.1],["Benin",7.2],["Honduras",5.5]]},{"c":[0,1,1],"cases":[["Germany",32.8],["New Zealand",28.3],["Australia",24.7],["Lithuania",22.0],["Canada",21.1],["United Kingdom",18.1],["Panama",16.7],["United States",15.0],["France",12.2],["Jamaica",11.7],["St. Lucia",11.1],["Russia",9.8],["Thailand",7.2]]},{"c":[0,1,0],"cases":[["Grenada",26.7],["St. Vincent & Grenadine",22.7],["Mexico",22.6],["Bahamas",20.0],["Trinidad",19.4],["Dominica",19.4],["Barbados",13.3],["Korea South",13.0],["Italy",11.5],["Antigua & Barbuda",10.5],["Venezuela",9.7],["Hungary",9.1],["Japan",7.1],["Belize",6.7],["Mauritius",5.7],["Micronesia, Fed Stat",0.0],["Palau",0.0],["St. Kitts & Nevis",0.0]]},{"c":[0,0,1],"cases":[["Bolivia",19.2],["Philippines",15.3],["Kenya",7.1],["Mongolia",6.8],["Albania",6.4],["Armenia",5.3],["Ukraine",5.3]]},{"c":[0,0,0],"cases":[["Senegal",19.2],["Malawi",14.0],["Zambia",12.7],["Niger",12.4],["Lesotho",11.7],["Ghana",10.9],["Mali",10.2],["Cote d'Ivoire",8.5],["India",8.3],["Madagascar",6.9],["Nepal",5.9],["Nigeria",4.7],["Vanuatu",3.8],["Haiti",3.6],["Bangladesh",2.0],["Papua New Guinea",0.9],["Solomon Islands",0.0]]}];const $=NS.$;let thr=30,cur=-1;
 const N=R.reduce((a,r)=>a+r.cases.length,0);
-const ck=v=>v?'<span class="yes">Yes</span>':'<span class="no">No</span>';
+const ck=v=>v?'<span class="ck y">Yes</span>':'<span class="ck n">No</span>';
 function table(){
  const tb=$('qcT').tBodies[0];tb.textContent='';
  R.forEach((r,i)=>{const n=r.cases.length,k=r.cases.filter(c=>c[1]>=thr).length,sh=n?k/n:0;const tr=document.createElement('tr');tr.className='tap'+(i===cur?' cur':'');
-  tr.innerHTML='<td class="c">'+ck(r.c[0])+'</td><td class="c">'+ck(r.c[1])+'</td><td class="c">'+ck(r.c[2])+'</td><td><button type="button" class="rowb" aria-label="List the '+n+' countries in this row">'+k+' of '+n+'</button></td><td>'+Math.round(sh*100)+'%</td>';
-  tr.addEventListener('click',()=>{cur=i;table();list()});tb.appendChild(tr)});
+  tr.innerHTML='<td class="c">'+ck(r.c[0])+'</td><td class="c">'+ck(r.c[1])+'</td><td class="c">'+ck(r.c[2])+'</td><td class="strip"><button type="button" class="rowb" style="text-align:left" aria-label="'+k+' of '+n+' countries have the outcome. Show this row."><span class="ustrip">'+'<i class="on"></i>'.repeat(k)+'<i></i>'.repeat(n-k)+'</span><small>'+k+' of '+n+'</small></button></td><td>'+Math.round(sh*100)+'%</td>';
+  tr.addEventListener('click',()=>{cur=i;table();list();strip()});tb.appendChild(tr)});
  const all=[].concat(...R.map(r=>r.cases)),o=all.filter(c=>c[1]>=thr).length;
  $('qcChips').innerHTML='<span>Countries <b>'+N+'</b></span><span>With the outcome at '+thr+'% <b>'+o+'</b></span>';
 }
@@ -824,10 +826,31 @@ function list(){if(cur<0)return;const r=R[cur],nm=['PR','in the wealthier half',
  const y=r.cases.filter(c=>c[1]>=thr),n=r.cases.filter(c=>c[1]<thr);const f=a=>a.map(c=>c[0]+' ('+c[1].toFixed(1)+'%)').join(', ');
  $('qcList').innerHTML='<p><b>'+d[0].toUpperCase()+d.slice(1)+'.</b> This row holds '+r.cases.length+(r.cases.length===1?' country.':' countries.')+'</p>'+(y.length?'<p class="caselist"><b>At '+thr+'% or more:</b> '+f(y)+'</p>':'')+(n.length?'<p class="caselist"><b>Under '+thr+'%:</b> '+f(n)+'</p>':'');
 }
-NS.seg('qcThr',v=>{thr=+v;table();list()});
-const SAY={nec:'<p><b>Read down the outcome column.</b> Of the 14 countries that reach 30%, 13 have PR and 1 does not. PR is close to necessary, since the outcome almost never happens without it.</p>',
- suf:'<p><b>Read across the PR row.</b> Of the 50 countries with PR, only 13 reach 30% and 37 do not. PR is far from sufficient, since most countries that have it don\'t reach the outcome.</p>'};
-NS.seg('qcQ',v=>{document.querySelectorAll('#qc22 td[data-c]').forEach(td=>td.classList.toggle('hit',v==='nec'?'ac'.includes(td.dataset.c):'ab'.includes(td.dataset.c)));$('qcNSsay').innerHTML=SAY[v]});
+NS.seg('qcThr',v=>{thr=+v;table();list();strip()});
+const SAY={nec:'<p><b>Look only at the countries that reached 30%.</b> Of those 14, 13 have PR and 1 does not. PR is close to necessary, since the outcome almost never happens without it.</p>',
+ suf:'<p><b>Look only at the countries with PR.</b> Of those 50, only 13 reach 30% and 37 do not. PR is far from sufficient, since most countries that have it don\'t reach the outcome.</p>'};
+function grid22(q){const W=360,H=196,s=NS.svg('qc22',W,H,'105 democracies as dots in four groups: 13 with PR and 30% women or more, 37 with PR and under 30%, 1 without PR and 30% or more, and 54 without PR and under 30%.');
+ const CA=12,CB=142,P=11,cells=[[13,CA,10,'u2',0,0],[37,CB,19,'u1',0,1],[1,CA,10,'u2',1,0],[54,CB,19,'u1',1,1]],Y=[72,160];
+ NS.el('text',{x:CA,y:13,class:'b',text:'30% or more'},s);NS.el('text',{x:CB,y:13,class:'b',text:'Under 30%'},s);
+ NS.el('line',{class:'gridl',x1:4,x2:356,y1:20,y2:20},s);NS.el('line',{class:'gridl',x1:4,x2:356,y1:108,y2:108},s);
+ [['PR system, 50 countries',37],['No PR system, 55 countries',125]].forEach(r=>NS.el('text',{x:CA,y:r[1],class:'b',text:r[0]},s));
+ cells.forEach(c=>{const on=q==='nec'?c[5]===0:c[4]===0;const y0=Y[c[4]];
+  for(let i=0;i<c[0];i++)NS.el('circle',{class:c[3]+(on?'':' udim'),cx:c[1]+4.5+(i%c[2])*P,cy:y0+Math.floor(i/c[2])*P,r:4.5},s);
+  NS.el('text',{x:c[1],y:y0-11,class:'big',text:c[0],opacity:on?1:.4},s)});
+ if(q==='nec'){NS.el('rect',{class:'frame',x:5,y:44,width:122,height:56},s);NS.el('rect',{class:'frame',x:5,y:132,width:122,height:60},s)}else NS.el('rect',{class:'frame',x:5,y:44,width:350,height:56},s);
+}
+NS.seg('qcQ',v=>{grid22(v);$('qcNSsay').innerHTML=SAY[v]});
+/* one row's countries along the outcome, with the bar they have to clear */
+function strip(){const host=$('qcStrip');if(cur<0){host.textContent='';return}
+ const r=R[cur],W=360,H=150,L=12,R2=348,B=112,s=NS.svg(host,W,H,'Women\u2019s share of lower-house seats for the '+r.cases.length+' countries in this row, with the '+thr+'% bar marked.');
+ const x=NS.lin(0,50,L,R2);NS.el('rect',{class:'band',x:x(thr),y:8,width:R2-x(thr),height:B-8},s);
+ [0,10,20,30,40,50].forEach(t=>{NS.el('line',{class:'axis',x1:x(t),x2:x(t),y1:B,y2:B+4},s);NS.el('text',{x:x(t),y:B+17,'text-anchor':'middle',text:t+'%'},s)});
+ NS.el('line',{class:'axis',x1:L,x2:R2,y1:B,y2:B},s);NS.el('line',{class:'dash',x1:x(thr),x2:x(thr),y1:8,y2:B},s);
+ NS.lab(s,x(thr)+5,18,thr+'% bar','start','sm');
+ const used=[];r.cases.slice().sort((a,b)=>a[1]-b[1]).forEach(c=>{const px=x(c[1]);let lv=0;while(used.some(u=>u[1]===lv&&Math.abs(u[0]-px)<9.4))lv++;used.push([px,lv]);
+  NS.el('circle',{class:(c[1]>=thr?'u2':'u1'),cx:px,cy:B-7-lv*9.6,r:4.4,stroke:'var(--surface)','stroke-width':1},s)});
+ const top=r.cases[0],tx=x(top[1]),ml=Math.max(...used.filter(u=>Math.abs(u[0]-tx)<60).map(u=>u[1]));NS.lab(s,Math.min(tx+4,R2),B-18-ml*9.6,top[0]+' '+top[1].toFixed(1)+'%','end','sm');
+ NS.el('text',{x:(L+R2)/2,y:H-4,'text-anchor':'middle',class:'b',text:'Women\u2019s share of lower-house seats, 2005'},s)}
 })();
 </script>
 <script id="presentjs" src="assets/js/presentjs.js"></script>

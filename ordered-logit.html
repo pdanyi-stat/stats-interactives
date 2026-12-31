@@ -754,10 +754,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <p class="lede">Ordered logistic regression (ordered logit) pictures a smooth underlying attitude that the survey question cuts into seven pieces.</p></section>
   <section class="rs-p dcard" id="olCut">
     <h3>One slope and several cutpoints</h3>
-    <p class="p">The dashed lines are the cutpoints the model estimated, and the hill is where one party group is expected to fall. The area between two cutpoints is the share expected to give that answer. Choose a group to slide the hill.</p>
+    <p class="p">The dashed lines are the cutpoints the model estimated, and the hill is where one party group is expected to fall. The area between two cutpoints is the share expected to give that answer. Choose a group, or slide the hill yourself.</p>
     <div class="seg" role="group" aria-label="Party group" id="olGrp"><button type="button" aria-pressed="true" data-v="Rep">Republicans</button><button type="button" aria-pressed="false" data-v="Ind">Independents</button><button type="button" aria-pressed="false" data-v="Dem">Democrats</button></div>
-    <div id="olCurve"></div>
-    <p class="chips" id="olChips" aria-live="polite"></p>
+    <label class="rng" for="olMu"><span>Where the hill sits</span><input type="range" id="olMu" min="-1.5" max="3.5" step="0.02" value="0"></label>
+    <div id="olCurve" aria-live="polite"></div>
     <p class="p">The cutpoints are not evenly spaced, and one slope moves all seven shares at once.</p>
   </section>
   <section class="part" id="p3"><p class="kick">Part 3</p><h2>Reading the results</h2>
@@ -805,35 +805,42 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 <script id="nextstepsjs" src="assets/js/nextsteps.js"></script>
 <script>
 (()=>{
-const D={"counts":{"Rep":[297,306,473,525,257,92,150],"Ind":[18,16,32,59,49,22,74],"Dem":[32,27,102,403,631,461,705]},"pred":{"Rep":[0.1416101702497532,0.13737908888680805,0.2213999157655585,0.2685119500356845,0.1366615571816978,0.04707189251010402,0.0473654253703939],"Ind":[0.03617336315297879,0.04473349849780656,0.1046638843176247,0.2452529366274297,0.25485904138689724,0.13496334040245694,0.17935393561480606],"Dem":[0.016920511174082824,0.021883159958465723,0.05580429335048973,0.1630711887203401,0.24243012493339983,0.17713926106014544,0.3227514608030764]},"cuts":[-1.801980340853758,-0.949480750987462,0.001556699922843352,1.2021167355702056,2.2606201871277785,3.0013388427439183],"b":{"Dem":2.260183074573706,"Ind":1.4806080768118481}};
+const D={"counts":{"Rep":[297,306,473,525,257,92,150],"Ind":[18,16,32,59,49,22,74],"Dem":[32,27,102,403,631,461,705]},"pred":{"Rep":[0.1416101702497532,0.13737908888680805,0.2213999157655585,0.2685119500356845,0.1366615571816978,0.04707189251010402,0.0473654253703939],"Ind":[0.03617336315297879,0.04473349849780656,0.1046638843176247,0.2452529366274297,0.25485904138689724,0.13496334040245694,0.17935393561480606],"Dem":[0.016920511174082824,0.021883159958465723,0.05580429335048973,0.1630711887203401,0.24243012493339983,0.17713926106014544,0.3227514608030764]},"cuts":[-1.801980340853758,-0.949480750987462,0.001556699922843352,1.2021167355702056,2.2606201871277785,3.0013388427439183],"b":{"Dem":2.260183074573706,"Ind":1.4806080768118481}};const $=NS.$;
 const G=[['Dem','Democrats'],['Ind','Independents'],['Rep','Republicans']];
 const tot=g=>D.counts[g].reduce((a,b)=>a+b,0);
 const shares=(g,mode)=>mode==='pred'?D.pred[g]:D.counts[g].map(v=>v/tot(g));
-function legend(id){NS.$(id).innerHTML=[1,2,3,4,5,6,7].map(k=>'<span><i class="sw" style="background:var(--o'+k+')"></i>'+k+(k===1?', many fewer services':k===7?', many more services':'')+'</span>').join('')}
+function legend(id){$(id).innerHTML=[1,2,3,4,5,6,7].map(k=>'<span><i class="sw" style="background:var(--o'+k+')"></i>'+k+(k===1?', many fewer services':k===7?', many more services':'')+'</span>').join('')}
+function strip(s,sh,y,h){let x=4;sh.forEach((p,k)=>{const w=p*352;NS.el('rect',{class:'seg1',x:x,y:y,width:Math.max(w,0.5),height:h,fill:'var(--o'+(k+1)+')'},s);
+ if(w>=24)NS.el('text',{x:x+w/2,y:y+h/2+4.5,'text-anchor':'middle',class:'halo',text:Math.round(p*100)+'%'},s);x+=w})}
 function bars(host,mode){
- const W=360,H=186,s=NS.svg(host,W,H,'Share of each party group at each answer on the seven-point services scale, '+(mode==='pred'?'as the model predicts.':'as respondents answered.'));
- G.forEach(([g,name],i)=>{const y=6+i*60;NS.el('text',{x:4,y:y+12,class:'b',text:name+' (n = '+tot(g).toLocaleString('en-US')+')'},s);
-  let x=4;shares(g,mode).forEach((p,k)=>{const w=p*352;NS.el('rect',{class:'seg1',x:x,y:y+19,width:Math.max(w,0.5),height:26,fill:'var(--o'+(k+1)+')'},s);
-   if(w>=25)NS.el('text',{x:x+w/2,y:y+37,'text-anchor':'middle',class:'halo sm',text:Math.round(p*100)+'%'},s);x+=w})});
+ const W=360,H=232,s=NS.svg(host,W,H,'Share of each party group at each answer on the seven-point services scale, '+(mode==='pred'?'as the model predicts.':'as respondents answered.'));
+ G.forEach(([g,name],i)=>{const y=4+i*78;NS.el('text',{x:4,y:y+13,class:'b',text:name+' (n = '+tot(g).toLocaleString('en-US')+')'},s);strip(s,shares(g,mode),y+21,40)});
 }
 legend('olLeg1');legend('olLeg2');bars('olBars1','act');
 NS.seg('olMode',v=>bars('olBars2',v));
 const MU={Rep:0,Ind:D.b.Ind,Dem:D.b.Dem},NAME={Rep:'Republicans',Ind:'Independents',Dem:'Democrats'};
-const pdf=z=>{const e=Math.exp(-z);return e/((1+e)*(1+e))};
-function curve(g){
- const W=360,H=214,x0=-7,x1=9,s=NS.svg('olCurve',W,H,'The underlying attitude toward services with six cutpoints and the expected spread of '+NAME[g]+'.');
- const x=NS.lin(x0,x1,6,354),y=NS.lin(0,0.25,170,40),mu=MU[g],edges=[x0].concat(D.cuts,[x1]);
+const pdf=z=>{const e=Math.exp(-z);return e/((1+e)*(1+e))},cdf=z=>1/(1+Math.exp(-z));
+const inp=$('olMu');
+function curve(mu){
+ const who=Object.keys(MU).find(g=>Math.abs(MU[g]-mu)<0.011);
+ const W=360,H=318,x0=-7,x1=9,AX=196,s=NS.svg('olCurve',W,H,'The underlying attitude toward services with six cutpoints and a hill centered at '+NS.fmt(mu,2)+(who?', where the model places '+NAME[who]:'')+'.');
+ const x=NS.lin(x0,x1,6,354),y=NS.lin(0,0.25,AX,44),edges=[x0].concat(D.cuts,[x1]);
  for(let k=0;k<7;k++){const a=edges[k],b=edges[k+1],pts=[[x(a),y(0)]];for(let i=0;i<=24;i++){const z=a+(b-a)*i/24;pts.push([x(z),y(pdf(z-mu))])}pts.push([x(b),y(0)]);
   NS.el('path',{d:NS.path(pts)+'Z',fill:'var(--o'+(k+1)+')',class:'seg1'},s);
-  const mid=k===0?(D.cuts[0]-1.1):k===6?(D.cuts[5]+1.1):(a+b)/2;NS.el('text',{x:x(mid),y:26,'text-anchor':'middle',class:'b',text:k+1},s)}
- D.cuts.forEach(c=>NS.el('line',{class:'dash',x1:x(c),x2:x(c),y1:32,y2:170},s));
- NS.el('line',{class:'axis',x1:6,x2:354,y1:170,y2:170},s);
- NS.el('text',{x:x(mu),y:186,'text-anchor':'middle',class:'b',text:'\u25B2 '+NAME[g]},s);
- NS.el('text',{x:6,y:206,class:'sm',text:'\u2190 fewer services'},s);NS.el('text',{x:354,y:206,'text-anchor':'end',class:'sm',text:'more services \u2192'},s);
+  const mid=k===0?(D.cuts[0]-1.1):k===6?(D.cuts[5]+1.1):(a+b)/2;NS.el('text',{x:x(mid),y:30,'text-anchor':'middle',class:'big',text:k+1},s)}
+ D.cuts.forEach(c=>NS.el('line',{class:'dash',x1:x(c),x2:x(c),y1:36,y2:AX},s));
+ NS.el('line',{class:'axis',x1:6,x2:354,y1:AX,y2:AX},s);
+ [['Rep','Rep.',0],['Ind','Ind.',12],['Dem','Dem.',0]].forEach(([g,t,dy])=>{NS.el('line',{class:'axis',x1:x(MU[g]),x2:x(MU[g]),y1:AX,y2:AX+6+dy},s);NS.el('text',{x:x(MU[g])+(g==='Rep'?-3:g==='Dem'?3:0),y:AX+18+dy,'text-anchor':g==='Rep'?'end':g==='Dem'?'start':'middle',class:who===g?'b':'sm',text:t},s)});
+ NS.el('path',{class:'knob',d:'M'+x(mu)+','+(AX-1)+'l-7,11h14z'},s);
+ NS.el('text',{x:6,y:AX+18,class:'sm',text:'\u2190 fewer services'},s);NS.el('text',{x:354,y:AX+18,'text-anchor':'end',class:'sm',text:'more services \u2192'},s);
  NS.el('text',{x:6,y:12,class:'sm',text:'Answer on the 1 to 7 scale'},s);
- NS.$('olChips').innerHTML=D.pred[g].map((p,k)=>'<span>'+(k+1)+' <b>'+Math.round(p*100)+'%</b></span>').join('');
+ const sh=edges.slice(1).map((e,k)=>(k===6?1:cdf(e-mu))-(k===0?0:cdf(edges[k]-mu)));
+ NS.el('text',{x:4,y:AX+58,class:'b',text:'Predicted share at each answer'+(who?', '+NAME[who]:'')},s);strip(s,sh,AX+66,40);
 }
-NS.seg('olGrp',curve);
+function setMu(v,fromSeg){inp.value=v;curve(+inp.value);const m=+inp.value;document.querySelectorAll('#olGrp button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(MU[b.dataset.v]-m)<0.011?'true':'false'))}
+document.querySelectorAll('#olGrp button').forEach(b=>b.addEventListener('click',()=>{curve(MU[b.dataset.v]);inp.value=MU[b.dataset.v];document.querySelectorAll('#olGrp button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'))}));
+inp.addEventListener('input',()=>setMu(+inp.value));
+curve(MU.Rep);inp.value=0;
 })();
 </script>
 <script id="presentjs" src="assets/js/presentjs.js"></script>
