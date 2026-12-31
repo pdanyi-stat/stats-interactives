@@ -19,14 +19,14 @@ html.rs.rs :is(input:not([type]),input[type=number],input[type=text],textarea):n
 html.rs.rs select:not(:is(.skwrap,.paper,.sheet,.exam) *){border-color:var(--el-wellline)}
 
 /* ===== 3. buttons answer the finger ===== */
-html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn,.topnav.rv .pill){transition:filter .12s ease,transform .06s ease}
+html.rs :is(button.rs-cn,button.rs-cx,a.rs-cn,a.rs-cx,.seg > label,a.dsbtn,.topnav.rv .pill){transition:filter .12s ease,transform .06s ease}
 @media (hover:hover){
-  html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn,.topnav.rv .pill):hover{filter:brightness(.96)}
-  html.rs :is(button.primary,button.pri,button[aria-pressed="true"],a.dsbtn).rs-cn:hover{filter:brightness(1.12)}
+  html.rs :is(button.rs-cn,button.rs-cx,a.rs-cn,a.rs-cx,.seg > label,a.dsbtn,.topnav.rv .pill):hover{filter:brightness(.96)}
+  html.rs :is(button.primary,button.pri,button[aria-pressed="true"],a.dsbtn):is(.rs-cn,.rs-cx):hover{filter:brightness(1.12)}
 }
-html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn):active{transform:translateY(1px);filter:brightness(.93)}
-@media (prefers-reduced-motion:reduce){html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn,.topnav.rv .pill){transition:none}
-  html.rs :is(button.rs-cn,a.rs-cn,.seg > label,a.dsbtn):active{transform:none}}
+html.rs :is(button.rs-cn,button.rs-cx,a.rs-cn,a.rs-cx,.seg > label,a.dsbtn):active{transform:translateY(1px);filter:brightness(.93)}
+@media (prefers-reduced-motion:reduce){html.rs :is(button.rs-cn,button.rs-cx,a.rs-cn,a.rs-cx,.seg > label,a.dsbtn,.topnav.rv .pill){transition:none}
+  html.rs :is(button.rs-cn,button.rs-cx,a.rs-cn,a.rs-cx,.seg > label,a.dsbtn):active{transform:none}}
 
 /* ===== 4. message boxes take the small cut, like every other box ===== */
 html.rs :is(div.info,div.plive,p.callout,p.enow,p.why4,div.pbox,p.say2,p.verdict,p.flag,p.sp-exp,div.fbk,p.say.dverdict,div.gapnote,div.cbnote,p.jbback,div.cocard,div.bhout,div.oout,div.overd,div.jbcall,p.explain,p.qchk){

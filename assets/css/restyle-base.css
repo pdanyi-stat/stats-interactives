@@ -64,6 +64,17 @@ html.rs :is(button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.
 html.rs .rs-cn{background-image:linear-gradient(to bottom right,transparent calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071 + var(--rs-bw,1px)),transparent 0),
   linear-gradient(to top left,transparent calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071),var(--rs-ce,var(--axis)) calc(var(--rs-cs,6px) * .7071 + var(--rs-bw,1px)),transparent 0)!important;
   background-position:0 0,100% 100%!important;background-size:var(--rs-cs,6px) var(--rs-cs,6px)!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+/* rule: the cut edges are drawn as two hairlines of the box's OWN border (border-top:inherit), so no page rule can erase them and every state -- hover, press, focus, selected, disabled -- keeps them. This is the strict rule; the .rs-cn gradient below is only the fallback for boxes that cannot carry pseudo-elements. */
+html.rs .rs-cx{position:relative}
+html.rs .rs-cx::before,html.rs .rs-cx::after{content:""!important;display:block!important;position:absolute!important;box-sizing:content-box!important;
+  width:calc(var(--rs-cs,var(--rs-cut-sm,6px)) * 1.4143)!important;height:0!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;
+  border:0 solid transparent!important;border-top:inherit!important;background:none!important;box-shadow:none!important;clip-path:none!important;filter:none!important;opacity:1!important;
+  pointer-events:none!important;z-index:2!important;transform-origin:0 0!important;animation:none!important;transition:none!important}
+/* an absolutely placed pseudo-element starts at the padding box, so both are pushed back out to the border box, which is where the cut is made */
+html.rs .rs-cx::before{left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  transform:translate(calc(-1 * var(--rs-bw,1px)),calc(-1 * var(--rs-bw,1px))) translateY(var(--rs-cs,var(--rs-cut-sm,6px))) rotate(-45deg)!important}
+html.rs .rs-cx::after{left:100%!important;top:100%!important;right:auto!important;bottom:auto!important;
+  transform:translate(var(--rs-bw,1px),var(--rs-bw,1px)) translateY(calc(-1 * var(--rs-cs,var(--rs-cut-sm,6px)))) rotate(135deg)!important}
 /* rule: any other box with rounded corners gets the same cut, top-left and bottom-right. 6px on small boxes, 12px on large ones (tagged by script) */
 html.rs .rs-ch{border-radius:0!important;clip-path:polygon(var(--rs-cs,6px) 0,100% 0,100% calc(100% - var(--rs-cs,6px)),calc(100% - var(--rs-cs,6px)) 100%,0 100%,0 var(--rs-cs,6px))}
 /* rule: grouped controls are separate buttons 4px apart. The group itself has no frame, so no faint line shows in the cut corners */
