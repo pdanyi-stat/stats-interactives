@@ -154,3 +154,11 @@ svg.nx .pp2{fill:var(--s2)}
 .tilebox svg.nx{max-width:330px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--o1:color-mix(in srgb,var(--s1) 26%,var(--surface));--o2:color-mix(in srgb,var(--s1) 40%,var(--surface));--o3:color-mix(in srgb,var(--s1) 58%,var(--surface))}}
 :root[data-theme="dark"]{--o1:color-mix(in srgb,var(--s1) 26%,var(--surface));--o2:color-mix(in srgb,var(--s1) 40%,var(--surface));--o3:color-mix(in srgb,var(--s1) 58%,var(--surface))}
+.nx-stage rect.day{transition:fill .18s linear,transform .75s cubic-bezier(.3,.7,.2,1)}
+.nx-stage rect.day.h1{fill:var(--st3)}
+.nx-stage rect.day.h2{fill:#6E7781}
+.nx-stage g.fade{transition:opacity .3s linear}
+@media (prefers-reduced-motion:reduce){.nx-stage g.fade{transition:none}}
+.legend.onstage i.s3{width:11px;height:11px;background:#D9B24A}.legend.onstage i.s0{width:11px;height:11px;background:#6E7781}
+:root[data-cb="1"] .legend.onstage i.s3{background:#5DA9D6}
+.seg button:disabled{opacity:.5}

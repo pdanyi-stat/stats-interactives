@@ -753,20 +753,20 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
     <p class="lede">Here is one published study for each common source of luck.</p></section>
   <section class="rs-p dcard" id="neLottery">
     <h3>A real lottery</h3>
-    <p class="p">The 1969 draft lottery gave each birth date a number, and men with low numbers were the most likely to be drafted for Vietnam. Erikson and Stoker (2011) found that men with low numbers became more antiwar, more liberal, and more Democratic in their voting than men with safe numbers. A birth date has nothing to do with politics, so the difference can be credited to the threat of the draft.</p>
-    <div class="nx-stage"><div id="neLot"></div></div>
+    <p class="p">The 1969 draft lottery gave each birth date a number, and men with low numbers were the most likely to be drafted for Vietnam (Erikson and Stoker 2011). Draw the lottery, and then walk through the four steps.</p>
     <div class="btnrow"><button type="button" id="neDraw" class="primary">Draw the lottery</button><button type="button" id="neClr">Clear</button></div>
-    <p class="legend onstage"><span><i class="s2"></i>called, numbers 1 to 195</span><span><i class="s1"></i>not called</span></p>
-    <p class="chips" id="neLotChips" aria-live="polite"></p>
-    <p class="p">Each tile is one birth date, and the call-up for 1970 reached number 195. Every press makes a fresh drawing, so the dates here won't match the real ones from 1969. About half of the dates in each half of the year are called in nearly every drawing, which is what sorting by luck looks like.</p>
+    <div class="seg" role="group" aria-label="Steps of the lottery example" id="neStep"><button type="button" aria-pressed="false" data-v="1">1. Draw</button><button type="button" aria-pressed="false" data-v="2">2. Sort</button><button type="button" aria-pressed="false" data-v="3">3. Compare</button><button type="button" aria-pressed="false" data-v="4">4. Conclude</button></div>
+    <div class="nx-stage"><div id="neLot"></div></div>
+    <p class="legend onstage" id="neLotLeg"></p>
+    <div class="nx-call" id="neLotSay" aria-live="polite"></div>
   </section>
   <section class="rs-p dcard" id="neBorder">
     <h3>A border drawn for other reasons</h3>
     <p class="p">The border between Zambia and Malawi was drawn in the colonial era for administrative reasons, and it splits the Chewa and Tumbuka peoples (Posner 2004, from <a href="case-selection.html">Choosing cases to compare</a>).</p>
+    <div class="seg" role="group" aria-label="Steps of the border example" id="neBStep"><button type="button" aria-pressed="true" data-v="1">1. The line</button><button type="button" aria-pressed="false" data-v="2">2. Alike</button><button type="button" aria-pressed="false" data-v="3">3. What differs</button><button type="button" aria-pressed="false" data-v="4">4. Conclude</button></div>
     <div id="neMap"></div>
-    <p class="legend"><span><i class="sq1"></i>Chewa</span><span><i class="sq2"></i>Tumbuka</span><span><i class="sq0"></i>everyone else</span><span><i class="ld"></i>the border</span></p>
-    <p class="nx-hint">Each square is 1% of the country's people.</p>
-    <p class="p">Culture is the same on both sides, so it can't explain the difference. Posner points to the size of the groups, which makes them useful political bases in Malawi and not in Zambia.</p>
+    <p class="legend" id="neMapLeg"></p>
+    <div class="nx-call" id="neMapSay" aria-live="polite"></div>
   </section>
   <section class="rs-p dcard" id="neObs">
     <h3>An assignment that was close to arbitrary</h3>
@@ -826,25 +826,67 @@ const star=(s,x,y)=>{let d='';for(let i=0;i<10;i++){const r=i%2?2.6:6,a=-Math.PI
  const s=NS.svg(t[0],300,62,t[3]);
  [[t[1],'pp2',8,'treated'],[t[2],'pp1',162,'not treated']].forEach(g=>{g[0].forEach((st,i)=>{const px=g[2]+10+i*22;person(s,px,34,g[1]);if(st)star(s,px,12)});NS.el('text',{x:g[2]+65,y:59,'text-anchor':'middle',class:'sm',text:g[3]},s)});
  NS.el('line',{class:'gridl',x1:150,x2:150,y1:4,y2:48},s)});
-(()=>{const host=$('neLot'),N='http://www.w3.org/2000/svg',DM=[31,29,31,30,31,30,31,31,30,31,30,31],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- const W=360,H=186,X0=36,PX=10.3,Y0=22,PY=13.4;host.textContent='';
- const s=NS.el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'A calendar of 366 birth dates. After a drawing, the 195 dates with the lowest numbers are marked as called.'},host);
- [1,10,20,31].forEach(d=>NS.el('text',{x:X0+(d-1)*PX+4.5,y:14,'text-anchor':'middle',text:d},s));
- const cells=[];DM.forEach((n,m)=>{NS.el('text',{x:6,y:Y0+m*PY+9,class:'b',text:MN[m]},s);for(let d=0;d<n;d++)cells.push({m:m,r:NS.el('rect',{class:'day',x:X0+d*PX,y:Y0+m*PY,width:9,height:10.6,rx:1.5},s)})});
- let draws=0;
- function chips(c1,c2){$('neLotChips').innerHTML=draws?'<span>Dates called <b>195 of 366</b></span><span>Called, January to June <b>'+c1+' of 182</b></span><span>Called, July to December <b>'+c2+' of 184</b></span><span>Drawings <b>'+draws+'</b></span>':'<span>Dates called <b>0 of 366</b></span>'}
+/* the draft lottery, walked through in four steps */
+(()=>{const host=$('neLot'),DM=[31,29,31,30,31,30,31,31,30,31,30,31],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const W=360,H=226,X0=36,PX=10.3,Y0=22,PY=13.4,BX=[14,190],BY=24,QX=10.3,QY=11.6;host.textContent='';
+ const s=NS.el('svg',{viewBox:'0 0 '+W+' '+H,role:'img'},host);
+ const gCal=NS.el('g',{class:'fade'},s),gBlk=NS.el('g',{class:'fade',opacity:0},s);
+ [1,10,20,31].forEach(d=>NS.el('text',{x:X0+(d-1)*PX+4.5,y:14,'text-anchor':'middle',text:d},gCal));
+ const cells=[];DM.forEach((n,m)=>{NS.el('text',{x:6,y:Y0+m*PY+9,class:'b',text:MN[m]},gCal);for(let d=0;d<n;d++)cells.push({m:m,hx:X0+d*PX,hy:Y0+m*PY,r:NS.el('rect',{class:'day',x:0,y:0,width:9,height:10.6,rx:1.5},s)})});
+ const T=[0,1].map(k=>[NS.el('text',{x:BX[k],y:14,class:'b'},gBlk),NS.el('text',{x:BX[k],y:194,class:'b'},gBlk),NS.el('text',{x:BX[k],y:210},gBlk)]);
+ const gEnd=NS.el('g',{class:'fade',opacity:0},s);
+ let order=null,step=0,a=0,b=0;const bs=[...document.querySelectorAll('#neStep button')];
+ const put=(c,x,y,d)=>{c.r.style.transitionDelay=d||'0s';c.r.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'};
+ const pct=(k,n)=>Math.round(k/n*100)+'%';
+ const SAY=[()=>'<p>Press <b>Draw the lottery</b> to give each of the 366 birth dates a number.</p>',
+  ()=>'<p><b>Step 1.</b> Each tile is one birth date, and the call-up for 1970 reached number 195. This is a fresh drawing, so the dates won\'t match the real ones from 1969.</p>',
+  ()=>'<p><b>Step 2.</b> Sorting by number makes two groups, the 195 dates that were called and the 171 that were not. Nobody chose a group, and nothing about a man put him in one.</p>',
+  ()=>'<p><b>Step 3.</b> Luck should leave the two groups alike in everything that came before. We can check one trait on the board, the half of the year a man was born in. January through June holds '+a+' of the 195 called dates ('+pct(a,195)+') and '+b+' of the 171 others ('+pct(b,171)+').</p>',
+  ()=>'<p><b>Step 4.</b> The groups were alike beforehand, and only the risk of being drafted differed. Erikson and Stoker (2011) found that the men with called numbers ended up more antiwar, more liberal, and more Democratic, so that difference can be credited to the draft.</p>'];
+ const LEG=['','<span><i class="s2"></i>called, numbers 1 to 195</span><span><i class="s1"></i>not called</span>','<span><i class="s2"></i>called, numbers 1 to 195</span><span><i class="s1"></i>not called</span>','<span><i class="s3"></i>born January to June</span><span><i class="s0"></i>born July to December</span>','<span><i class="s2"></i>called, numbers 1 to 195</span><span><i class="s1"></i>not called</span>'];
+ function render(){
+  bs.forEach((bt,k)=>{bt.disabled=!order;bt.setAttribute('aria-pressed',order&&k+1===step?'true':'false')});
+  $('neLotSay').innerHTML=SAY[step]();$('neLotLeg').innerHTML=LEG[step];
+  gCal.setAttribute('opacity',step<=1?1:0);gBlk.setAttribute('opacity',step>=2?1:0);gEnd.setAttribute('opacity',step===4?1:0);
+  s.setAttribute('aria-label',step<=1?'A calendar of 366 birth dates.'+(order?' The 195 dates with the lowest numbers are marked as called.':''):'The 366 birth dates sorted into two groups, 195 called and 171 not called.'+(step===3?' January to June birthdays are '+a+' of the called and '+b+' of the others.':''));
+  if(!order){cells.forEach(c=>{put(c,c.hx,c.hy);c.r.setAttribute('class','day')});return}
+  const grp=[order.slice(0,195),order.slice(195)];
+  if(step===1){order.forEach((ci,k)=>{const c=cells[ci];put(c,c.hx,c.hy);c.r.setAttribute('class','day '+(k<195?'in':'out'))});return}
+  grp.forEach((g,gi)=>{const list=step===3?g.slice().sort((p,q)=>(cells[p].m<6?0:1)-(cells[q].m<6?0:1)):g;
+   list.forEach((ci,k)=>{const c=cells[ci];put(c,BX[gi]+(k%15)*QX,BY+Math.floor(k/15)*QY,(k/195*0.35).toFixed(3)+'s');c.r.setAttribute('class','day '+(step===3?(c.m<6?'h1':'h2'):(gi?'out':'in')))})});
+  T[0][0].textContent='Called, 195 dates';T[1][0].textContent='Not called, 171 dates';
+  T[0][1].textContent=step===3?'Jan to Jun: '+a+' ('+pct(a,195)+')':step===4?'faced the draft':'';T[1][1].textContent=step===3?'Jan to Jun: '+b+' ('+pct(b,171)+')':step===4?'safe from it':'';
+  T[0][2].textContent=step===4?'more antiwar later':'';T[1][2].textContent=step===4?'the comparison group':'';
+ }
  $('neDraw').addEventListener('click',()=>{const idx=cells.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
-  let c1=0,c2=0;draws++;cells.forEach(c=>{c.r.style.transitionDelay='0s';c.r.setAttribute('class','day')});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>idx.forEach((ci,k)=>{const c=cells[ci],inn=k<195;if(inn){if(c.m<6)c1++;else c2++}c.r.style.transitionDelay=(k/366*0.9).toFixed(3)+'s';c.r.setAttribute('class','day '+(inn?'in':'out'))})));
-  let a=0,b=0;idx.slice(0,195).forEach(ci=>{if(cells[ci].m<6)a++;else b++});chips(a,b)});
- $('neClr').addEventListener('click',()=>{draws=0;cells.forEach(c=>{c.r.style.transitionDelay='0s';c.r.setAttribute('class','day')});chips()});chips();
+  order=idx;a=idx.slice(0,195).filter(ci=>cells[ci].m<6).length;b=182-a;step=1;
+  cells.forEach(c=>{c.r.setAttribute('class','day');put(c,c.hx,c.hy)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{render();order.forEach((ci,k)=>{cells[ci].r.style.transitionDelay=(k/366*0.9).toFixed(3)+'s'})}))});
+ bs.forEach((bt,k)=>bt.addEventListener('click',()=>{if(!order)return;step=k+1;render()}));
+ $('neClr').addEventListener('click',()=>{order=null;step=0;render()});render();
 })();
-(()=>{const W=360,H=232,s=NS.svg('neMap',W,H,'Two grids of 100 squares, one for each country. In Zambia 7 squares are Chewa and 4 are Tumbuka. In Malawi 28 squares are Chewa and 12 are Tumbuka.');
- NS.el('line',{class:'dash',x1:180,x2:180,y1:4,y2:H-4},s);
- [['Zambia',12,7,4,'Allies'],['Malawi',196,28,12,'Adversaries']].forEach(c=>{
-  NS.el('text',{x:c[1],y:16,class:'big',text:c[0]},s);
-  for(let i=0;i<100;i++){const col=Math.floor(i/10),row=i%10;NS.el('rect',{class:i<c[2]?'u1':i<c[2]+c[3]?'u2':'u0',x:c[1]+col*15.2,y:26+row*15.2,width:13.4,height:13.4},s)}
-  NS.el('text',{x:c[1],y:196,class:'b',text:'Chewa '+c[2]+'%, Tumbuka '+c[3]+'%'},s);NS.el('text',{x:c[1],y:214,class:'big',text:c[4]},s)})})();
+/* the Zambia and Malawi border, walked through in four steps */
+(()=>{const W=360;
+ const SAY=['<p><b>Step 1.</b> Each people has villages on both sides of the line, and which country a village landed in had nothing to do with its culture.</p>',
+  '<p><b>Step 2.</b> The villages that face each other across the border share a language and customs, so the cultural difference between Chewas and Tumbukas is the same in both countries.</p>',
+  '<p><b>Step 3.</b> What the line changed is the size of each group within its country. Each square is 1% of a country\'s people.</p>',
+  '<p><b>Step 4.</b> Chewas and Tumbukas are political allies in Zambia and adversaries in Malawi. Culture is the same on both sides, so it can\'t explain that. Posner points to size, since only in Malawi is each group large enough to be a political base of its own.</p>'];
+ const LEG=['<span><i class="pt"></i>Chewa</span><span><i class="pt p"></i>Tumbuka</span><span><i class="ld"></i>the border</span>','','<span><i class="sq1"></i>Chewa</span><span><i class="sq2"></i>Tumbuka</span><span><i class="sq0"></i>everyone else</span><span><i class="ld"></i>the border</span>',''];LEG[1]=LEG[0];LEG[3]=LEG[0]+'<span><i class="l3"></i>political relationship</span>';
+ function villages(s,st){const H=250,RY=[78,178],CX=[92,268];
+  NS.el('line',{class:'dash',x1:180,x2:180,y1:4,y2:H-4},s);
+  NS.el('text',{x:12,y:16,class:'big',text:'Zambia'},s);NS.el('text',{x:348,y:16,'text-anchor':'end',class:'big',text:'Malawi'},s);
+  [['Chewa','pp1'],['Tumbuka','pp2']].forEach((g,r)=>CX.forEach(cx=>{[-36,-18,0,18,36].forEach((dx,i)=>person(s,cx+dx,RY[r]+(i%2?-4:4),g[1]));NS.el('text',{x:cx,y:RY[r]+32,'text-anchor':'middle',class:'sm',text:g[0]+' village'},s)}));
+  if(st===2)RY.forEach(y=>{NS.el('path',{class:'ln3',d:'M150,'+(y-34)+'H210M156,'+(y-39)+'l-6,5l6,5M204,'+(y-39)+'l6,5l-6,5'},s);NS.lab(s,180,y-42,'same culture','middle','sm')});
+  if(st===4){NS.el('line',{class:'ln3',x1:CX[0],x2:CX[0],y1:RY[0]+40,y2:RY[1]-24},s);NS.lab(s,CX[0]+8,RY[0]+60,'allies','start');
+   NS.el('path',{class:'ln3',d:'M'+CX[1]+','+(RY[0]+40)+'v14M'+CX[1]+','+(RY[1]-38)+'v14M'+(CX[1]-7)+','+(RY[0]+57)+'l14,12m0,-12l-14,12'},s);NS.lab(s,CX[1]+12,RY[0]+68,'adversaries','start');
+   NS.el('text',{x:12,y:H-6,class:'sm',text:'7% and 4% of the country'},s);NS.el('text',{x:348,y:H-6,'text-anchor':'end',class:'sm',text:'28% and 12% of the country'},s)}}
+ function grids(s){NS.el('line',{class:'dash',x1:180,x2:180,y1:4,y2:228},s);
+  [['Zambia',12,7,4],['Malawi',196,28,12]].forEach(c=>{NS.el('text',{x:c[1],y:16,class:'big',text:c[0]},s);
+   for(let i=0;i<100;i++){const col=Math.floor(i/10),row=i%10;NS.el('rect',{class:i<c[2]?'u1':i<c[2]+c[3]?'u2':'u0',x:c[1]+col*15.2,y:26+row*15.2,width:13.4,height:13.4},s)}
+   NS.el('text',{x:c[1],y:198,class:'b',text:'Chewa '+c[2]+'%, Tumbuka '+c[3]+'%'},s);NS.el('text',{x:c[1],y:216,class:'sm',text:c[2]>10?'large groups':'small groups'},s)})}
+ NS.seg('neBStep',v=>{const st=+v,AL=['Chewa and Tumbuka villages on both sides of the border between Zambia and Malawi.','Villages facing each other across the border share the same culture.','Two grids of 100 squares. In Zambia 7 squares are Chewa and 4 are Tumbuka. In Malawi 28 are Chewa and 12 are Tumbuka.','In Zambia the Chewa and Tumbuka are allies, and in Malawi they are adversaries.'];
+  const s=NS.svg('neMap',W,st===3?232:250,AL[st-1]);if(st===3)grids(s);else villages(s,st);$('neMapSay').innerHTML=SAY[st-1];$('neMapLeg').innerHTML=LEG[st-1]});
+})();
 
 function show(){const c=C[i];done=false;$('neCnt').textContent='Card '+(i+1)+' of '+C.length;$('neScn').textContent=c[0];$('neFb').hidden=true;$('neNext').hidden=true;
  [$('neA'),$('neB')].forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')})}
