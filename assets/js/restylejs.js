@@ -2,14 +2,28 @@
 (function(){
 const H=document.documentElement;
 const PANEL='.rs-p,.rs-t', CTRL='button:not(:is(.shnav,.pv-prev,.pv-next,.pv-exit,.pv-open,.linkish,.tapterm,.rs-cb,.chip)):not(:is(.skwrap,.drawer,.pv-bar,.shelf2,.mhd) *),select:not(.skwrap *),input[type=number]:not(.skwrap *),input[type=text]:not(.skwrap *),.seg > label,.topnav.rv .pill,.pager a,a.refresh,a.lpm,a.dsbtn,a.fljump,a.flback,a.wexgo,a.pathcard', CAND='main figure,main section.dcard,main section.card,main section.controls,main section.amberbox,main section.wexbox,main section.hcard,#readint,.learn > section,main details.skdrawer,main section:not([class]),main div.act,main div.ord,main .out > div,main section.fljumpbox,main section.ctlcard,main section.helpcard,main section.intro,main section.ph', ACTS='button,input,select,textarea,canvas,table,details.spss,details.tryit,details.stata-wrap,[draggable],.card-v,.tile,.otile,.dk-card,.door';
-/* the edge across each cut corner takes the control's own border colour and width */
-const edge=el=>{const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,img=cs.backgroundImage;
+/* STRICT RULE: a cut corner always carries the box's own outline, in every state.
+   First choice, .rs-cx: two hairlines in the box's ::before and ::after, each with border-top:inherit, so the
+   colour, width and style are the box's own at that moment. Nothing to keep in step, and a page rule that
+   rewrites the box's background cannot erase them.
+   Fallback, .rs-cn: boxes that cannot carry pseudo-elements (input, select, textarea) or whose pseudo-elements
+   the page already uses keep the painted gradient, and the colour is refreshed on every state change below. */
+const NOPSE=/^(input|select|textarea|img|canvas|progress|meter|hr|br|video|iframe|embed|object)$/i;
+const freePse=el=>{if(NOPSE.test(el.tagName))return false;
+  for(const ps of ['::before','::after']){const q=getComputedStyle(el,ps);if(q.content!=='none'&&q.content!=='normal')return false}
+  return ![...el.querySelectorAll('*')].slice(0,40).some(k=>{const d=getComputedStyle(k).position;return d==='absolute'||d==='fixed'})};
+const bwx=(el,cs)=>{const bw=parseFloat((cs||getComputedStyle(el)).borderTopWidth)||0;const v=(bw||1)+'px';if(el.style.getPropertyValue('--rs-bw')!==v)el.style.setProperty('--rs-bw',v)};
+const edge=el=>{if(el.classList.contains('rs-cx')){bwx(el);return}
+  if(freePse(el)){bwx(el);el.classList.add('rs-cx');if(el.classList.contains('rs-cn')){el.classList.remove('rs-cn');el.style.removeProperty('--rs-ce');el.style.removeProperty('--rs-bw')}return}
+  const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,img=cs.backgroundImage;
   if(img!=='none'&&!el.classList.contains('rs-cn'))return;
   const ce=bw>0?cs.borderTopColor:'transparent',bwv=(bw||1)+'px';
   if(el.style.getPropertyValue('--rs-ce')!==ce)el.style.setProperty('--rs-ce',ce);
   if(el.style.getPropertyValue('--rs-bw')!==bwv)el.style.setProperty('--rs-bw',bwv);
   if(!el.classList.contains('rs-cn'))el.classList.add('rs-cn')};
-const edges=()=>{document.querySelectorAll(CTRL).forEach(edge);chamfer();spread()};
+/* the fallback's colour follows hover, press, focus and selection, which change no attribute */
+const live=e=>{const t=e.target;if(t&&t.nodeType===1&&t.classList&&t.classList.contains('rs-cn'))edge(t)};
+const edges=()=>{document.querySelectorAll(CTRL).forEach(edge);document.querySelectorAll('.rs-cn').forEach(edge);chamfer();spread()};
 /* every other visible box with rounded corners is cut the same way. Chart marks, the shelf, SPSS, Present mode and exam tabs keep their shapes. */
 const SKIN='.shelf2,.sitestrip,.skwrap,.drawer,.pv-bar,.mast,svg,details.spss,.spsswin,.sp-sheet,.ctab,.bar,.bin,.fill,.track,.meter',SKIP=SKIN+',.shnav,.sp-badge,.mini,.pv-open,.rs-cb,.jbbeans,.bead,.dot,canvas,img,input[type=range],input[type=checkbox],input[type=radio],.rs-p,.rs-t';
 const seen=new WeakSet();
@@ -23,7 +37,8 @@ const chamfer=()=>{for(const e of document.querySelectorAll('main *:not(svg *):n
   const tr=v=>v==='rgba(0, 0, 0, 0)'||v==='transparent';const bw=parseFloat(cs.borderTopWidth)||0;
   if(tr(cs.backgroundColor)&&!bw&&cs.boxShadow==='none'&&cs.backgroundImage==='none')continue;
   const c=r.height>=64&&r.width>=120?12:Math.min(6,Math.round(Math.min(r.width,r.height)/4));e.style.setProperty('--rs-cs',c+'px');e.classList.add('rs-ch');
-  if(bw>0&&cs.backgroundImage==='none'){e.style.setProperty('--rs-ce',cs.borderTopColor);e.style.setProperty('--rs-bw',bw+'px');e.classList.add('rs-cn')}}};
+  if(freePse(e)){bwx(e,cs);e.classList.add('rs-cx')}
+  else if(bw>0&&cs.backgroundImage==='none'){e.style.setProperty('--rs-ce',cs.borderTopColor);e.style.setProperty('--rs-bw',bw+'px');e.classList.add('rs-cn')}}};
 /* controls that sit side by side never touch: 4px apart */
 const spread=()=>{document.querySelectorAll(CTRL+',.rs-ch').forEach(e=>{const p=e.previousElementSibling;if(!p||!p.matches(CTRL+',.rs-ch')||e.closest('.skwrap,.pv-bar'))return;const a=p.getBoundingClientRect(),b=e.getBoundingClientRect();
   if(!a.width||!b.width||Math.abs(a.top-b.top)>3||b.left-a.right>2||b.left<a.right-2)return;const par=e.parentElement,d=getComputedStyle(par).display;
@@ -74,7 +89,7 @@ let ct=0;const clearLater=()=>{clearTimeout(ct);ct=setTimeout(clear,150)};
 /* containers that page scripts build after load are tagged the same way as the ones in the page itself */
 const tagLate=()=>document.querySelectorAll(CAND).forEach(e=>{if(/\brs-[ptn]\b/.test(e.className))return;
   const k=e.parentElement&&e.parentElement.closest('.rs-p,.rs-t')?'rs-n':(e.querySelector(ACTS)||[...e.querySelectorAll('svg')].some(v=>!v.classList.contains('cov')))?'rs-p':'rs-n';e.classList.add(k)});
-const go=()=>{tagLate();add();edges();clear();addEventListener('resize',clearLater);addEventListener('load',clearLater);rsMO=new MutationObserver(later);rsMO.observe(document.body,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
+const go=()=>{tagLate();add();edges();clear();['pointerover','pointerout','pointerdown','pointerup','focusin','focusout'].forEach(n=>addEventListener(n,live,true));addEventListener('resize',clearLater);addEventListener('load',clearLater);rsMO=new MutationObserver(later);rsMO.observe(document.body,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','aria-pressed','aria-checked','disabled']});
   new MutationObserver(wordsLater).observe(document.body,{subtree:true,childList:true});words();
   let ht=0;new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(()=>{chamfer();spread()},400)}).observe(document.body,{subtree:true,childList:true});
   document.addEventListener('change',later,true);setTimeout(()=>{tagLate();add();edges();clear()},600)};
