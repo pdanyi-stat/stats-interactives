@@ -1755,8 +1755,8 @@ function renderTest(){
       for(let j=0;j<=60;j++){const v=l95+(h95-l95)*j/60;sh+=(j?'L':'M')+xs(v).toFixed(1)+','+yv(v).toFixed(1);} sh+=`L${xs(h95).toFixed(1)},${base}L${xs(l95).toFixed(1)},${base}Z`;
       el('path',{d:sh,fill:col,'fill-opacity':.22},svg); el('path',{d,fill:'none',stroke:col,'stroke-width':2},svg);
       el('line',{x1:xs(mu),x2:xs(mu),y1:top+4,y2:base,stroke:col,'stroke-width':1.5,'stroke-dasharray':'3 3'},svg);
-      const right=(k===0)===(T.m1>=T.m2);
-      txt(svg,xs(mu)+(right?6:-6),top+12,pc(mu),{class:'mlab',fill:ink,'text-anchor':right?'start':'end'});});
+      const right=(k===0)===(T.m1>=T.m2)||xs(mu)<44;
+      txt(svg,xs(mu)+(right?6:-6),top+12+(right&&Math.abs(xs(T.m1)-xs(T.m2))<46&&mu===Math.min(T.m1,T.m2)?14:0),pc(mu),{class:'mlab halo',fill:ink,'text-anchor':right?'start':'end'});});
     baseLine(svg,W,H,m); txt(svg,W-m.r,H-2,'share with an airport →',{class:'axlab','text-anchor':'end'});
   }
   diffChart($('#c5b'),T,(()=>{const W=$('#c5b').clientWidth;return W<480?'mean 1 − mean 2, points →':'mean 1 − mean 2, percentage points →';})());
