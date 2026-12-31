@@ -1,0 +1,88 @@
+/* Shared by the six Next step methods drafts (ordered logit, time series, natural experiments,
+   regression discontinuity, QCA, mixed methods). Each page keeps its own script and colors. */
+main.wrap{display:grid;gap:16px;padding-top:6px;padding-bottom:30px}
+.lede{max-width:78ch}
+.rsdraft{margin:10px 0 0;padding:8px 12px;border-left:4px solid #b4572b;background:color-mix(in srgb,#b4572b 10%,transparent);font-size:14.5px;color:var(--ink)}
+.lab2{margin:0 0 6px;font:600 13px var(--font-body);color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btnrow button{min-height:42px}
+.seg{flex-wrap:wrap;justify-self:start;max-width:100%}
+.nx-call{padding:13px 15px;border:2px solid var(--axis);border-left:6px solid var(--ink-2);border-radius:10px;background:var(--surface);display:grid;gap:8px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.nx-call p,.nx-call ul,.nx-call ol{margin:0}
+.nx-call ul,.nx-call ol{padding-left:20px;display:grid;gap:6px}
+.nx-call b{color:var(--ink)}
+.nx-call.amber{border-color:#B5862A;border-left-color:#B5862A;background:color-mix(in srgb,#B5862A 9%,var(--surface))}
+.nx-call.good{border-color:color-mix(in srgb,var(--nx-good) 60%,var(--line));border-left-color:var(--nx-good);background:color-mix(in srgb,var(--nx-good) 12%,var(--surface))}
+.nx-call.bad{border-color:color-mix(in srgb,var(--nx-bad) 50%,var(--line));border-left-color:var(--nx-bad);background:color-mix(in srgb,var(--nx-bad) 9%,var(--surface))}
+:root{--nx-good:#1F8A4C;--nx-bad:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nx-good:#46B874;--nx-bad:#E0675E}}
+:root[data-theme="dark"]{--nx-good:#46B874;--nx-bad:#E0675E}
+/* seven ordered steps, pale to deep, made from the first series color so the color-blind switch carries over */
+:root{--o1:color-mix(in srgb,var(--s1) 16%,var(--surface));--o2:color-mix(in srgb,var(--s1) 32%,var(--surface));--o3:color-mix(in srgb,var(--s1) 52%,var(--surface));--o4:color-mix(in srgb,var(--s1) 76%,var(--surface));--o5:var(--s1);--o6:color-mix(in srgb,var(--s1) 70%,#000);--o7:color-mix(in srgb,var(--s1) 46%,#000)}
+/* charts */
+svg.nx{display:block;width:100%;max-width:680px;height:auto;overflow:visible;touch-action:pan-y}
+svg.nx text{font:500 12px var(--font-body);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+svg.nx text.b{font-weight:600;fill:var(--ink)}
+svg.nx text.sm{font-size:11px}
+svg.nx text.on{fill:#fff;font-weight:600}
+svg.nx text.ondk{fill:#0B0D10;font-weight:600}
+svg.nx .axis{stroke:var(--axis);stroke-width:1}
+svg.nx .gridl{stroke:var(--grid);stroke-width:1}
+svg.nx .ln1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.nx .ln2{fill:none;stroke:var(--s2);stroke-width:2.5;stroke-linecap:round}
+svg.nx .ln3{fill:none;stroke:var(--rs-c3,#B8901E);stroke-width:2.5;stroke-linecap:round}
+svg.nx .dash{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+svg.nx .dot{fill:var(--s1);stroke:var(--surface);stroke-width:1}
+svg.nx .dot.faint{opacity:.3;stroke:none}
+svg.nx .dot.dim{opacity:.22}
+svg.nx .dot.pick{fill:var(--s2);stroke:var(--surface);stroke-width:1.5}
+svg.nx .dot.mark{fill:var(--rs-c3,#B8901E)}
+svg.nx .bin{fill:var(--rs-c4,#2F353B);stroke:var(--surface);stroke-width:1.5}
+svg.nx .band{fill:var(--rs-c3,#B8901E);opacity:.14}
+svg.nx .seg1{stroke:var(--surface);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink-2);margin:0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;flex:none}
+.legend i.sw{width:13px;height:13px}
+.legend i.pt{width:11px;height:11px;border-radius:50%;background:var(--s1)}
+.legend i.pt.k{background:var(--rs-c4,#2F353B)}
+.legend i.pt.p{background:var(--s2)}
+.legend i.l1,.legend i.l2,.legend i.l3{width:18px;height:3px}
+.legend i.l1{background:var(--s1)}.legend i.l2{background:var(--s2)}.legend i.l3{background:var(--rs-c3,#B8901E)}
+.legend i.ld{width:18px;height:0;border-top:2px dashed var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.chips span{background:var(--page);border:1px solid var(--line);padding:6px 10px;font-size:13.5px;color:var(--ink-2)}
+.chips b{font:600 15px var(--font-body);color:var(--ink);font-variant-numeric:tabular-nums}
+label.rng{display:grid;gap:2px;font-size:14.5px;color:var(--ink-2);max-width:520px}
+label.rng b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* tables */
+.nxt{border-collapse:collapse;width:100%;max-width:680px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.nxt th,.nxt td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;color:var(--ink-2)}
+.nxt th{font-weight:600;color:var(--ink);vertical-align:bottom}
+.nxt th.l,.nxt td.l{text-align:left}
+.nxt td.c,.nxt th.c{text-align:center}
+.nxt tr.cur td{background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--ink)}
+.nxt tr.tap{cursor:pointer}
+.nxt td.hit{background:color-mix(in srgb,var(--rs-c3,#B8901E) 24%,transparent);color:var(--ink);font-weight:600}
+.nxt .yes{font-weight:700;color:var(--ink)}
+.nxt .no{color:var(--muted)}
+.nxt button.rowb{all:unset;cursor:pointer;display:block;width:100%;text-align:right;font:inherit;color:inherit}
+.nxt .meter{display:inline-block;width:54px;height:8px;background:var(--page);border:1px solid var(--line);vertical-align:middle;margin-left:6px}
+.nxt .meter i{display:block;height:100%;background:var(--s1)}
+.tblscroll{overflow-x:auto;max-width:100%}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.cols3,.cols2{grid-template-columns:minmax(0,1fr)}}
+.tilebox{border:1px solid var(--line);background:var(--page);padding:11px 13px;display:grid;gap:6px;align-content:start;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.tilebox h4{margin:0;font-size:16px;color:var(--ink)}
+.tilebox p{margin:0}
+.caselist{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.caselist b{color:var(--ink)}
+/* practice cards */
+.pq{display:grid;gap:10px}
+.pq .scn{margin:0;font-size:16px;line-height:1.55;color:var(--ink)}
+.pq .cnt{margin:0;font-size:13.5px;color:var(--muted)}
+svg.nx text.halo{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+/* on a dark page the steps run from dim to bright, so the order still reads */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--o6:color-mix(in srgb,var(--s1) 68%,#fff);--o7:color-mix(in srgb,var(--s1) 42%,#fff)}}
+:root[data-theme="dark"]{--o6:color-mix(in srgb,var(--s1) 68%,#fff);--o7:color-mix(in srgb,var(--s1) 42%,#fff)}
