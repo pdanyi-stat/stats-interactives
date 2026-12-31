@@ -19,6 +19,17 @@ svg [data-gl="dot"][data-lift]{filter:drop-shadow(0 1px 1.2px rgba(22,25,28,.26)
 :root[data-theme="dark"] svg [data-gl="bar"][data-rim]{stroke:color-mix(in srgb,var(--gc) 66%,#fff)}
 #gl-defs{position:absolute!important;display:block!important;width:0!important;height:0!important;overflow:hidden}
 
+/* What is drawn over bars, 31 December 2026. Bars are teal, so the mean stays plum, the median is a dotted
+   ink line, and one SD is mustard. Each line has a thin edge in the panel color, so it reads on any bar. */
+html.rs .chart .medl{stroke:var(--ink);stroke-dasharray:2.5 2.5}
+html.rs .chart .medt,html.rs .stat .med b{fill:var(--ink);color:var(--ink)}
+html.rs .chart :is(.meant,.medt){paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+html.rs .chart .pickl{stroke:var(--rs-c3);stroke-width:2.5}
+html.rs .chart rect.shade:not([data-gl]){fill:var(--rs-c3);opacity:.2}
+#c1 svg path[stroke-dasharray]{stroke:var(--ink);stroke-width:2px}
+.chart :is(.meanl,.medl,.pickl,.ncurve),#skPz line[stroke-width="2.5"],#c1 svg line[stroke-width="2"],#c1 svg path[stroke-dasharray],#popChart svg line[stroke-width="1.5"]{
+  filter:drop-shadow(1px 0 0 var(--surface)) drop-shadow(-1px 0 0 var(--surface))}
+
 /* The magnifying lens, for crowded scatterplots where nothing is dragged. It is only there while it is held. */
 svg[data-lens]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:zoom-in}
 .gl-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
