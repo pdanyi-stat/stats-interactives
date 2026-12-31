@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Research methods</title>
+  <path d="M26 26 H 390 L 486 122 V 486 H 26 Z" fill="#171C22" stroke="#F8F5EC" stroke-width="14" stroke-linejoin="miter"/>
+  <g stroke="none">
+    <g>
+      <rect x="120" y="176" width="78" height="210" fill="#3FA9A6"/>
+      <rect x="120" y="202" width="78" height="7" fill="#0E3B3A" opacity=".85"/>
+      <rect x="120" y="216" width="78" height="7" fill="#0E3B3A" opacity=".85"/>
+      <rect x="120" y="352" width="78" height="7" fill="#0E3B3A" opacity=".85"/>
+    </g>
+    <g>
+      <rect x="212" y="128" width="78" height="258" fill="#C9A245"/>
+      <rect x="212" y="154" width="78" height="7" fill="#4A3708" opacity=".85"/>
+      <rect x="226" y="176" width="50" height="46" fill="#F8F5EC"/>
+      <rect x="212" y="238" width="78" height="7" fill="#4A3708" opacity=".85"/>
+      <rect x="212" y="352" width="78" height="7" fill="#4A3708" opacity=".85"/>
+    </g>
+    <g transform="rotate(7 356 386)">
+      <rect x="304" y="236" width="74" height="150" fill="#C58ABB"/>
+      <rect x="304" y="258" width="74" height="7" fill="#4A2042" opacity=".85"/>
+      <rect x="304" y="272" width="74" height="7" fill="#4A2042" opacity=".85"/>
+      <rect x="304" y="360" width="74" height="7" fill="#4A2042" opacity=".85"/>
+    </g>
+  </g>
+  <rect x="88" y="386" width="330" height="16" fill="#F8F5EC"/>
+</svg>

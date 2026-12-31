@@ -1,0 +1,26 @@
+{
+  "name": "Intro to Political Science Research Methods",
+  "short_name": "Methods",
+  "description": "Interactive pages for PLS 2033: statistics you can move, with practice sets and exam prep.",
+  "id": "./",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#161B21",
+  "theme_color": "#171C22",
+  "lang": "en",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Exam prep", "url": "exam-prep.html" },
+    { "name": "Practice sets", "url": "index.html#g-prac" },
+    { "name": "Start here", "url": "hypotheses-and-variables.html" }
+  ]
+}
