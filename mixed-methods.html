@@ -742,46 +742,30 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventL
 <main class="wrap">
 
   <section class="part" id="p1"><p class="kick">Part 1</p><h2>What each approach sees</h2>
-    <p class="lede">Each approach is strong where the other is weak. A regression across many cases can show that a pattern holds in general and how strong it is, but it says little about how X actually produces Y. A case study can follow the steps from X to Y inside one case, which is the mechanism from <a href="1-problems-of-causation.html">Problems of causation</a>, but it can't tell us whether that case is typical.</p></section>
-  <section class="rs-p dcard" id="mmTwo">
-    <h3>Two kinds of evidence</h3>
-    <div class="cols2"><div class="tilebox"><h4>Many cases, a few measures</h4><p>Statistics shows whether a relationship holds across the cases, how strong it is, and whether it survives when rivals are held constant. It can't show the steps in between, and it depends on every case being measured the same way.</p></div><div class="tilebox"><h4>A few cases, studied closely</h4><p>A case study shows how the outcome came about, in what order, and in whose hands. It can check whether a number means what we think it means. It can't say how far the story travels beyond the cases studied.</p></div></div>
-    <p class="p">These are the two causal logics from <a href="case-selection.html#p4">Choosing cases to compare</a>, where we called them controlling and tracing. A mixed methods study uses both on the same question and lets each one check the other.</p>
-  </section>
+    <p class="lede">A regression across many cases shows that a pattern holds and how strong it is, but it can't show how X produces Y. A case study can follow the steps inside one case, which is the mechanism from <a href="1-problems-of-causation.html">Problems of causation</a>, but it can't tell us whether the case is typical. These are the controlling and tracing logics from <a href="case-selection.html#p4">Choosing cases to compare</a>.</p></section>
   <section class="part" id="p2"><p class="kick">Part 2</p><h2>Start with the pattern and then choose the cases</h2>
-    <p class="lede">One well-known way to combine them is Evan Lieberman's (2005) nested analysis. We start with a regression on many cases, and then we use the regression itself to decide which cases deserve a close look. Cases near the line are the ones the model explains well, and cases far from the line are the ones it gets wrong.</p></section>
+    <p class="lede">In Evan Lieberman's (2005) nested analysis, we start with a regression and then use it to choose cases. Cases near the line are the ones the model explains well, and cases far from it are the ones it gets wrong.</p></section>
   <section class="rs-p dcard" id="mmScat">
     <h3>Wealth and democracy in 177 countries</h3>
-    <p class="p">The idea that wealthier countries are more likely to be democratic goes back to Seymour Martin Lipset (1959), and we looked at this pair of variables in Problems of causation. The World data from class (World.sav) has both for 177 countries. The independent variable is GDP per capita in US dollars. The dependent variable is the 2004 Freedom House rating, reversed so that 1 is least free and 7 is most free.</p>
-    <p class="p">The regression line is ŷ = 4.23 + 0.89(GDP per capita in $10,000s), and r² is 0.19. Each additional $10,000 of GDP per capita goes with a rating about 0.9 points higher, and wealth accounts for about 19% of the variation in the ratings. Choose a group of cases to highlight, or tap any dot to see the country.</p>
+    <p class="p">The idea that wealthier countries are more democratic goes back to Lipset (1959). The World data has GDP per capita and the 2004 Freedom House rating (1 is least free, 7 is most free) for 177 countries. Each additional $10,000 goes with a rating about 0.9 points higher, and r² is 0.19. Choose a group of cases, or tap any dot.</p>
     <div class="seg" role="group" aria-label="Cases to highlight" id="mmGrp"><button type="button" aria-pressed="true" data-v="all">All countries</button><button type="button" aria-pressed="false" data-v="on">On the line</button><button type="button" aria-pressed="false" data-v="below">Far below it</button><button type="button" aria-pressed="false" data-v="above">Far above it</button></div>
     <div id="mmC"></div>
     <p class="legend"><span><i class="pt"></i>one country</span><span><i class="pt p"></i>highlighted</span><span><i class="l3"></i>regression line</span></p>
     <div class="nx-call" id="mmSay" aria-live="polite"></div>
-  </section>
-  <section class="rs-p dcard" id="mmOn">
-    <h3>Cases on the line</h3>
-    <p class="p">Denmark and Ireland sit almost exactly where the line predicts, since both are wealthy and both have the top rating of 7. A case like this is the place to trace the mechanism. If wealth really produces democracy, then inside a case the model explains well we should be able to find the steps, such as more schooling and a growing middle class that demands a say in government.</p>
-    <p class="p">If we look closely and the steps aren't there, the pattern in the numbers may be real while our explanation for it is wrong. That is something the regression alone could never have told us.</p>
-  </section>
-  <section class="rs-p dcard" id="mmOff">
-    <h3>Cases far from the line</h3>
-    <p class="p">Qatar, the United Arab Emirates, and Saudi Arabia are far below the line. Qatar's GDP per capita is about $28,600, which predicts a rating of 6.8, and its actual rating is 2.5. A case the model gets badly wrong is the place to look for what the model is missing.</p>
-    <p class="p">These three share something that is easy to spot once we look at them as countries and not as dots, which is that their wealth comes from oil. Michael Ross (2001) took that observation back to the statistics and found, across 113 countries from 1971 to 1997, that oil wealth goes with less democracy.</p>
-    <p class="p">That round trip is the point of mixing methods. The numbers pointed to the cases, the cases suggested a new variable, and the new variable went back into the numbers. The countries far above the line, such as Cape Verde and Costa Rica, invite the same kind of question from the other direction.</p>
+    <p class="p">That round trip is the point of mixing methods. The numbers point to the cases, the cases suggest a new variable, and the new variable goes back into the numbers.</p>
   </section>
   <section class="part" id="p3"><p class="kick">Part 3</p><h2>Other reasons to mix</h2>
-    <p class="lede">Choosing cases from a regression is one use of mixed methods. Researchers combine the two kinds of evidence for several other reasons, and the order can run either way.</p></section>
+    <p class="lede">Researchers combine the two kinds of evidence for other reasons as well.</p></section>
   <section class="rs-n dcard" id="mmWhy">
     <div class="nx-call">
-      <ul><li><b>To check a measure.</b> A close look at a case shows whether a coded number means what we think it means. On the Cases page, the World data dated South African women's suffrage to 1930, although that law covered white women only.</li><li><b>To find the mechanism.</b> A slope tells us that X and Y move together, and a traced case tells us how.</li><li><b>To build a hypothesis first.</b> The order can be reversed. A few cases studied closely can suggest an explanation, as a most different systems design does, and a larger dataset can then test whether it holds in general.</li><li><b>To choose cases with a reason.</b> Picking cases from their place on the line is easier to defend than picking the cases we happen to know best.</li></ul>
+      <ul><li><b>To check a measure.</b> On the Cases page, the World data dated South African women's suffrage to 1930, although that law covered white women only.</li><li><b>To find the mechanism.</b> A slope tells us that X and Y move together, and a traced case tells us how.</li><li><b>To build a hypothesis first.</b> A few cases studied closely can suggest an explanation, and a larger dataset can then test it.</li></ul>
     </div>
   </section>
   <section class="part" id="p4"><p class="kick">Part 4</p><h2>Doing it honestly</h2>
-    <p class="lede">Mixing methods doesn't make a study strong by itself. What is gained from reducing cases to numbers is a focus on the elements of what matters, and that makes for a hard choice, because we have to choose what matters as we move from concepts to measures. The case studies are where we find out whether we chose well.</p></section>
+    <p class="lede">What is gained from reducing cases to numbers is a focus on the elements of what matters, and that makes for a hard choice about what matters as we move from concepts to measures. The case studies are where we find out whether we chose well.</p></section>
   <section class="rs-n dcard" id="mmHon">
     <div class="nx-call amber">
-      <ul><li>Each half has to stand up without the other. A few vivid quotations can't rescue a weak regression, and a strong regression can't excuse a careless case study.</li><li>The rule for choosing cases should be stated before the cases are studied. Choosing only the cases that agree with us is cherry-picking, however carefully each one is researched.</li><li>When the numbers and the cases disagree, the disagreement is a finding, and a good study reports it.</li></ul>
+      <ul><li>The rule for choosing cases should be stated before the cases are studied, because choosing only the cases that agree with us is cherry-picking.</li><li>When the numbers and the cases disagree, the disagreement is a finding, and a good study reports it.</li></ul>
     </div>
   </section>
 
@@ -819,8 +803,8 @@ const P=D.pts.map(p=>({n:p[0],g:p[1],f:p[2],fit:D.a+D.b*p[1]/10}));P.forEach(p=>
 const IN={all:()=>false,on:p=>Math.abs(p.res)<=0.25,below:p=>p.res<=-3,above:p=>p.res>=2.3};
 const LAB={on:['Denmark','Ireland'],below:['Qatar','UAE','Saudi Arabia'],above:['Cape Verde','Costa Rica']};
 const MSG={all:'<p>Tap a dot to see a country, or choose a group above.</p>',
- on:n=>'<p><b>'+n+' countries sit within a quarter point of the line.</b> The model explains these cases well, so they are good places to check whether the mechanism works the way the theory says.</p>',
- below:n=>'<p><b>'+n+' countries sit 3 points or more below the line.</b> They are much less free than their wealth predicts, so they are good places to look for what the model leaves out.</p>',
+ on:n=>'<p><b>'+n+' countries sit within a quarter point of the line.</b> Denmark and Ireland are two of them. A case the model explains well is where we trace the mechanism, such as more schooling and a growing middle class, to see whether it works the way the theory says.</p>',
+ below:n=>'<p><b>'+n+' countries sit 3 points or more below the line.</b> A case the model gets badly wrong is where we look for what it leaves out. Qatar, the United Arab Emirates, and Saudi Arabia share oil wealth, and Michael Ross (2001) then found across 113 countries that oil goes with less democracy.</p>',
  above:n=>'<p><b>'+n+' countries sit 2.3 points or more above the line.</b> They are much freer than their wealth predicts, and several of them are small island states.</p>'};
 let grp='all',pick=null,svg;
 function draw(){
